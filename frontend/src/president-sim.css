@@ -162,3 +162,23 @@
 .mp-programme select { width: 100%; min-height: 38px; padding: 0 10px; border: 1px solid var(--edition-ink); background: #fff; color: var(--edition-ink); font: inherit; font-size: 14px; }
 .mp-programme p { margin: 0; color: #405065; font-size: 13px; line-height: 1.55; }
 @media (max-width: 767px) { .mp-programme { grid-template-columns: 1fr; gap: 10px; padding: 12px; } }
+
+.mp-terms { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+.mp-term { display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 1px solid var(--edition-rule); background: var(--mp-card); }
+.mp-term.is-mine { border-color: var(--edition-red); background: #fbf3ef; }
+.mp-term header span { color: var(--edition-red); font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.mp-term h3 { margin: 3px 0 0; font-family: var(--edition-serif); font-size: 19px; line-height: 1.2; }
+.mp-term dl { display: grid; margin: 0; }
+.mp-term dl > div { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--edition-rule); font-size: 12px; }
+.mp-term dt { color: var(--edition-muted); }
+.mp-term dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.mp-term dd span { color: var(--edition-muted); }
+.mp-term dd b.is-good { color: var(--mp-good); } .mp-term dd b.is-bad { color: var(--mp-bad); }
+.mp-term-events { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; font-size: 12px; line-height: 1.4; }
+.mp-term-events li { display: grid; gap: 2px; }
+.mp-term-events time { font-weight: 800; }
+.mp-term-quiet { margin: 0; color: var(--edition-muted); font-size: 12px; }
+.mp-event { justify-self: start; padding: 1px 6px; border-radius: 3px; background: #eef1f4; color: #405065; font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.mp-event-guerre, .mp-event-attentat { background: #f6e5e1; color: #8f3a30; }
+.mp-event-pandemie, .mp-event-catastrophe { background: #f5ecd6; color: #74561a; }
+.mp-event-crise, .mp-event-ingerence { background: #e8ecf6; color: #2f4673; }
