@@ -9,7 +9,7 @@ import { presidentRouteSeo } from '../seo/appRoutesSeo.js'
 import { reformById, reformThemes, reforms, driverMeta, type Driver, type Reform, type ReformTheme } from '../features/president/reforms'
 import { TERM_QUARTERS, buildJournal, quarterLabel, scenarios, simulate, type Adoption, type Scenario, type Snapshot } from '../features/president/simulation'
 import { financeKeys, indicators, maslowTiers, type IndicatorKey } from '../features/president/indicators'
-import { candidateById, candidateProgrammes, scheduleProgramme } from '../features/president/candidates'
+import { candidateById, candidateProgrammes, programmeAdoptions } from '../features/president/candidates'
 import { Sparkline, TrajectoryChart } from '../features/president/PresidentCharts'
 import '../president-sim.css'
 
@@ -93,11 +93,9 @@ export default function PresidentSimulator() {
   const reset = () => setState((s) => ({ adoptions: [], q: 0, scenario: s.scenario }))
   const playCandidate = (id: string) => {
     const programme = candidateById.get(id)
-    setState((s) => (programme ? { adoptions: scheduleProgramme(programme, s.scenario).adoptions, q: 0, scenario: s.scenario, candidate: id } : { adoptions: [], q: 0, scenario: s.scenario }))
+    setState((s) => (programme ? { adoptions: programmeAdoptions(programme), q: 0, scenario: s.scenario, candidate: id } : { adoptions: [], q: 0, scenario: s.scenario }))
   }
   const programme = candidate ? candidateById.get(candidate) : undefined
-  const dropped = programme ? programme.reforms.filter((id) => !adoptedIds.has(id)) : []
-  const lastPlanned = adoptions.reduce((max, a) => Math.max(max, a.q), 0)
 
   const reformStatus = (reform: Reform) => {
     const adoption = adoptions.find((a) => a.id === reform.id)
@@ -109,7 +107,6 @@ export default function PresidentSimulator() {
     if (ended) return { kind: 'blocked' as const, text: 'Mandat terminé' }
     const rival = reform.group ? adoptedGroups.get(reform.group) : undefined
     if (rival) return { kind: 'blocked' as const, text: `Incompatible avec « ${rival.title} »` }
-    if (now.capital < reform.capital) return { kind: 'blocked' as const, text: `Capital politique insuffisant (${Math.floor(now.capital)} / ${reform.capital})` }
     return { kind: 'open' as const }
   }
 
@@ -128,7 +125,7 @@ export default function PresidentSimulator() {
             <p className="mp-lede">Avant de juger, gouvernez. Vous entrez à l’Élysée en mai 2027 avec un pays endetté à 119 % de son PIB, 350 000 personnes sans domicile et 7,7 % de chômeurs. Choisissez vos réformes parmi celles que proposent les candidats, faites passer le temps et regardez ce qui change pour les Français.</p>
           </div>
           <ol className="mp-howto">
-            <li><b>1</b>Choisissez des réformes : chacune coûte du capital politique et met du temps à produire ses effets.</li>
+            <li><b>1</b>Choisissez des réformes : chacune a un coût budgétaire, un effet sur l’opinion et met du temps à produire ses effets.</li>
             <li><b>2</b>Avancez d’un trimestre ou d’un an. Les marchés, les agences de notation et l’opinion réagissent.</li>
             <li><b>3</b>Comparez chaque indicateur à la trajectoire « sans vos réformes ». Personne ne gagne sur tous les tableaux.</li>
           </ol>
@@ -141,11 +138,6 @@ export default function PresidentSimulator() {
             <div className="mp-term-track" aria-label={`${q} trimestres écoulés sur ${TERM_QUARTERS}`}>
               {Array.from({ length: TERM_QUARTERS }, (_, i) => <i key={i} className={i < q ? 'is-done' : ''} />)}
             </div>
-          </div>
-          <div className="mp-gauge">
-            <span>Capital politique</span>
-            <strong>{Math.max(0, Math.floor(now.capital))}<small> / 100</small></strong>
-            <div className="mp-bar"><i style={{ width: `${Math.max(0, now.capital)}%` }} /></div>
           </div>
           <div className="mp-gauge">
             <span>Popularité</span>
@@ -177,7 +169,7 @@ export default function PresidentSimulator() {
           </label>
           <p>
             {programme
-              ? <>Le mandat repart de mai 2027 avec les {programme.reforms.length - dropped.length} réformes du catalogue que défend {programme.name.split(' / ')[0]}, adoptées dans l’ordre de ses priorités dès que le capital politique le permet (jusqu’en {quarterLabel(lastPlanned)}). {dropped.length > 0 && <>Faute de capital, pas adoptées : {dropped.map((id) => { const t = reformById.get(id)?.title ?? ''; return t.charAt(0).toLowerCase() + t.slice(1) }).join(' ; ')}.</>} Avancez le temps, retirez ou ajoutez des réformes pour tester des variantes.</>
+              ? <>Le mandat repart de mai 2027 avec les {programme.reforms.length} réformes du catalogue que défend {programme.name.split(' / ')[0]}, toutes adoptées dès l’investiture. Avancez le temps, retirez ou ajoutez des réformes pour tester des variantes.</>
               : 'Choisissez un candidat pour appliquer automatiquement les réformes du catalogue qu’il défend publiquement. Son programme réel est plus large : seules les mesures chiffrées ici sont jouées.'}
           </p>
         </section>
@@ -285,7 +277,6 @@ export default function PresidentSimulator() {
                   <p className="mp-carriers">Portée par : {reform.carriers}</p>
                   <div className="mp-chips">{effectChips(reform)}</div>
                   <dl className="mp-reform-meta">
-                    <div><dt>Capital</dt><dd>{reform.capital}</dd></div>
                     <div><dt>Entrée en vigueur</dt><dd>{reform.delay === 0 ? 'immédiate' : `${reform.delay} trim.`}</dd></div>
                     <div><dt>Opinion</dt><dd>{reform.popularity > 0 ? '+' : reform.popularity < 0 ? '−' : '±'}{Math.abs(reform.popularity)} pt</dd></div>
                   </dl>

@@ -1,5 +1,5 @@
 import { reformById } from './reforms'
-import { TERM_QUARTERS, simulate, type Adoption, type Scenario } from './simulation'
+import type { Adoption } from './simulation'
 
 export interface CandidateProgramme { id: string; name: string; party: string; reforms: string[] }
 
@@ -19,20 +19,7 @@ export const candidateProgrammes: CandidateProgramme[] = [
 
 export const candidateById = new Map(candidateProgrammes.map((c) => [c.id, c]))
 
-// Schedules a programme over the term: each quarter, adopts pending reforms in priority order
-// whenever the political capital allows it. Reforms that never fit are returned as dropped.
-export function scheduleProgramme(programme: CandidateProgramme, scenario: Scenario) {
-  const pending = programme.reforms.filter((id) => reformById.has(id))
-  const adoptions: Adoption[] = []
-  for (let t = 0; t < TERM_QUARTERS && pending.length > 0; t += 1) {
-    let capital = simulate(adoptions, scenario, t)[t].capital
-    for (const id of [...pending]) {
-      const reform = reformById.get(id)!
-      if (capital < reform.capital) continue
-      adoptions.push({ id, q: t })
-      capital -= reform.capital
-      pending.splice(pending.indexOf(id), 1)
-    }
-  }
-  return { adoptions, dropped: pending }
+// Adopts the whole programme at the inauguration.
+export function programmeAdoptions(programme: CandidateProgramme): Adoption[] {
+  return programme.reforms.filter((id) => reformById.has(id)).map((id) => ({ id, q: 0 }))
 }

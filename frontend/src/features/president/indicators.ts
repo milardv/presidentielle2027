@@ -1,6 +1,6 @@
 import { ratingLabel, type Snapshot } from './simulation'
 
-export type IndicatorKey = Exclude<keyof Snapshot, 'q' | 'outlook' | 'gdp' | 'debt' | 'capital' | 'reformBudget'>
+export type IndicatorKey = Exclude<keyof Snapshot, 'q' | 'outlook' | 'gdp' | 'debt' | 'reformBudget'>
 
 export interface IndicatorDef {
   key: IndicatorKey

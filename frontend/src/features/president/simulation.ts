@@ -50,7 +50,6 @@ export interface Snapshot {
   fdi: number
   popularity: number
   tension: number
-  capital: number
   reformBudget: number
 }
 
@@ -143,7 +142,6 @@ export function simulate(adoptions: Adoption[], scenario: Scenario, until = TERM
   let noDoctor = 6.0
   let rating = 17
   let outlook: -1 | 0 | 1 = 0
-  let capital = 100
   const budgets: number[] = []
   const ratios: number[] = []
   const snapshots: Snapshot[] = []
@@ -154,7 +152,6 @@ export function simulate(adoptions: Adoption[], scenario: Scenario, until = TERM
     let reformBudget = 0
     let popEffect = 0
     let tensionEffect = 0
-    let capitalSpent = 0
     for (const { reform, q } of list) {
       if (q > t) continue
       const start = q + reform.delay
@@ -165,7 +162,6 @@ export function simulate(adoptions: Adoption[], scenario: Scenario, until = TERM
       const age = t - q
       popEffect += reform.popularity * (0.35 + 0.65 * 0.82 ** age)
       tensionEffect += reform.tension * (0.3 + 0.7 * 0.75 ** age)
-      if (q === t) capitalSpent += reform.capital
     }
     const d = (key: Driver) => drivers[key] ?? 0
     const years = t / 4
@@ -197,8 +193,6 @@ export function simulate(adoptions: Adoption[], scenario: Scenario, until = TERM
 
     const popularity = clamp(28 + 14 * 0.8 ** t + popEffect + shock.popularity - 2.2 * uGap - 1.5 * Math.max(0, inflation - 2) + (growth - 1), 5, 80)
     const tension = clamp(38 + tensionEffect + shock.tension + 3.5 * uGap + 3 * Math.max(0, inflation - 2) + 0.25 * Math.max(0, 30 - popularity), 0, 100)
-    if (t > 0) capital = Math.min(100, capital + clamp(5 + (popularity - 30) * 0.25, 2, 12))
-    capital -= capitalSpent
 
     snapshots.push({
       q: t, gdp, debt, debtRatio, deficit, interest, oat, rating, outlook, growth, inflation, unemployment,
@@ -216,7 +210,7 @@ export function simulate(adoptions: Adoption[], scenario: Scenario, until = TERM
       defense: 2.2 + d('defense') + shock.defense,
       ghg: 365 * 0.98 ** years * (1 + d('ghg') / 100),
       fdi: Math.max(50, 1000 * (1 + (d('fdi') + shock.fdi) / 100) * (1 + 0.07 * (rating - 17)) * (1 - 0.004 * Math.max(0, tension - 45)) * (1 + 0.05 * (growth - 1))),
-      popularity, tension, capital, reformBudget,
+      popularity, tension, reformBudget,
     })
 
     budgets.push(reformBudget)
