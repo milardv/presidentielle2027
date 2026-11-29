@@ -6,5 +6,6 @@ export const appNavItems: DesktopAppTabItem[] = [
   { label: 'Actu', to: '/actu', icon: 'news' },
   { label: 'Quiz', to: '/quiz', icon: 'quiz' },
   { label: 'Défi', to: '/defi', icon: 'challenge' },
+  { label: 'Moi président', to: '/moi-president', icon: 'president' },
   { label: 'Profil', to: '/profile', icon: 'person' },
 ]

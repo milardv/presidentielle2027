@@ -5,7 +5,7 @@ import { SITE_FAVICON_PATH, SITE_URL, seoPages } from '../src/seo/seoPagesData.j
 import { CANDIDATE_DATA_LAST_UPDATED } from '../src/data/candidates2027.js'
 import { candidateFuturePath, candidateProfilePath } from '../src/seo/candidateSeo.js'
 import { FUTURE_MODEL_UPDATED_AT } from '../src/data/futureIndicators.js'
-import { knowledgeRouteSeo, pollsRouteSeo, quizRouteSeo, sourcesRouteSeo } from '../src/seo/appRoutesSeo.js'
+import { knowledgeRouteSeo, pollsRouteSeo, presidentRouteSeo, quizRouteSeo, sourcesRouteSeo } from '../src/seo/appRoutesSeo.js'
 import { QUIZ_UPDATED_AT } from '../src/data/quizData.js'
 import { actuArticles } from '../src/data/actuArticles.js'
 import {
@@ -328,6 +328,7 @@ async function generateSitemap() {
     ...actuArticles.map((article) => ({ path: article.path, changefreq: 'monthly', priority: '0.8', lastmod: article.publishedAt })),
     { path: quizRouteSeo.path, changefreq: 'monthly', priority: '0.9', lastmod: QUIZ_UPDATED_AT },
     { path: knowledgeRouteSeo.path, changefreq: 'monthly', priority: '0.8', lastmod: '2026-10-07' },
+    { path: presidentRouteSeo.path, changefreq: 'monthly', priority: '0.8', lastmod: '2026-11-29' },
     { path: sourcesRouteSeo.path, changefreq: 'monthly', priority: '0.5', lastmod: CANDIDATE_DATA_LAST_UPDATED },
     ...seoPages.map((page) => ({
       path: `/${page.slug}/`,

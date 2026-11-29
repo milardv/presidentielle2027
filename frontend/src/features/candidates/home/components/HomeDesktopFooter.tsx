@@ -15,6 +15,7 @@ export function HomeDesktopFooter() {
           <Link to="/actu">Actu</Link>
           <Link to="/quiz">Quiz</Link>
           <Link to="/defi">Défi connaissances</Link>
+          <Link to="/moi-president">Moi président</Link>
           <Link to="/sources">Sources et méthode <ArrowUpRight size={14} /></Link>
         </nav>
       </div>

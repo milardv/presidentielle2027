@@ -1,4 +1,4 @@
-import { BarChart3, BrainCircuit, Home, Newspaper, UserRound, Vote } from 'lucide-react'
+import { BarChart3, BrainCircuit, Home, Landmark, Newspaper, UserRound, Vote } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 import type { DesktopAppTabItem } from './DesktopAppTabs'
 
@@ -8,7 +8,7 @@ interface MobileAppNavProps {
 }
 
 export function MobileAppNav({ items, className = '' }: MobileAppNavProps) {
-  const icons = { home: Home, poll: BarChart3, news: Newspaper, quiz: Vote, challenge: BrainCircuit, person: UserRound }
+  const icons = { home: Home, poll: BarChart3, news: Newspaper, quiz: Vote, challenge: BrainCircuit, president: Landmark, person: UserRound }
   return (
     <nav
       aria-label="Navigation mobile"
@@ -31,7 +31,7 @@ export function MobileAppNav({ items, className = '' }: MobileAppNavProps) {
             {({ isActive }) => (
               <>
                 <Icon size={21} strokeWidth={isActive ? 2.3 : 1.8} aria-hidden="true" />
-                <span className={`text-[10px] ${isActive ? 'font-bold' : 'font-medium'}`}>{item.label}</span>
+                <span className={`text-[10px] ${isActive ? 'font-bold' : 'font-medium'}`}>{item.label === 'Moi président' ? 'Président' : item.label}</span>
               </>
             )}
           </NavLink>

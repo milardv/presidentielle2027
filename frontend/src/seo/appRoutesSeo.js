@@ -45,3 +45,10 @@ export const sourcesRouteSeo = {
     'sources candidats présidentielle 2027',
   ],
 }
+
+export const presidentRouteSeo = {
+  path: '/moi-president/',
+  title: 'Moi président : simulateur du mandat 2027-2032',
+  description: 'Mettez-vous à la place du président élu en 2027 : choisissez vos réformes parmi les propositions des candidats et voyez évoluer dette, note de la France, chômage, logement, pauvreté et santé trimestre après trimestre.',
+  keywords: ['simulateur présidentielle 2027', 'moi président', 'simulateur réformes', 'dette publique simulateur', 'programme présidentielle 2027'],
+}

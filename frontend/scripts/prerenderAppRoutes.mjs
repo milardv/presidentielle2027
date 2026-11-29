@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import { CANDIDATE_DATA_LAST_UPDATED, candidates2027 } from '../src/data/candidates2027.js'
 import { QUIZ_UPDATED_AT } from '../src/data/quizData.js'
 import { actuArticles } from '../src/data/actuArticles.js'
-import { knowledgeRouteSeo, pollsRouteSeo, quizRouteSeo, sourcesRouteSeo } from '../src/seo/appRoutesSeo.js'
+import { knowledgeRouteSeo, pollsRouteSeo, presidentRouteSeo, quizRouteSeo, sourcesRouteSeo } from '../src/seo/appRoutesSeo.js'
 import {
   HEAD_MARKERS,
   ROOT_MARKERS,
@@ -37,6 +37,10 @@ function renderKnowledgeFallback() {
   return '<main id="seo-root-fallback"><h1>Le Grand Décryptage : 100 questions pour comprendre avant de voter</h1><p class="lead">Choisissez une catégorie pour dix questions ciblées, consultez son nombre de participants, ou jouez dix manches de dix questions pour comprendre économie, budget, travail, retraites, écologie, logement, santé, institutions, Europe et lecture des chiffres. Une explication sourcée suit chaque réponse. Le jeu est gratuit et sans compte ; la connexion permet de conserver son meilleur score.</p><p><a class="action" href="/quiz/">Découvrir aussi le quiz d’opinions</a></p></main>'
 }
 
+function renderPresidentFallback() {
+  return '<main id="seo-root-fallback"><h1>Moi président : simulateur du mandat 2027-2032</h1><p class="lead">Avant de juger, gouvernez. Choisissez vos réformes parmi les propositions des candidats (retraites, SMIC, ISF, taxe Zucman, logement, santé, nucléaire, défense, immigration…), faites passer le temps trimestre après trimestre et suivez la dette, le déficit, la note de la France, les investissements étrangers, le chômage, le logement, la pauvreté et l’accès aux soins, comparés à la trajectoire sans réforme.</p><p><a class="action" href="/quiz/">Faire aussi le quiz : quel candidat vous correspond ?</a></p></main>'
+}
+
 function renderActuIndexFallback() {
   return `<main id="seo-root-fallback"><p class="eyebrow">Présidentielle 2027 · Actu</p><h1>Comprendre avant de choisir</h1><p class="lead">Articles gratuits, documentés et sourcés pour comprendre les enjeux de la présidentielle.</p><section class="panel"><h2>À la une</h2>${actuArticles.map((article) => `<p><a href="${escapeHtml(article.path)}">${escapeHtml(article.title)}</a> — ${escapeHtml(article.description)}</p>`).join('')}</section></main>`
 }
@@ -68,6 +72,11 @@ const routes = [
     path: knowledgeRouteSeo.path,
     head: buildAppRouteHead(knowledgeRouteSeo, { dateModified: today }),
     root: renderKnowledgeFallback(),
+  },
+  {
+    path: presidentRouteSeo.path,
+    head: buildAppRouteHead(presidentRouteSeo, { dateModified: today }),
+    root: renderPresidentFallback(),
   },
   {
     path: '/actu/',

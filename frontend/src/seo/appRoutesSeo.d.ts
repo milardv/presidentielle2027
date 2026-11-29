@@ -9,3 +9,4 @@ export const pollsRouteSeo: AppRouteSeo
 export const quizRouteSeo: AppRouteSeo
 export const knowledgeRouteSeo: AppRouteSeo
 export const sourcesRouteSeo: AppRouteSeo
+export const presidentRouteSeo: AppRouteSeo
