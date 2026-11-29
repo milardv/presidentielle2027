@@ -9,12 +9,13 @@ import { reformById, type Driver, type Reform, type ReformEffect } from './refor
 export const TERM_QUARTERS = 20
 
 export interface Adoption { id: string; q: number }
-export type Scenario = 'calme' | 'recession' | 'energie'
+export type Scenario = 'calme' | 'recession' | 'energie' | 'russie'
 
 export const scenarios: { id: Scenario; label: string; description: string }[] = [
   { id: 'calme', label: 'Monde sans choc', description: 'Croissance mondiale régulière, pas de crise.' },
   { id: 'recession', label: 'Récession mondiale en 2029', description: 'Une année de récession chez nos partenaires, comme en 2009 en moins fort.' },
   { id: 'energie', label: 'Choc énergétique en 2028', description: 'Flambée du gaz et du pétrole pendant un an ; moins le pays dépend des importations, moins il souffre.' },
+  { id: 'russie', label: 'Ingérence puis crise russe', description: 'Hypothèse calée sur les alertes publiques (Revue nationale stratégique 2025, renseignements allemand et danois : armée russe prête à tester l’OTAN vers 2029-2030). Désinformation et pressions dès 2027, cyberattaques et sabotages en 2028, crise militaire sur le flanc est en 2029 avec flambée de l’énergie, fuite des capitaux et rallonge militaire imposée. Une défense et une indépendance énergétique plus fortes amortissent le choc.' },
 ]
 
 export interface Snapshot {
@@ -85,13 +86,41 @@ function budgetAt(reform: Reform, adoptedAt: number, t: number) {
   return reform.budget * Math.min(1, (t - start + 1) / Math.max(1, reform.budgetRamp))
 }
 
-function scenarioShock(scenario: Scenario, t: number, energyIndep: number) {
-  if (scenario === 'recession' && t >= 6 && t <= 9) return { growth: t === 6 ? -2 : -3, inflation: -0.4 }
+interface Shock { growth: number; inflation: number; spread: number; tension: number; fdi: number; popularity: number; defense: number }
+const noShock: Shock = { growth: 0, inflation: 0, spread: 0, tension: 0, fdi: 0, popularity: 0, defense: 0 }
+
+// Russian scenario: hybrid pressure from the start of the term, cyberattacks and sabotage in 2028,
+// a military crisis on NATO's eastern flank in 2029. Deterrence (defence spending) and energy
+// independence reduce the economic damage; below 3 % of GDP, an emergency military budget is imposed.
+function russianShock(t: number, energyIndep: number, defense: number): Shock {
+  const exposure = clamp(1 - (energyIndep - 56) / 30, 0.3, 1.3)
+  const deterrence = clamp(1 - (defense - 2.2) / 2, 0.5, 1)
+  const shock = { ...noShock, growth: -0.1, tension: 4, fdi: -3 }
+  if (t >= 5 && t <= 6) Object.assign(shock, { growth: -0.7, inflation: 0.3, tension: 9, fdi: -6 })
+  if (t >= 9 && t <= 12) {
+    const peak = t <= 10 ? 1 : 0.5
+    Object.assign(shock, {
+      growth: -2.2 * peak * deterrence * (0.6 + 0.4 * exposure),
+      inflation: 2.5 * peak * exposure,
+      spread: 0.4 * peak * deterrence,
+      tension: 14 * peak,
+      fdi: -18 * peak * deterrence,
+      popularity: t === 9 ? 8 : 4,
+    })
+  }
+  if (t >= 13) Object.assign(shock, { growth: -0.2, tension: 6, fdi: -6 * deterrence })
+  if (t >= 9) shock.defense = Math.max(0, 3 - defense) * Math.min(1, (t - 8) / 4)
+  return shock
+}
+
+function scenarioShock(scenario: Scenario, t: number, energyIndep: number, defense: number): Shock {
+  if (scenario === 'recession' && t >= 6 && t <= 9) return { ...noShock, growth: t === 6 ? -2 : -3, inflation: -0.4 }
   if (scenario === 'energie' && t >= 3 && t <= 6) {
     const exposure = clamp(1 - (energyIndep - 56) / 30, 0.3, 1.3)
-    return { growth: -1.2 * exposure, inflation: 3 * exposure }
+    return { ...noShock, growth: -1.2 * exposure, inflation: 3 * exposure }
   }
-  return { growth: 0, inflation: 0 }
+  if (scenario === 'russie') return russianShock(t, energyIndep, defense)
+  return noShock
 }
 
 export function adoptedReforms(adoptions: Adoption[]) {
@@ -141,11 +170,11 @@ export function simulate(adoptions: Adoption[], scenario: Scenario, until = TERM
     const d = (key: Driver) => drivers[key] ?? 0
     const years = t / 4
 
-    const shock = scenarioShock(scenario, t, energyPrev)
+    const shock = scenarioShock(scenario, t, energyPrev, 2.2 + d('defense'))
     const impulse = 0.5 * (reformBudget - (budgets[t - 4] ?? 0)) / gdp * 100
     const growth = 1.0 + d('growth') + impulse - 0.35 * Math.max(0, oat - 3.5) + shock.growth
     const inflation = 1.7 + d('inflation') + shock.inflation
-    const primary = 2.0 + reformBudget / gdp * 100 - 0.5 * (growth - 1.0)
+    const primary = 2.0 + reformBudget / gdp * 100 + shock.defense - 0.5 * (growth - 1.0)
     const interest = rEff / 100 * debt
     const deficit = primary + interest / gdp * 100
     const debtRatio = debt / gdp * 100
@@ -156,7 +185,7 @@ export function simulate(adoptions: Adoption[], scenario: Scenario, until = TERM
     const gap = fundamentals - rating
     if (t > 0 && t % 2 === 0 && Math.abs(gap) > 0.75) rating = Math.max(9, rating + Math.sign(gap) * Math.min(3, Math.floor(Math.abs(gap) + 0.25)))
     outlook = gap > 0.4 ? 1 : gap < -0.4 ? -1 : 0
-    oat = 3.5 + 0.03 * (debtRatio - 119.5) + 0.08 * (deficit - 5) - 0.3 * (rating - 17) + d('spread')
+    oat = 3.5 + 0.03 * (debtRatio - 119.5) + 0.08 * (deficit - 5) - 0.3 * (rating - 17) + d('spread') + shock.spread
 
     const unemployment = Math.max(3, 7.7 + uCyc + d('unemployment'))
     const uGap = unemployment - 7.7
@@ -166,8 +195,8 @@ export function simulate(adoptions: Adoption[], scenario: Scenario, until = TERM
     const capacity = 62.5 + years + d('prisonPlaces')
     const detainees = 85 * 1.015 ** years
 
-    const popularity = clamp(28 + 14 * 0.8 ** t + popEffect - 2.2 * uGap - 1.5 * Math.max(0, inflation - 2) + (growth - 1), 5, 80)
-    const tension = clamp(38 + tensionEffect + 3.5 * uGap + 3 * Math.max(0, inflation - 2) + 0.25 * Math.max(0, 30 - popularity), 0, 100)
+    const popularity = clamp(28 + 14 * 0.8 ** t + popEffect + shock.popularity - 2.2 * uGap - 1.5 * Math.max(0, inflation - 2) + (growth - 1), 5, 80)
+    const tension = clamp(38 + tensionEffect + shock.tension + 3.5 * uGap + 3 * Math.max(0, inflation - 2) + 0.25 * Math.max(0, 30 - popularity), 0, 100)
     if (t > 0) capital = Math.min(100, capital + clamp(5 + (popularity - 30) * 0.25, 2, 12))
     capital -= capitalSpent
 
@@ -184,9 +213,9 @@ export function simulate(adoptions: Adoption[], scenario: Scenario, until = TERM
       prisonDensity: detainees / capacity * 100,
       energy,
       industry: 10 + d('industry'),
-      defense: 2.2 + d('defense'),
+      defense: 2.2 + d('defense') + shock.defense,
       ghg: 365 * 0.98 ** years * (1 + d('ghg') / 100),
-      fdi: Math.max(50, 1000 * (1 + d('fdi') / 100) * (1 + 0.07 * (rating - 17)) * (1 - 0.004 * Math.max(0, tension - 45)) * (1 + 0.05 * (growth - 1))),
+      fdi: Math.max(50, 1000 * (1 + (d('fdi') + shock.fdi) / 100) * (1 + 0.07 * (rating - 17)) * (1 - 0.004 * Math.max(0, tension - 45)) * (1 + 0.05 * (growth - 1))),
       popularity, tension, capital, reformBudget,
     })
 
@@ -205,10 +234,24 @@ export function simulate(adoptions: Adoption[], scenario: Scenario, until = TERM
 
 export interface JournalEntry { q: number; text: string; tone: 'good' | 'bad' | 'neutral' }
 
-export function buildJournal(path: Snapshot[], adoptions: Adoption[]): JournalEntry[] {
-  const entries: JournalEntry[] = []
+const scenarioEvents: Partial<Record<Scenario, JournalEntry[]>> = {
+  recession: [{ q: 6, tone: 'bad', text: 'Récession mondiale : la demande de nos partenaires s’effondre.' }],
+  energie: [{ q: 3, tone: 'bad', text: 'Choc énergétique : le gaz et le pétrole flambent.' }],
+  russie: [
+    { q: 1, tone: 'bad', text: 'Viginum révèle une campagne de désinformation russe visant le gouvernement et les investisseurs.' },
+    { q: 5, tone: 'bad', text: 'Cyberattaques contre des hôpitaux et des réseaux d’énergie, sabotages ferroviaires attribués à la Russie.' },
+    { q: 9, tone: 'bad', text: 'Crise militaire sur le flanc est de l’OTAN : l’énergie flambe, les capitaux fuient l’Europe.' },
+    { q: 9, tone: 'neutral', text: 'Union nationale : votre popularité remonte le temps de la crise.' },
+  ],
+}
+
+export function buildJournal(path: Snapshot[], adoptions: Adoption[], scenario: Scenario = 'calme'): JournalEntry[] {
+  const entries: JournalEntry[] = (scenarioEvents[scenario] ?? []).filter((e) => e.q < path.length)
+  if (scenario === 'russie' && path.length > 10 && path[10].defense > path[8].defense + 0.1) {
+    entries.push({ q: 10, tone: 'bad', text: `Loi de programmation militaire d’urgence : la défense monte à ${path[Math.min(path.length - 1, 12)].defense.toFixed(1).replace('.', ',')} % du PIB.` })
+  }
   for (const { reform, q } of adoptedReforms(adoptions)) {
-    if (q < path.length) entries.push({ q, tone: 'neutral', text: `Réforme adoptée : ${reform.title.toLowerCase()}${reform.delay ? ` (en vigueur ${quarterLabel(Math.min(TERM_QUARTERS, q + reform.delay))})` : ''}.` })
+    if (q < path.length) entries.push({ q, tone: 'neutral', text: `Réforme adoptée : ${reform.title.charAt(0).toLowerCase()}${reform.title.slice(1)}${reform.delay ? ` (en vigueur ${quarterLabel(Math.min(TERM_QUARTERS, q + reform.delay))})` : ''}.` })
   }
   for (let i = 1; i < path.length; i += 1) {
     const prev = path[i - 1]

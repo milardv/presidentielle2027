@@ -155,3 +155,10 @@
   .mp-reforms { grid-template-columns: 1fr; }
   .mp-method-grid { grid-template-columns: 1fr; }
 }
+
+.mp-programme { display: grid; grid-template-columns: minmax(240px, 340px) 1fr; gap: 20px; align-items: center; margin-top: 14px; padding: 14px 18px; border: 1px solid var(--edition-rule); background: var(--edition-paper); }
+.mp-programme label { display: grid; gap: 6px; }
+.mp-programme label span { color: var(--edition-muted); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.mp-programme select { width: 100%; min-height: 38px; padding: 0 10px; border: 1px solid var(--edition-ink); background: #fff; color: var(--edition-ink); font: inherit; font-size: 14px; }
+.mp-programme p { margin: 0; color: #405065; font-size: 13px; line-height: 1.55; }
+@media (max-width: 767px) { .mp-programme { grid-template-columns: 1fr; gap: 10px; padding: 12px; } }

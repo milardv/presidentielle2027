@@ -9,12 +9,13 @@ import { presidentRouteSeo } from '../seo/appRoutesSeo.js'
 import { reformById, reformThemes, reforms, driverMeta, type Driver, type Reform, type ReformTheme } from '../features/president/reforms'
 import { TERM_QUARTERS, buildJournal, quarterLabel, scenarios, simulate, type Adoption, type Scenario, type Snapshot } from '../features/president/simulation'
 import { financeKeys, indicators, maslowTiers, type IndicatorKey } from '../features/president/indicators'
+import { candidateById, candidateProgrammes, scheduleProgramme } from '../features/president/candidates'
 import { Sparkline, TrajectoryChart } from '../features/president/PresidentCharts'
 import '../president-sim.css'
 
 const STORAGE_KEY = 'moi-president-v1'
 
-interface SavedState { adoptions: Adoption[]; q: number; scenario: Scenario }
+interface SavedState { adoptions: Adoption[]; q: number; scenario: Scenario; candidate?: string }
 
 function loadState(): SavedState {
   try {
@@ -22,7 +23,7 @@ function loadState(): SavedState {
     if (raw) {
       const parsed = JSON.parse(raw) as SavedState
       if (Array.isArray(parsed.adoptions) && typeof parsed.q === 'number') {
-        return { adoptions: parsed.adoptions.filter((a) => reformById.has(a.id)), q: Math.min(TERM_QUARTERS, Math.max(0, parsed.q)), scenario: scenarios.some((s) => s.id === parsed.scenario) ? parsed.scenario : 'calme' }
+        return { adoptions: parsed.adoptions.filter((a) => reformById.has(a.id)), q: Math.min(TERM_QUARTERS, Math.max(0, parsed.q)), scenario: scenarios.some((s) => s.id === parsed.scenario) ? parsed.scenario : 'calme', candidate: parsed.candidate && candidateById.has(parsed.candidate) ? parsed.candidate : undefined }
       }
     }
   } catch { /* storage unavailable */ }
@@ -69,7 +70,7 @@ export default function PresidentSimulator() {
   const [selected, setSelected] = useState<IndicatorKey>('unemployment')
   const [theme, setTheme] = useState<ReformTheme | 'all'>('all')
   const [openReform, setOpenReform] = useState<string | null>(null)
-  const { adoptions, q, scenario } = state
+  const { adoptions, q, scenario, candidate } = state
 
   useEffect(() => {
     try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)) } catch { /* storage unavailable */ }
@@ -77,7 +78,7 @@ export default function PresidentSimulator() {
 
   const path = useMemo(() => simulate(adoptions, scenario, q), [adoptions, scenario, q])
   const baseline = useMemo(() => simulate([], scenario, q), [scenario, q])
-  const journal = useMemo(() => buildJournal(path, adoptions), [path, adoptions])
+  const journal = useMemo(() => buildJournal(path, adoptions, scenario), [path, adoptions, scenario])
   const now = path[path.length - 1]
   const start = path[0]
   const ended = q >= TERM_QUARTERS
@@ -88,12 +89,23 @@ export default function PresidentSimulator() {
 
   const advance = (steps: number) => setState((s) => ({ ...s, q: Math.min(TERM_QUARTERS, s.q + steps) }))
   const adopt = (reform: Reform) => setState((s) => ({ ...s, adoptions: [...s.adoptions, { id: reform.id, q: s.q }] }))
-  const cancel = (reform: Reform) => setState((s) => ({ ...s, adoptions: s.adoptions.filter((a) => !(a.id === reform.id && a.q === s.q)) }))
+  const cancel = (reform: Reform) => setState((s) => ({ ...s, adoptions: s.adoptions.filter((a) => !(a.id === reform.id && a.q >= s.q)) }))
   const reset = () => setState((s) => ({ adoptions: [], q: 0, scenario: s.scenario }))
+  const playCandidate = (id: string) => {
+    const programme = candidateById.get(id)
+    setState((s) => (programme ? { adoptions: scheduleProgramme(programme, s.scenario).adoptions, q: 0, scenario: s.scenario, candidate: id } : { adoptions: [], q: 0, scenario: s.scenario }))
+  }
+  const programme = candidate ? candidateById.get(candidate) : undefined
+  const dropped = programme ? programme.reforms.filter((id) => !adoptedIds.has(id)) : []
+  const lastPlanned = adoptions.reduce((max, a) => Math.max(max, a.q), 0)
 
   const reformStatus = (reform: Reform) => {
     const adoption = adoptions.find((a) => a.id === reform.id)
-    if (adoption) return adoption.q === q ? { kind: 'cancel' as const } : { kind: 'done' as const, text: `Adoptée ${quarterLabel(adoption.q)}` }
+    if (adoption) {
+      if (adoption.q === q) return { kind: 'cancel' as const, text: 'Retirer (ce trimestre)' }
+      if (adoption.q > q) return { kind: 'cancel' as const, text: `Prévue ${quarterLabel(adoption.q)} · retirer` }
+      return { kind: 'done' as const, text: `Adoptée ${quarterLabel(adoption.q)}` }
+    }
     if (ended) return { kind: 'blocked' as const, text: 'Mandat terminé' }
     const rival = reform.group ? adoptedGroups.get(reform.group) : undefined
     if (rival) return { kind: 'blocked' as const, text: `Incompatible avec « ${rival.title} »` }
@@ -154,6 +166,21 @@ export default function PresidentSimulator() {
           </div>
         </section>
         {scenarioInfo && scenario !== 'calme' && <p className="mp-scenario-note"><Info size={14} />{scenarioInfo.description}</p>}
+
+        <section className="mp-programme" aria-label="Programme d’un candidat">
+          <label>
+            <span>Jouer le programme d’un candidat</span>
+            <select value={candidate ?? ''} onChange={(e) => playCandidate(e.target.value)}>
+              <option value="">Programme libre</option>
+              {candidateProgrammes.map((c) => <option key={c.id} value={c.id}>{c.name} · {c.party}</option>)}
+            </select>
+          </label>
+          <p>
+            {programme
+              ? <>Le mandat repart de mai 2027 avec les {programme.reforms.length - dropped.length} réformes du catalogue que défend {programme.name.split(' / ')[0]}, adoptées dans l’ordre de ses priorités dès que le capital politique le permet (jusqu’en {quarterLabel(lastPlanned)}). {dropped.length > 0 && <>Faute de capital, pas adoptées : {dropped.map((id) => { const t = reformById.get(id)?.title ?? ''; return t.charAt(0).toLowerCase() + t.slice(1) }).join(' ; ')}.</>} Avancez le temps, retirez ou ajoutez des réformes pour tester des variantes.</>
+              : 'Choisissez un candidat pour appliquer automatiquement les réformes du catalogue qu’il défend publiquement. Son programme réel est plus large : seules les mesures chiffrées ici sont jouées.'}
+          </p>
+        </section>
 
         {ended && (
           <section className="mp-verdict">
@@ -266,7 +293,7 @@ export default function PresidentSimulator() {
                   {openReform === reform.id && <p className="mp-caveat">{reform.caveat}</p>}
                   <div className="mp-reform-action">
                     {status.kind === 'open' && <button type="button" className="mp-btn mp-btn-primary" onClick={() => adopt(reform)}><Flag size={15} />Faire adopter</button>}
-                    {status.kind === 'cancel' && <button type="button" className="mp-btn" onClick={() => cancel(reform)}><Undo2 size={15} />Retirer (ce trimestre)</button>}
+                    {status.kind === 'cancel' && <button type="button" className="mp-btn" onClick={() => cancel(reform)}><Undo2 size={15} />{status.text}</button>}
                     {status.kind === 'done' && <span className="mp-status is-done"><Check size={14} />{status.text}</span>}
                     {status.kind === 'blocked' && <span className="mp-status">{status.text}</span>}
                   </div>
