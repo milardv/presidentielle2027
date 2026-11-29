@@ -122,6 +122,8 @@ export const scenarioTermEvents: Record<string, TermEvent[]> = {
   calme: [],
   recession: [{ year: '2029', kind: 'crise', text: 'Récession mondiale' }],
   energie: [{ year: '2028', kind: 'crise', text: 'Choc énergétique' }],
+  pandemie: [{ year: '2029', kind: 'pandemie', text: 'Pandémie : confinements, chômage partiel, aides d’urgence' }],
+  attentats: [{ year: '2028', kind: 'attentat', text: 'Vague d’attentats, état d’urgence' }],
   russie: [
     { year: '2028', kind: 'ingerence', text: 'Cyberattaques et sabotages russes' },
     { year: '2029', kind: 'guerre', text: 'Crise militaire sur le flanc est de l’OTAN' },

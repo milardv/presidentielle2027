@@ -9,13 +9,15 @@ import { reformById, type Driver, type Reform, type ReformEffect } from './refor
 export const TERM_QUARTERS = 20
 
 export interface Adoption { id: string; q: number }
-export type Scenario = 'calme' | 'recession' | 'energie' | 'russie'
+export type Scenario = 'calme' | 'recession' | 'energie' | 'russie' | 'pandemie' | 'attentats'
 
 export const scenarios: { id: Scenario; label: string; description: string }[] = [
   { id: 'calme', label: 'Monde sans choc', description: 'Croissance mondiale régulière, pas de crise.' },
   { id: 'recession', label: 'Récession mondiale en 2029', description: 'Une année de récession chez nos partenaires, comme en 2009 en moins fort.' },
   { id: 'energie', label: 'Choc énergétique en 2028', description: 'Flambée du gaz et du pétrole pendant un an ; moins le pays dépend des importations, moins il souffre.' },
   { id: 'russie', label: 'Ingérence puis crise russe', description: 'Hypothèse calée sur les alertes publiques (Revue nationale stratégique 2025, renseignements allemand et danois : armée russe prête à tester l’OTAN vers 2029-2030). Désinformation et pressions dès 2027, cyberattaques et sabotages en 2028, crise militaire sur le flanc est en 2029 avec flambée de l’énergie, fuite des capitaux et rallonge militaire imposée. Une défense et une indépendance énergétique plus fortes amortissent le choc.' },
+  { id: 'pandemie', label: 'Pandémie en 2029', description: 'Un virus du type Covid-19 en 2029 : confinements, chute brutale de l’activité au premier semestre puis rebond, chômage partiel et aides d’urgence (environ 3 points de PIB par an pendant un an), hôpitaux saturés et files à l’aide alimentaire.' },
+  { id: 'attentats', label: 'Vague d’attentats en 2028', description: 'Une série d’attentats comme en 2015 : union nationale de courte durée, tension durable, tourisme et investissements en recul, dépenses de sécurité en hausse.' },
 ]
 
 export interface Snapshot {
@@ -85,8 +87,8 @@ function budgetAt(reform: Reform, adoptedAt: number, t: number) {
   return reform.budget * Math.min(1, (t - start + 1) / Math.max(1, reform.budgetRamp))
 }
 
-interface Shock { growth: number; inflation: number; spread: number; tension: number; fdi: number; popularity: number; defense: number }
-const noShock: Shock = { growth: 0, inflation: 0, spread: 0, tension: 0, fdi: 0, popularity: 0, defense: 0 }
+interface Shock { growth: number; inflation: number; spread: number; tension: number; fdi: number; popularity: number; defense: number; spending: number; cushion: number; foodAid: number; doctors: number; ratingHold: boolean }
+const noShock: Shock = { growth: 0, inflation: 0, spread: 0, tension: 0, fdi: 0, popularity: 0, defense: 0, spending: 0, cushion: 0, foodAid: 0, doctors: 0, ratingHold: false }
 
 // Russian scenario: hybrid pressure from the start of the term, cyberattacks and sabotage in 2028,
 // a military crisis on NATO's eastern flank in 2029. Deterrence (defence spending) and energy
@@ -112,6 +114,34 @@ function russianShock(t: number, energyIndep: number, defense: number): Shock {
   return shock
 }
 
+// Covid-like pandemic from T1 2029: lockdown slump then rebound; short-time work absorbs most of the
+// job losses (cushion) at the cost of emergency spending, as in 2020; agencies look through the
+// temporary deficit until 2030.
+function pandemicShock(t: number): Shock {
+  const growth: Record<number, number> = { 7: -18, 8: -6, 9: 9, 10: 6, 11: 2 }
+  if (t < 7 || t > 13) return noShock
+  return {
+    ...noShock,
+    growth: growth[t] ?? 0,
+    inflation: t <= 8 ? -0.6 : t >= 11 ? 1.2 : 0,
+    tension: t <= 9 ? 10 : 4,
+    popularity: t === 7 ? 6 : t <= 9 ? -2 : 0,
+    spending: t <= 10 ? 3 : t <= 12 ? 1.2 : 0,
+    cushion: 0.75,
+    ratingHold: t <= 11,
+    foodAid: t <= 10 ? 15 : 5,
+    doctors: t <= 9 ? 0.15 : 0,
+    fdi: t <= 9 ? -12 : -4,
+  }
+}
+
+// Wave of attacks in T2-T3 2028, comparable to 2015-2016.
+function terrorShock(t: number): Shock {
+  if (t < 4) return noShock
+  if (t <= 5) return { ...noShock, growth: -0.5, tension: 12, popularity: t === 4 ? 9 : 4, fdi: -8, spending: 0.1 }
+  return { ...noShock, tension: 5, fdi: t <= 9 ? -4 : 0, spending: 0.1 }
+}
+
 function scenarioShock(scenario: Scenario, t: number, energyIndep: number, defense: number): Shock {
   if (scenario === 'recession' && t >= 6 && t <= 9) return { ...noShock, growth: t === 6 ? -2 : -3, inflation: -0.4 }
   if (scenario === 'energie' && t >= 3 && t <= 6) {
@@ -119,6 +149,8 @@ function scenarioShock(scenario: Scenario, t: number, energyIndep: number, defen
     return { ...noShock, growth: -1.2 * exposure, inflation: 3 * exposure }
   }
   if (scenario === 'russie') return russianShock(t, energyIndep, defense)
+  if (scenario === 'pandemie') return pandemicShock(t)
+  if (scenario === 'attentats') return terrorShock(t)
   return noShock
 }
 
@@ -170,7 +202,7 @@ export function simulate(adoptions: Adoption[], scenario: Scenario, until = TERM
     const impulse = 0.5 * (reformBudget - (budgets[t - 4] ?? 0)) / gdp * 100
     const growth = 1.0 + d('growth') + impulse - 0.35 * Math.max(0, oat - 3.5) + shock.growth
     const inflation = 1.7 + d('inflation') + shock.inflation
-    const primary = 2.0 + reformBudget / gdp * 100 + shock.defense - 0.5 * (growth - 1.0)
+    const primary = 2.0 + reformBudget / gdp * 100 + shock.defense + shock.spending - 0.5 * (growth - 1.0)
     const interest = rEff / 100 * debt
     const deficit = primary + interest / gdp * 100
     const debtRatio = debt / gdp * 100
@@ -179,7 +211,7 @@ export function simulate(adoptions: Adoption[], scenario: Scenario, until = TERM
     const trend = debtRatio - (ratios[t - 4] ?? ratios[0])
     const fundamentals = 17 - 0.08 * (debtRatio - 119.5) - 0.35 * (deficit - 5) - 0.12 * Math.max(0, trend) + 0.1 * Math.max(0, -trend) + d('rating')
     const gap = fundamentals - rating
-    if (t > 0 && t % 2 === 0 && Math.abs(gap) > 0.75) rating = Math.max(9, rating + Math.sign(gap) * Math.min(3, Math.floor(Math.abs(gap) + 0.25)))
+    if (t > 0 && t % 2 === 0 && !shock.ratingHold && Math.abs(gap) > 0.75) rating = Math.max(9, rating + Math.sign(gap) * Math.min(3, Math.floor(Math.abs(gap) + 0.25)))
     outlook = gap > 0.4 ? 1 : gap < -0.4 ? -1 : 0
     oat = 3.5 + 0.03 * (debtRatio - 119.5) + 0.08 * (deficit - 5) - 0.3 * (rating - 17) + d('spread') + shock.spread
 
@@ -191,7 +223,7 @@ export function simulate(adoptions: Adoption[], scenario: Scenario, until = TERM
     const capacity = 62.5 + years + d('prisonPlaces')
     const detainees = 85 * 1.015 ** years
 
-    const popularity = clamp(28 + 14 * 0.8 ** t + popEffect + shock.popularity - 2.2 * uGap - 1.5 * Math.max(0, inflation - 2) + (growth - 1), 5, 80)
+    const popularity = clamp(28 + 14 * 0.8 ** t + popEffect + shock.popularity - 2.2 * uGap - 1.5 * Math.max(0, inflation - 2) + (clamp(growth, -3, 4) - 1), 5, 80)
     const tension = clamp(38 + tensionEffect + shock.tension + 3.5 * uGap + 3 * Math.max(0, inflation - 2) + 0.25 * Math.max(0, 30 - popularity), 0, 100)
 
     snapshots.push({
@@ -202,14 +234,14 @@ export function simulate(adoptions: Adoption[], scenario: Scenario, until = TERM
       vacancies: 380 * (1 + d('vacancies') / 100) * (1 + 0.05 * (growth - 1)),
       workGain: 760 + d('workGain'),
       poverty,
-      foodAid: 2.4 * (poverty / 15.4) ** 1.6 * (1 + 0.04 * Math.max(0, inflation - 2)) * (1 + d('foodAid') / 100),
+      foodAid: 2.4 * (poverty / 15.4) ** 1.6 * (1 + 0.04 * Math.max(0, inflation - 2)) * (1 + (d('foodAid') + shock.foodAid) / 100),
       homeless, housingStarts, hlmDemand, noDoctor,
       prisonDensity: detainees / capacity * 100,
       energy,
       industry: 10 + d('industry'),
       defense: 2.2 + d('defense') + shock.defense,
       ghg: 365 * 0.98 ** years * (1 + d('ghg') / 100),
-      fdi: Math.max(50, 1000 * (1 + (d('fdi') + shock.fdi) / 100) * (1 + 0.07 * (rating - 17)) * (1 - 0.004 * Math.max(0, tension - 45)) * (1 + 0.05 * (growth - 1))),
+      fdi: Math.max(50, 1000 * (1 + (d('fdi') + shock.fdi) / 100) * (1 + 0.07 * (rating - 17)) * (1 - 0.004 * Math.max(0, tension - 45)) * (1 + 0.05 * (clamp(growth, -4, 6) - 1))),
       popularity, tension, reformBudget,
     })
 
@@ -218,10 +250,10 @@ export function simulate(adoptions: Adoption[], scenario: Scenario, until = TERM
     gdp *= 1 + (growth + inflation) / 400
     debt += deficit / 100 * gdp / 4
     rEff += (oat - rEff) * 0.035
-    uCyc += -0.4 * (growth - 1.1) / 4
+    uCyc += -0.4 * (growth - shock.growth * shock.cushion - 1.1) / 4
     homeless *= 1 + (2.5 + d('homeless') - (housingStarts - 275) * 0.02 + 0.6 * uGap) / 400
     hlmDemand = Math.max(1, hlmDemand + (0.05 - (housingStarts - 275) * 0.0025 + 0.02 * uGap) / 4)
-    noDoctor = Math.max(1, noDoctor + (0.1 + d('doctors')) / 4)
+    noDoctor = Math.max(1, noDoctor + (0.1 + d('doctors') + shock.doctors) / 4)
   }
   return snapshots
 }
@@ -231,6 +263,15 @@ export interface JournalEntry { q: number; text: string; tone: 'good' | 'bad' | 
 const scenarioEvents: Partial<Record<Scenario, JournalEntry[]>> = {
   recession: [{ q: 6, tone: 'bad', text: 'Récession mondiale : la demande de nos partenaires s’effondre.' }],
   energie: [{ q: 3, tone: 'bad', text: 'Choc énergétique : le gaz et le pétrole flambent.' }],
+  pandemie: [
+    { q: 7, tone: 'bad', text: 'Pandémie : confinement général, les hôpitaux saturent.' },
+    { q: 7, tone: 'neutral', text: 'Chômage partiel et aides d’urgence : l’État soutient les revenus « quoi qu’il en coûte ».' },
+    { q: 9, tone: 'good', text: 'Déconfinement : l’activité rebondit.' },
+  ],
+  attentats: [
+    { q: 4, tone: 'bad', text: 'Vague d’attentats : union nationale et état d’urgence.' },
+    { q: 6, tone: 'neutral', text: 'Le tourisme et les investissements étrangers reculent ; les dépenses de sécurité augmentent.' },
+  ],
   russie: [
     { q: 1, tone: 'bad', text: 'Viginum révèle une campagne de désinformation russe visant le gouvernement et les investisseurs.' },
     { q: 5, tone: 'bad', text: 'Cyberattaques contre des hôpitaux et des réseaux d’énergie, sabotages ferroviaires attribués à la Russie.' },
