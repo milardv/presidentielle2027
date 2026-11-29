@@ -1,10 +1,14 @@
 import { budget2027Article } from './budget2027Article.js'
+import { ecologistesVoteArticle } from './ecologistesVoteArticle.js'
+import { programmeLisnardArticle } from './programmeLisnardArticle.js'
 import { primaireDemocratesArticle } from './primaireDemocratesArticle.js'
 import { programmeMelenchonArticle } from './programmeMelenchonArticle.js'
 import { primaireDroiteCentreDatesArticle } from './primaireDroiteCentreDatesArticle.js'
 import { semaineRecompositionArticle } from './semaineRecompositionArticle.js'
 
 export const actuArticles = [
+programmeLisnardArticle,
+ecologistesVoteArticle,
 semaineRecompositionArticle,
 primaireDroiteCentreDatesArticle,
 programmeMelenchonArticle,

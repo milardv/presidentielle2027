@@ -64,6 +64,7 @@ export const personas: Persona[] = [
       { reform: 'assurance-chomage', delta: -0.5, text: 'Le durcissement de l’assurance chômage raccourcit ses droits.' },
       { reform: 'retraite-60', delta: 0.4, text: 'La retraite à 60 ans rapproche sa sortie du marché du travail.' },
       { reform: 'retraite-65', delta: -0.5, text: 'La retraite à 65 ans l’oblige à tenir trois ans de plus.' },
+      { reform: 'contrat-unique', delta: 0.3, text: 'Avec le contrat unique, les employeurs hésitent moins à embaucher un senior.' },
     ],
   },
   {
@@ -88,6 +89,8 @@ export const personas: Persona[] = [
       { reform: 'plan-sante', delta: 0.4, text: 'Le plan santé recrute dans son service : moins de rappels sur ses repos.' },
       { reform: 'tva-energie', delta: 0.3, text: 'La TVA réduite allège sa facture de chauffage.' },
       { reform: 'cheque-alimentaire', delta: 0.3, text: 'La sécurité sociale de l’alimentation l’aide à mieux nourrir ses enfants.' },
+      { reform: 'csg-activite', delta: 0.5, text: 'La baisse de la CSG ajoute environ 45 € à son salaire net.' },
+      { reform: 'economies-100', delta: -0.5, text: 'Le grand plan d’économies gèle des postes dans son hôpital.' },
     ],
   },
   {
@@ -131,6 +134,7 @@ export const personas: Persona[] = [
       { reform: 'logement-d-abord', delta: 1, text: 'Le plan Logement d’abord lui ouvre directement un logement accompagné.' },
       { reform: 'hlm-150k', delta: 0.5, text: 'La relance des HLM fait avancer son dossier de logement social.' },
       { reform: 'encadrement-loyers', delta: 0.2, text: 'L’encadrement des loyers rend un studio accessible avec son petit salaire.' },
+      { reform: 'economies-100', delta: -0.4, text: 'Les coupes budgétaires réduisent les places d’hébergement d’urgence.' },
     ],
   },
   {
@@ -152,6 +156,7 @@ export const personas: Persona[] = [
       { reform: 'regulation-medecins', delta: 0.7, text: 'La régulation de l’installation amène un jeune médecin dans sa ville.' },
       { reform: 'plan-sante', delta: 0.5, text: 'Le plan santé finance une maison de santé près de chez elle.' },
       { reform: 'tva-energie', delta: 0.3, text: 'La TVA réduite sur l’énergie allège sa facture de chauffage.' },
+      { reform: 'economies-100', delta: -0.3, text: 'Le gel des prestations rogne sa petite pension.' },
     ],
   },
   {
@@ -176,6 +181,8 @@ export const personas: Persona[] = [
       { reform: 'preference-europeenne', delta: 0.4, text: 'La préférence européenne lui ouvre des marchés publics.' },
       { reform: 'nucleaire', delta: 0.2, text: 'La relance du nucléaire sécurise le prix de son électricité.' },
       { reform: 'fin-35h', delta: 0.3, text: 'La fin des 35 heures lui donne de la souplesse sur les plannings.' },
+      { reform: 'contrat-unique', delta: 0.3, text: 'Le contrat unique simplifie ses embauches.' },
+      { reform: 'csg-activite', delta: 0.2, text: 'La baisse de la CSG rend ses offres d’emploi plus attractives.' },
       { reform: 'smic-1600', delta: -0.4, text: 'Le SMIC à 1 600 € alourdit sa masse salariale.' },
       { reform: 'cotisations', delta: -0.4, text: 'La hausse des cotisations rogne ses marges.' },
       { reform: 'frexit', delta: -1.5, text: 'La sortie de l’euro coupe ses fournisseurs et renchérit ses machines.' },

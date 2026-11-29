@@ -13,6 +13,7 @@ export const candidateProgrammes: CandidateProgramme[] = [
   { id: 'attal', name: 'Gabriel Attal', party: 'Renaissance', reforms: ['assurance-chomage', 'rsa-activite', 'prime-activite', 'fraude', 'reconversion', 'defense-3', 'allocation-unique'] },
   { id: 'philippe', name: 'Édouard Philippe', party: 'Horizons', reforms: ['retraite-65', 'economies-40', 'regle-or', 'assurance-chomage', 'niches', 'nucleaire', 'defense-3', 'choc-offre', 'fin-35h'] },
   { id: 'retailleau', name: 'Bruno Retailleau', party: 'Les Républicains', reforms: ['immigration', 'economies-40', 'regle-or', 'impots-production', 'fraude', 'assurance-chomage', 'rsa-activite', 'prisons', 'nucleaire', 'defense-3', 'choc-offre', 'allocation-unique'] },
+  { id: 'lisnard', name: 'David Lisnard', party: 'Nouvelle Énergie', reforms: ['economies-100', 'retraite-65', 'csg-activite', 'impots-production', 'contrat-unique', 'fin-35h', 'choc-offre', 'immigration', 'prisons', 'defense-3', 'succession'] },
   { id: 'bardella', name: 'Jordan Bardella / Marine Le Pen', party: 'Rassemblement national', reforms: ['tva-energie', 'retraite-62', 'immigration', 'priorite-nationale', 'fraude', 'prisons', 'plan-sante', 'nucleaire', 'choc-offre'] },
   { id: 'zemmour', name: 'Éric Zemmour', party: 'Reconquête', reforms: ['immigration', 'priorite-nationale', 'impots-production', 'prisons'] },
 ]

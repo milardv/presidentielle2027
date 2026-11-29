@@ -14,8 +14,20 @@
   </url>
   <url>
     <loc>https://electionpresidentielle2027.com/actu/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://electionpresidentielle2027.com/actu/programme-lisnard-2027-economies-csg-retraites/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://electionpresidentielle2027.com/actu/ecologistes-vote-tondelier-melenchon-glucksmann-decembre-2026/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>

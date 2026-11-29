@@ -1,0 +1,81 @@
+export const ecologistesVoteArticle = {
+  slug: 'ecologistes-vote-tondelier-melenchon-glucksmann-decembre-2026',
+  path: '/actu/ecologistes-vote-tondelier-melenchon-glucksmann-decembre-2026/',
+  category: 'Actualité',
+  eyebrow: 'La gauche avant le vote des adhérents',
+  title: 'Tondelier, Mélenchon ou Glucksmann : les Écologistes face à leur choix de décembre',
+  description: 'Du 10 au 13 décembre 2026, les adhérents des Écologistes choisiront entre une candidature autonome de Marine Tondelier, un soutien à Jean-Luc Mélenchon ou un ralliement à Raphaël Glucksmann. Le point sur un vote qui divise le parti.',
+  standfirst: 'Depuis que Marine Tondelier s’est dite « prête » à une coalition autour de Jean-Luc Mélenchon, le 18 novembre sur France 2, Les Écologistes vivent une crise ouverte : cadres en fronde, départs, contestation des règles du vote. La consultation des adhérents, du 10 au 13 décembre, dira si le parti garde un candidat à la présidentielle et avec qui il fait campagne.',
+  publishedAt: '2026-11-29',
+  readingMinutes: 6,
+  image: '/actu/urne-bureau-de-vote-2007.webp',
+  imagePosition: '50% 40%',
+  imageAlt: 'Une urne transparente posée sur la table d’un bureau de vote, à côté d’un exemplaire du Code électoral',
+  imageCredit: 'Rama · Wikimedia Commons · CC BY-SA 2.0 FR',
+  imageCreditUrl: 'https://commons.wikimedia.org/wiki/File:Election_2007_MG_2768.jpg',
+  imageLicenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/fr/deed.fr',
+  imageCaption: 'Bureau de vote lors de l’élection présidentielle de 2007. Photo d’illustration redimensionnée et compressée pour le web : elle ne montre pas la consultation des Écologistes.',
+  keywords: ['Les Écologistes vote décembre 2026', 'Marine Tondelier Mélenchon coalition', 'Tondelier candidature 2027', 'Écologistes Glucksmann', 'gauche présidentielle 2027'],
+  opening: 'Un parti peut renoncer à présenter son propre candidat sans renoncer à peser. C’est le pari que Marine Tondelier a mis sur la table, et que contestent une partie de ses cadres. Cet article reprend les déclarations datées, l’organisation du vote et les positions en présence, en distinguant les faits rapportés par la presse des préférences prêtées aux adhérents, qui ne sont à ce stade que des indications.',
+  keyPoints: [
+    { value: '10-13 déc.', label: 'consultation des adhérents des Écologistes' },
+    { value: '3', label: 'options : candidature autonome, Mélenchon ou Glucksmann' },
+    { value: '2 à 4 %', label: 'intentions de vote de Marine Tondelier selon les enquêtes citées par la presse' },
+  ],
+  method: 'Article arrêté au 29 novembre 2026. Les déclarations viennent de franceinfo, du JDD, de Reporterre, d’Ouest-France et du Journal du Net ; les préférences internes rapportées par Reporterre proviennent d’une source anonyme du parti et sont présentées comme telles. Les départs et la création d’un nouveau mouvement sont rapportés d’après Média Web et Reporterre. Les intentions de vote sont des ordres de grandeur cités par la presse, pas une enquête unique.',
+  sources: [
+    { id: 1, label: '« Je suis prête à travailler à une coalition autour de Jean-Luc Mélenchon »', publisher: 'franceinfo · journal de 20 heures de France 2, 18 novembre 2026', url: 'https://www.franceinfo.fr/elections/presidentielle-2027-je-suis-prete-a-travailler-a-une-coalition-autour-de-jean-luc-melenchon-declare-l-ecologiste-marine-tondelier-au-20-heures-de-france-2_8288519.html' },
+    { id: 2, label: 'Mélenchon salue l’offre de coalition de Tondelier', publisher: 'Journal du Net', url: 'https://www.journaldunet.com/business/action-publique/1558289-melenchon-salue-l-offre-de-coalition-de-tondelier/' },
+    { id: 3, label: 'Tondelier demande à Mélenchon de sortir de son « couloir de natation »', publisher: 'Le JDD', url: 'https://www.lejdd.fr/politique/presidentielle-2027-tondelier-demande-a-melenchon-de-sortir-de-son-couloir-de-natation-189207' },
+    { id: 4, label: 'Fronde chez les Écologistes : 70 cadres défient Tondelier', publisher: 'Le JDD', url: 'https://www.lejdd.fr/politique/presidentielle-2027-fronde-chez-les-ecologistes-70-cadres-defient-tondelier-sur-son-rapprochement-avec-melenchon-189255' },
+    { id: 5, label: 'Marine Tondelier « prête » à rallier Jean-Luc Mélenchon : de nombreux soutiens et quelques démissions', publisher: 'Reporterre', url: 'https://reporterre.net/Marine-Tondelier-prete-a-rallier-Jean-Luc-Melenchon-de-nombreux-soutiens-et-quelques' },
+    { id: 6, label: 'Rallier le candidat LFI ou continuer seuls : le dilemme des écologistes d’Anjou', publisher: 'Ouest-France', url: 'https://www.ouest-france.fr/politique/presidentielle-je-voterai-en-mon-ame-et-conscience-rallier-le-candidat-lfi-ou-continuer-seuls-le-dilemme-des-ecologistes-danjou-3fec5500-e8e8-11f1-86c1-70195b4d2e52' },
+    { id: 7, label: 'Les Écologistes face à trois stratégies et à leurs divisions', publisher: 'Média Web', url: 'https://media-web.fr/presidentielle-2027-les-ecologistes-face-a-trois-strategies-et-a-leurs-divisions/' },
+    { id: 8, label: 'Tondelier ouvre la porte d’une alliance avec LFI', publisher: 'Investir', url: 'https://www.investirmag.fr/ecologistes-tondelier-ouvre-la-porte-dune-alliance-avec-lfi/' },
+    { id: 9, label: 'Présidentielle 2027 : la liste des candidats déclarés et potentiels', publisher: 'LCP', url: 'https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-declares-et-potentiels-444932' },
+  ],
+  sections: [
+    {
+      id: 'declaration', number: '01', title: 'Une phrase au 20 heures',
+      paragraphs: [
+        { text: 'Le mercredi 18 novembre, sur le plateau du 20 heures de France 2, Marine Tondelier a déclaré : « Je suis prête, et les Écologistes sont prêts, à travailler à une coalition autour de la candidature de Jean-Luc Mélenchon. » Elle a reconnu une dynamique « indéniable » en faveur du candidat insoumis, alors que sa propre candidature peine dans les enquêtes d’opinion.', sources: [1] },
+        { text: 'Jean-Luc Mélenchon a salué cette ouverture. La secrétaire nationale des Écologistes lui a toutefois demandé de sortir de son « couloir de natation », autrement dit d’élargir son discours au-delà de son électorat, comme condition d’une coalition.', sources: [2, 3] },
+        { text: 'Elle reste candidate en attendant le vote. Le 24 novembre, elle a confirmé maintenir sa candidature sous réserve de la consultation interne, et se dit prête à la retirer « s’il y a un chemin de victoire » pour la gauche.', sources: [9, 8] },
+      ],
+    },
+    {
+      id: 'trois-options', number: '02', title: 'Trois options soumises aux adhérents',
+      paragraphs: [
+        { text: 'Du 10 au 13 décembre 2026, les adhérents devront choisir entre trois scénarios : maintenir une candidature autonome portée par Marine Tondelier, soutenir Jean-Luc Mélenchon, ou se rallier à Raphaël Glucksmann, vainqueur de la primaire sociale-démocrate d’octobre.', sources: [7, 5] },
+        { text: 'Selon une source interne citée par Reporterre, les préférences ne penchent pas vers Raphaël Glucksmann : ce qui se dégagerait serait soit le soutien à Jean-Luc Mélenchon, soit l’autonomie. Ce n’est qu’une indication, pas un sondage des adhérents.', sources: [5] },
+        { text: 'Le mode de scrutin lui-même fait débat. Sandrine Rousseau, favorable au ralliement à Jean-Luc Mélenchon, critique l’hypothèse d’un vote préférentiel, où les adhérents classeraient les options au lieu d’en choisir une seule. Un cadre du parti a de son côté reproché à Marine Tondelier d’avoir « éliminé de fait deux des trois options » par sa déclaration télévisée.', sources: [7, 5] },
+      ],
+      table: {
+        caption: 'Les trois options du vote des 10-13 décembre',
+        headers: ['Option', 'Ce qu’elle implique', 'Qui la défend'],
+        rows: [
+          ['Candidature autonome', 'Marine Tondelier reste candidate jusqu’au premier tour', 'Environ 70 élus et cadres, selon le JDD'],
+          ['Soutien à Mélenchon', 'Coalition autour du candidat de LFI', 'Marine Tondelier s’y dit prête ; Sandrine Rousseau'],
+          ['Ralliement à Glucksmann', 'Accord avec la gauche sociale-démocrate', 'Une cinquantaine d’élus'],
+        ],
+        sources: [4, 5, 7],
+      },
+    },
+    {
+      id: 'fronde', number: '03', title: 'Une fronde et des départs',
+      paragraphs: [
+        { text: 'L’ouverture vers Jean-Luc Mélenchon a déclenché une fronde. Selon le JDD, 70 élus et cadres réclament une candidature autonome en 2027, tandis qu’une cinquantaine d’élus appellent à soutenir Raphaël Glucksmann.', sources: [4, 7] },
+        { text: 'Reporterre fait état de nombreux soutiens à la démarche de Marine Tondelier, mais aussi de démissions. Selon Média Web, Yannick Jadot et plusieurs élus ont quitté le parti pour lancer un mouvement baptisé « Écologistes et démocrates », en désaccord avec le rapprochement avec La France insoumise.', sources: [5, 7] },
+        { text: 'Sur le terrain, le choix divise aussi les militants. Dans le Maine-et-Loire, Ouest-France rapporte des adhérents partagés entre le ralliement au candidat insoumis et la poursuite d’une campagne autonome, plusieurs disant qu’ils voteront « en leur âme et conscience ».', sources: [6] },
+      ],
+    },
+    {
+      id: 'enjeux', number: '04', title: 'Ce que le vote changera pour la présidentielle',
+      paragraphs: [
+        { text: 'Les enquêtes citées par la presse donnent à Marine Tondelier entre 2 et 4 % des intentions de vote, quand Jean-Luc Mélenchon approche les 20 % dans certaines d’entre elles. Un retrait des Écologistes réduirait le nombre de candidatures à gauche, où François Ruffin s’est déjà retiré le 21 novembre.', sources: [8, 9] },
+        { text: 'Notre analyse : le vote ne tranchera pas seulement une candidature. Il dira si la gauche se structure autour de deux pôles, insoumis et social-démocrate, ou si l’écologie politique garde une voix propre au premier tour. Dans les trois cas, les reports de voix restent incertains : une consigne de parti ne se traduit pas mécaniquement dans les urnes.', sources: [7] },
+        { text: 'À suivre : le résultat de la consultation, attendu à l’issue du vote le 13 décembre, puis la réaction de Raphaël Glucksmann et de Jean-Luc Mélenchon, et les éventuels nouveaux départs.', sources: [5, 7] },
+      ],
+    },
+  ],
+}

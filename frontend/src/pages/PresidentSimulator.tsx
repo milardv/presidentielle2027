@@ -13,6 +13,7 @@ import { financeKeys, indicators, maslowTiers, type IndicatorKey } from '../feat
 import { candidateById, candidateProgrammes, programmeAdoptions } from '../features/president/candidates'
 import { PersonasSection } from '../features/president/PersonasSection'
 import { SectionNav } from '../features/president/SectionNav'
+import { MyProgramme } from '../features/president/MyProgramme'
 import { AchievementsSection } from '../features/president/AchievementsSection'
 import { AnimatedNumber, Bursts, ScoreRing, ScreenFlash, ToastStack } from '../features/president/fx'
 import { makeParticles, type BurstSpec, type Toast } from '../features/president/fxModel'
@@ -126,6 +127,7 @@ export default function PresidentSimulator() {
   const [progress, setProgress] = useState<Progress>(loadProgress)
   const [fresh, setFresh] = useState<string | null>(null)
   const [justAdopted, setJustAdopted] = useState<string | null>(null)
+  const [tab, setTab] = useState<'simulateur' | 'programme'>(() => (typeof window !== 'undefined' && window.location.hash === '#mon-programme' ? 'programme' : 'simulateur'))
   const fxId = useRef(0)
   const timers = useRef(new Map<number, number>())
   const [consoleRef, animateConsole] = useAnimate<HTMLElement>()
@@ -265,6 +267,19 @@ export default function PresidentSimulator() {
     }
   }
   const programme = candidate ? candidateById.get(candidate) : undefined
+  const switchTab = (next: 'simulateur' | 'programme') => {
+    setTab(next)
+    try { window.history.replaceState(null, '', next === 'programme' ? '#mon-programme' : window.location.pathname) } catch { /* history unavailable */ }
+  }
+  const playProgramme = (ids: string[], candidateId?: string) => {
+    setRun(null)
+    const next: SavedState = { adoptions: ids.map((id) => ({ id, q: 0 })), q: 0, scenario, candidate: candidateId }
+    setState(next)
+    switchTab('simulateur')
+    burstAt(window.innerWidth / 2, window.innerHeight * 0.35, 46, 1.5)
+    reactTo(next, 0, { events: false })
+    window.setTimeout(() => document.getElementById('commandes')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }), 60)
+  }
 
   const reformStatus = (reform: Reform) => {
     const adoption = adoptions.find((a) => a.id === reform.id)
@@ -301,6 +316,17 @@ export default function PresidentSimulator() {
           </ol>
         </section>
 
+        <div className="mp-tabs" role="tablist" aria-label="Vues du simulateur">
+          {([['simulateur', 'Simulateur'], ['programme', 'Mon programme']] as const).map(([id, label]) => (
+            <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? 'is-active' : ''} onClick={() => switchTab(id)}>
+              {tab === id && <motion.span layoutId="mp-tab-pill" className="mp-tab-pill" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
+              <span>{label}</span>
+              {id === 'programme' && <small>optimal</small>}
+            </button>
+          ))}
+        </div>
+
+        {tab === 'programme' ? <MyProgramme onPlay={playProgramme} /> : (<>
         <section className="mp-console" id="commandes" aria-label="Commandes du mandat" ref={consoleRef}>
           <div className="mp-clock">
             <span>Nous sommes en</span>
@@ -541,6 +567,7 @@ export default function PresidentSimulator() {
         </section>
 
         <PresidentRecords path={path} scenario={scenario} />
+        </>)}
 
         <section className="mp-section mp-method" id="methode">
           <header className="mp-section-head"><h2>Comment fonctionne le simulateur</h2></header>
@@ -551,7 +578,7 @@ export default function PresidentSimulator() {
           </div>
         </section>
       </main>
-      <SectionNav ended={ended} />
+      {tab === 'simulateur' && <SectionNav ended={ended} />}
       <ToastStack toasts={toasts} onDismiss={(id) => setToasts((list) => list.filter((t) => t.id !== id))} />
       <Bursts bursts={bursts} />
       <ScreenFlash flash={flash} />

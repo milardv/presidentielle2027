@@ -109,12 +109,20 @@ export const reforms: Reform[] = [
     caveat: 'Mesure universelle : elle profite davantage, en euros, aux ménages qui consomment le plus d’énergie. Coût estimé entre 10 et 13 Md€.',
   },
   {
-    id: 'economies-40', theme: 'finances', title: 'Plan de 40 Md€ d’économies sur la dépense publique',
+    id: 'economies-40', theme: 'finances', group: 'economies', title: 'Plan de 40 Md€ d’économies sur la dépense publique',
     summary: 'Non-remplacement de fonctionnaires, gel de prestations, réduction des aides aux entreprises et des opérateurs de l’État.',
     carriers: 'Philippe, Lisnard, Retailleau',
     budget: -40, budgetRamp: 12, delay: 2, popularity: -7, tension: 14,
     effects: { growth: { d: -0.25, ramp: 8, duration: 8 }, poverty: { d: 0.4, ramp: 12 }, rating: { d: 0.4 }, spread: { d: -0.1 }, doctors: { d: 0.05 }, homeless: { d: 0.8 } },
     caveat: 'Effet multiplicateur de court terme estimé entre 0,5 et 1 par l’OFCE : réduire la dépense freine d’abord l’activité. Le détail des coupes décide de qui paie.',
+  },
+  {
+    id: 'economies-100', theme: 'finances', group: 'economies', title: 'Grand plan d’économies : 100 Md€ par an en fin de mandat',
+    summary: 'Suppression d’agences et d’opérateurs, moins d’agents administratifs, simplification massive, gel des prestations les plus élevées.',
+    carriers: 'Lisnard (200 Md€ d’économies visées d’ici 2032, 8 points de PIB en dix ans)',
+    budget: -100, budgetRamp: 16, delay: 2, popularity: -12, tension: 24,
+    effects: { growth: { d: -0.6, ramp: 8, duration: 8 }, poverty: { d: 0.8, ramp: 16 }, rating: { d: 0.9 }, spread: { d: -0.25 }, doctors: { d: 0.1 }, homeless: { d: 1.2 }, fdi: { d: 4, ramp: 8 } },
+    caveat: 'Aucun pays n’a réduit sa dépense de plusieurs points de PIB sans freiner d’abord l’activité (multiplicateur de 0,5 à 1 selon l’OFCE). Le simulateur ne joue que la moitié de l’objectif de Lisnard sur le mandat ; le résultat dépend entièrement de ce qui est coupé.',
   },
   {
     id: 'regle-or', theme: 'finances', title: 'Inscrire une règle d’or budgétaire dans la Constitution',
@@ -139,6 +147,22 @@ export const reforms: Reform[] = [
     budget: -12, budgetRamp: 4, delay: 2, popularity: -4, tension: 6,
     effects: { growth: { d: -0.05 }, housingStarts: { d: -5, ramp: 6 } },
     caveat: 'Les quelque 470 niches coûtent plus de 80 Md€ par an. Chacune a ses bénéficiaires, ce qui explique qu’elles résistent aux rabots.',
+  },
+  {
+    id: 'csg-activite', theme: 'finances', title: 'Baisser la CSG sur les revenus d’activité de 9,2 % à 6,6 %',
+    summary: 'Hausse directe du salaire net d’environ 2,6 % du brut, pour que le travail paie davantage.',
+    carriers: 'Lisnard',
+    budget: 30, budgetRamp: 2, delay: 1, popularity: 6, tension: -3,
+    effects: { workGain: { d: 45 }, growth: { d: 0.15, ramp: 4 }, unemployment: { d: -0.1, delay: 2, ramp: 8 }, employment: { d: 0.15, ramp: 8 }, poverty: { d: -0.1 } },
+    caveat: 'Un point de CSG sur les revenus d’activité rapporte environ 11 Md€. Lisnard la finance par ses économies : dans le simulateur, elle ne l’est que si vous adoptez aussi un plan d’économies.',
+  },
+  {
+    id: 'succession', theme: 'finances', title: 'Supprimer les droits de succession en ligne directe',
+    summary: 'Plus d’impôt sur ce que les parents transmettent à leurs enfants.',
+    carriers: 'Lisnard',
+    budget: 12, budgetRamp: 2, delay: 2, popularity: 4, tension: 3,
+    effects: { fdi: { d: 2 }, growth: { d: 0.02 } },
+    caveat: 'Les droits de mutation à titre gratuit rapportent environ 20 Md€ par an, dont une majorité en ligne directe. La mesure profite surtout aux gros patrimoines ; son effet sur la croissance est peu documenté.',
   },
   {
     id: 'cotisations', theme: 'finances', title: 'Hausse d’un point des cotisations sociales',
@@ -189,6 +213,14 @@ export const reforms: Reform[] = [
     budget: -1, budgetRamp: 4, delay: 2, popularity: -4, tension: 10,
     effects: { growth: { d: 0.12, delay: 2, ramp: 8 }, employment: { d: 0.2, ramp: 8 } },
     caveat: 'Beaucoup d’assouplissements existent déjà. L’effet dépend surtout de ce que négocient les entreprises.',
+  },
+  {
+    id: 'contrat-unique', theme: 'travail', title: 'Contrat de travail unique remplaçant le CDI et le CDD',
+    summary: 'Un seul contrat dont les droits en cas de licenciement augmentent avec l’ancienneté.',
+    carriers: 'Lisnard ; idée portée par les économistes Blanchard, Tirole et Cahuc',
+    budget: 0, budgetRamp: 1, delay: 3, popularity: -2, tension: 12,
+    effects: { unemployment: { d: -0.3, delay: 4, ramp: 12 }, longTerm: { d: -2, ramp: 12 }, neet: { d: -0.5, ramp: 12 }, fdi: { d: 3 } },
+    caveat: 'Jamais appliqué en France. Le Jobs Act italien de 2015, proche dans l’esprit, a surtout converti des CDD en contrats stables, avec un effet modeste sur le chômage.',
   },
   {
     id: 'assurance-chomage', theme: 'travail', title: 'Durcir l’assurance chômage',
@@ -337,7 +369,7 @@ export const reforms: Reform[] = [
   {
     id: 'defense-3', theme: 'souverainete', title: 'Défense à 3 % du PIB',
     summary: 'Hausse de la loi de programmation militaire : munitions, défense aérienne, cyber, industrie d’armement.',
-    carriers: 'Glucksmann, Retailleau, Philippe, Attal',
+    carriers: 'Glucksmann, Retailleau, Philippe, Attal, Lisnard (au-delà de 3 %)',
     budget: 25, budgetRamp: 16, delay: 1, popularity: 1, tension: 1,
     effects: { defense: { d: 0.8, ramp: 16 }, industry: { d: 0.3, ramp: 12 }, growth: { d: 0.05, ramp: 8 }, fdi: { d: 2 } },
     caveat: 'Passer de 2,2 % à 3 % du PIB représente environ 25 Md€ de plus par an. L’effet sur l’industrie dépend de la part achetée en Europe.',
@@ -363,7 +395,7 @@ export const reforms: Reform[] = [
   {
     id: 'prisons', theme: 'securite', title: '20 000 places de prison supplémentaires',
     summary: 'Programme immobilier pénitentiaire au-delà du plan de 15 000 places en cours.',
-    carriers: 'Retailleau, Le Pen, Zemmour, Bertrand',
+    carriers: 'Retailleau, Le Pen, Zemmour, Bertrand, Lisnard',
     budget: 1.8, budgetRamp: 4, delay: 1, popularity: 3, tension: 0,
     effects: { prisonPlaces: { d: 20, delay: 6, ramp: 12 } },
     caveat: 'Une prison met 5 à 8 ans à sortir de terre : le plan de 2018 a pris du retard. La surpopulation dépend aussi de la politique pénale.',
@@ -371,7 +403,7 @@ export const reforms: Reform[] = [
   {
     id: 'immigration', theme: 'securite', title: 'Réduire fortement l’immigration',
     summary: 'Quotas, fin du regroupement familial, conditions durcies pour les titres de séjour.',
-    carriers: 'Le Pen, Bardella, Zemmour, Retailleau',
+    carriers: 'Le Pen, Bardella, Zemmour, Retailleau, Lisnard (titres de séjour divisés par huit)',
     budget: -1, budgetRamp: 4, delay: 4, popularity: 3, tension: 12,
     effects: { vacancies: { d: 15, delay: 4, ramp: 12 }, growth: { d: -0.1, delay: 4, ramp: 12 }, fdi: { d: -3 } },
     caveat: 'Les économies revendiquées (jusqu’à 16 Md€) ne sont pas documentées. Le BTP, le soin, la restauration et l’agriculture dépendent fortement de la main-d’œuvre immigrée (Dares).',
