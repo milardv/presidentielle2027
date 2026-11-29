@@ -12,6 +12,7 @@ import { TERM_QUARTERS, buildJournal, quarterLabel, scenarios, simulate, type Ad
 import { financeKeys, indicators, maslowTiers, type IndicatorKey } from '../features/president/indicators'
 import { candidateById, candidateProgrammes, programmeAdoptions } from '../features/president/candidates'
 import { PersonasSection } from '../features/president/PersonasSection'
+import { SectionNav } from '../features/president/SectionNav'
 import { AchievementsSection } from '../features/president/AchievementsSection'
 import { AnimatedNumber, Bursts, ScoreRing, ScreenFlash, ToastStack } from '../features/president/fx'
 import { makeParticles, type BurstSpec, type Toast } from '../features/president/fxModel'
@@ -300,7 +301,7 @@ export default function PresidentSimulator() {
           </ol>
         </section>
 
-        <section className="mp-console" aria-label="Commandes du mandat" ref={consoleRef}>
+        <section className="mp-console" id="commandes" aria-label="Commandes du mandat" ref={consoleRef}>
           <div className="mp-clock">
             <span>Nous sommes en</span>
             <span className="mp-flip">
@@ -364,7 +365,7 @@ export default function PresidentSimulator() {
 
         <AnimatePresence>
           {ended && (
-            <motion.section className="mp-verdict" initial={{ opacity: 0, y: 30, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0 }} transition={{ type: 'spring', stiffness: 120, damping: 18 }}>
+            <motion.section className="mp-verdict" id="bilan" initial={{ opacity: 0, y: 30, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0 }} transition={{ type: 'spring', stiffness: 120, damping: 18 }}>
               <div>
                 <span className="mp-overline">Bilan du mandat · mai 2032</span>
                 <h2>Ce que vos cinq ans ont changé</h2>
@@ -391,7 +392,7 @@ export default function PresidentSimulator() {
 
         <div className="mp-layout">
           <div className="mp-col-main">
-            <section className="mp-section">
+            <section className="mp-section" id="maslow">
               <header className="mp-section-head">
                 <h2>La France vue par la pyramide de Maslow</h2>
                 <p>Des besoins vitaux à l’avenir du pays, mesurés par des statistiques publiques. Cliquez sur un indicateur pour voir sa trajectoire.</p>
@@ -401,7 +402,7 @@ export default function PresidentSimulator() {
                   const tones = tierTones(tier.keys, now, baseline[baseline.length - 1])
                   const health = tones.filter((t) => t === 'is-good').length - tones.filter((t) => t === 'is-bad').length
                   return (
-                    <motion.div key={tier.id} className={`mp-tier mp-tier-${tier.level} ${health > 0 ? 'is-up' : health < 0 ? 'is-down' : ''}`} initial={{ opacity: 0, scaleX: 0.92 }} whileInView={{ opacity: 1, scaleX: 1 }} viewport={{ once: true, margin: '-40px' }} transition={{ delay: ti * 0.08, type: 'spring', stiffness: 140, damping: 20 }}>
+                    <motion.div key={tier.id} id={`maslow-${tier.id}`} className={`mp-tier mp-tier-${tier.level} ${health > 0 ? 'is-up' : health < 0 ? 'is-down' : ''}`} initial={{ opacity: 0, scaleX: 0.92 }} whileInView={{ opacity: 1, scaleX: 1 }} viewport={{ once: true, margin: '-40px' }} transition={{ delay: ti * 0.08, type: 'spring', stiffness: 140, damping: 20 }}>
                       <div className="mp-tier-head">
                         <span className="mp-tier-level">{tier.level}</span>
                         <div>
@@ -420,7 +421,7 @@ export default function PresidentSimulator() {
               </div>
             </section>
 
-            <section className="mp-section">
+            <section className="mp-section" id="finances">
               <header className="mp-section-head">
                 <h2>Finances publiques et souveraineté</h2>
                 <p>Ce qui conditionne votre marge de manœuvre : le coût de la dette, la confiance des prêteurs et des investisseurs.</p>
@@ -431,7 +432,7 @@ export default function PresidentSimulator() {
               {now.outlook !== 0 && <p className="mp-outlook">Perspective de la note : <b>{now.outlook > 0 ? 'positive' : 'négative'}</b>. Les agences révisent leur note deux fois par an.</p>}
             </section>
 
-            <section className="mp-section mp-focus" aria-live="polite">
+            <section className="mp-section mp-focus" id="trajectoire" aria-live="polite">
               <header className="mp-section-head">
                 <h2>{selectedDef.label}</h2>
                 <p>Départ {selectedDef.format(start[selected])} · aujourd’hui {selectedDef.format(now[selected])} · source du point de départ : {selectedDef.source}.</p>
@@ -450,7 +451,7 @@ export default function PresidentSimulator() {
           </div>
 
           <aside className="mp-col-side">
-            <section className="mp-section mp-journal">
+            <section className="mp-section mp-journal" id="journal">
               <header className="mp-section-head"><h2>Journal du mandat</h2></header>
               {journal.length === 0 ? <p className="mp-empty">Rien encore. Adoptez une réforme ou lancez le temps.</p> : (
                 <ol>
@@ -541,7 +542,7 @@ export default function PresidentSimulator() {
 
         <PresidentRecords path={path} scenario={scenario} />
 
-        <section className="mp-section mp-method">
+        <section className="mp-section mp-method" id="methode">
           <header className="mp-section-head"><h2>Comment fonctionne le simulateur</h2></header>
           <div className="mp-method-grid">
             <p><b>Point de départ.</b> Les valeurs de mai 2027 reprennent les dernières statistiques publiques connues à l’automne 2026 : Insee (dette, chômage, pauvreté), projet de budget 2027, Dares, Assurance maladie, Fondation pour le logement des défavorisés, Citepa, baromètre EY. La source de chaque indicateur s’affiche sous son graphique.</p>
@@ -550,6 +551,7 @@ export default function PresidentSimulator() {
           </div>
         </section>
       </main>
+      <SectionNav ended={ended} />
       <ToastStack toasts={toasts} onDismiss={(id) => setToasts((list) => list.filter((t) => t.id !== id))} />
       <Bursts bursts={bursts} />
       <ScreenFlash flash={flash} />
