@@ -182,3 +182,66 @@
 .mp-event-guerre, .mp-event-attentat { background: #f6e5e1; color: #8f3a30; }
 .mp-event-pandemie, .mp-event-catastrophe { background: #f5ecd6; color: #74561a; }
 .mp-event-crise, .mp-event-ingerence { background: #e8ecf6; color: #2f4673; }
+
+.mp-persona-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.mp-persona { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--edition-rule); background: var(--mp-card); transition: border-color .4s; }
+.mp-persona.is-level-0, .mp-persona.is-level-1 { border-color: #d9a99f; }
+.mp-persona.is-level-3, .mp-persona.is-level-4 { border-color: #a9cdb6; }
+.mp-persona-art { display: block; width: 100%; height: auto; }
+.mp-persona-body { display: flex; flex: 1; flex-direction: column; gap: 9px; padding: 12px 14px 14px; }
+.mp-persona-body h3 { margin: 0; font-family: var(--edition-serif); font-size: 18px; }
+.mp-persona-body h3 small { color: var(--edition-muted); font-family: inherit; font-size: 13px; font-weight: 400; }
+.mp-persona-body header p { margin: 2px 0 0; color: var(--edition-muted); font-size: 12px; }
+.mp-persona-meter { display: flex; align-items: center; gap: 3px; }
+.mp-persona-meter i { width: 16px; height: 6px; border-radius: 3px; background: #e3e7ec; }
+.mp-persona.is-level-0 .mp-persona-meter i.is-on, .mp-persona.is-level-1 .mp-persona-meter i.is-on { background: var(--mp-bad); }
+.mp-persona.is-level-2 .mp-persona-meter i.is-on { background: #c9a227; }
+.mp-persona.is-level-3 .mp-persona-meter i.is-on, .mp-persona.is-level-4 .mp-persona-meter i.is-on { background: var(--mp-good); }
+.mp-persona-meter b { margin-left: 8px; font-size: 12px; }
+.mp-persona-story { margin: 0; font-family: var(--edition-serif); font-size: 15px; line-height: 1.45; }
+.mp-persona-hooks { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 12px; line-height: 1.4; }
+.mp-persona-hooks .is-good { color: #23603f; } .mp-persona-hooks .is-bad { color: #8f3a30; }
+.mp-persona-factors { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; }
+.mp-persona-factors span { padding: 2px 6px; border-radius: 3px; background: #eef1f4; color: #405065; font-size: 11px; }
+.mp-persona-factors span.is-good { background: #e6f1ea; color: #23603f; } .mp-persona-factors span.is-bad { background: #f6e5e1; color: #8f3a30; }
+.mp-persona-timeline { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; padding: 0; list-style: none; color: var(--edition-muted); font-size: 11px; }
+.mp-persona-timeline time { font-weight: 800; }
+.mp-persona-timeline .is-good::before { content: '▲ '; color: var(--mp-good); } .mp-persona-timeline .is-bad::before { content: '▼ '; color: var(--mp-bad); }
+
+@keyframes mp-breathe { 50% { transform: translateY(-.8px); } }
+@keyframes mp-hop { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-5px); } }
+@keyframes mp-blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+@keyframes mp-tear { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(12px); opacity: 0; } }
+@keyframes mp-rain { from { transform: translateY(-4px); opacity: 1; } to { transform: translateY(10px); opacity: .2; } }
+@keyframes mp-spin { to { transform: rotate(360deg); } }
+@keyframes mp-float { 0% { transform: translateY(0); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-14px); opacity: 0; } }
+@keyframes mp-sway { 50% { transform: rotate(6deg); } }
+@keyframes mp-drift { 50% { transform: translateX(-10px); } }
+@keyframes mp-flicker { 0%, 100% { opacity: 1; } 40% { opacity: .55; } 70% { opacity: .85; } }
+@keyframes mp-sparks { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .2; transform: scale(1.6); } }
+@keyframes mp-smoke { 0% { transform: translateY(0) scale(.8); opacity: .9; } 100% { transform: translateY(-16px) scale(1.6); opacity: 0; } }
+@keyframes mp-glow { 50% { opacity: .65; } }
+.mp-blink, .mp-sway, .mp-sparks circle, .mp-smoke, .mp-tear { transform-box: fill-box; }
+.mp-breathe { animation: mp-breathe 3s ease-in-out infinite; }
+.mp-hop { animation: mp-hop 1.6s ease-in-out infinite; }
+.mp-hop-soft { animation: mp-hop 1.4s ease-in-out infinite; }
+.mp-blink { animation: mp-blink 4s infinite; transform-origin: center; }
+.mp-tear { animation: mp-tear 1.6s ease-in infinite; }
+.mp-rain line { animation: mp-rain .7s linear infinite; }
+.mp-rain line:nth-child(2n) { animation-delay: .35s; }
+.mp-spin { animation: mp-spin 14s linear infinite; transform-box: view-box !important; }
+.mp-float { animation: mp-float 2.4s ease-out infinite; }
+.mp-sway { animation: mp-sway 2.6s ease-in-out infinite; transform-origin: bottom center; }
+.mp-drift { animation: mp-drift 8s ease-in-out infinite; }
+.mp-flicker { animation: mp-flicker 1.3s steps(3) infinite; }
+.mp-sparks circle { animation: mp-sparks .5s ease-in-out infinite; transform-origin: center; }
+.mp-sparks circle:nth-child(2n) { animation-delay: .25s; }
+.mp-smoke { animation: mp-smoke 2.2s ease-out infinite; transform-origin: center; }
+.mp-glow { animation: mp-glow 2.5s ease-in-out infinite; }
+.mp-clock-hand { animation: mp-spin 4s linear infinite; transform-box: view-box !important; }
+@media (prefers-reduced-motion: reduce) {
+  .mp-persona-art * { animation: none !important; }
+}
+@media (max-width: 1099px) { .mp-persona-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .mp-persona-grid { grid-template-columns: 1fr; } }
+.mp-mouth { transition: d .6s ease; }

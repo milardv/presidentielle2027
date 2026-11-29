@@ -10,6 +10,7 @@ import { reformById, reformThemes, reforms, driverMeta, type Driver, type Reform
 import { TERM_QUARTERS, buildJournal, quarterLabel, scenarios, simulate, type Adoption, type Scenario, type Snapshot } from '../features/president/simulation'
 import { financeKeys, indicators, maslowTiers, type IndicatorKey } from '../features/president/indicators'
 import { candidateById, candidateProgrammes, programmeAdoptions } from '../features/president/candidates'
+import { PersonasSection } from '../features/president/PersonasSection'
 import { PresidentRecords } from '../features/president/PresidentRecords'
 import { Sparkline, TrajectoryChart } from '../features/president/PresidentCharts'
 import '../president-sim.css'
@@ -189,6 +190,8 @@ export default function PresidentSimulator() {
             </ul>
           </section>
         )}
+
+        <PersonasSection adoptions={adoptions} path={path} baseline={baseline} />
 
         <div className="mp-layout">
           <div className="mp-col-main">
