@@ -1,4 +1,5 @@
 import { useState, type PointerEvent } from 'react'
+import { motion } from 'motion/react'
 import { TERM_QUARTERS, quarterLabel, type Snapshot } from './simulation'
 import type { IndicatorDef } from './indicators'
 
@@ -65,8 +66,9 @@ export function TrajectoryChart({ path, baseline, def }: { path: Snapshot[]; bas
           ))}
           {years.map((q) => <text key={q} className="mp-axis" x={x(q)} y={h - 8} textAnchor="middle">{q === 0 ? 'mai 2027' : 2027 + (q + 1) / 4}</text>)}
           <rect className="mp-future" x={x(path.length - 1)} y={m.t} width={Math.max(0, x(TERM_QUARTERS) - x(path.length - 1))} height={h - m.t - m.b} />
-          <path className="mp-line-base" d={line(base)} />
-          <path className="mp-line-you" d={line(values)} />
+          <motion.path key={`base-${def.key}`} className="mp-line-base" d={line(base)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.6 }} />
+          <motion.path key={`you-${def.key}`} className="mp-line-you" d={line(values)} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.1, ease: 'easeInOut', delay: 0.15 }} />
+          <circle className="mp-dot-pulse" cx={x(values.length - 1)} cy={y(values[values.length - 1])} r="5" />
           <circle className="mp-dot" cx={x(values.length - 1)} cy={y(values[values.length - 1])} r="5" />
           {hover !== null && (
             <g>
