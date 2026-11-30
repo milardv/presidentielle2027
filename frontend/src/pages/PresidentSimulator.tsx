@@ -14,6 +14,7 @@ import { candidateById, candidateProgrammes, programmeAdoptions } from '../featu
 import { PersonasSection } from '../features/president/PersonasSection'
 import { SectionNav } from '../features/president/SectionNav'
 import { MyProgramme } from '../features/president/MyProgramme'
+import { BudgetPilot } from '../features/president/BudgetPilot'
 import { AchievementsSection } from '../features/president/AchievementsSection'
 import { AnimatedNumber, Bursts, ScoreRing, ScreenFlash, ToastStack } from '../features/president/fx'
 import { makeParticles, type BurstSpec, type Toast } from '../features/president/fxModel'
@@ -24,6 +25,10 @@ import { Sparkline, TrajectoryChart } from '../features/president/PresidentChart
 import '../president-sim.css'
 
 const STORAGE_KEY = 'moi-president-v1'
+
+type Tab = 'simulateur' | 'programme' | 'budget'
+const tabHash: Record<Tab, string> = { simulateur: '', programme: '#mon-programme', budget: '#pilote-budget' }
+const tabFromHash = (hash: string): Tab => (hash === '#mon-programme' ? 'programme' : hash === '#pilote-budget' ? 'budget' : 'simulateur')
 
 interface SavedState { adoptions: Adoption[]; q: number; scenario: Scenario; candidate?: string }
 
@@ -127,7 +132,7 @@ export default function PresidentSimulator() {
   const [progress, setProgress] = useState<Progress>(loadProgress)
   const [fresh, setFresh] = useState<string | null>(null)
   const [justAdopted, setJustAdopted] = useState<string | null>(null)
-  const [tab, setTab] = useState<'simulateur' | 'programme'>(() => (typeof window !== 'undefined' && window.location.hash === '#mon-programme' ? 'programme' : 'simulateur'))
+  const [tab, setTab] = useState<Tab>(() => (typeof window !== 'undefined' ? tabFromHash(window.location.hash) : 'simulateur'))
   const fxId = useRef(0)
   const timers = useRef(new Map<number, number>())
   const [consoleRef, animateConsole] = useAnimate<HTMLElement>()
@@ -267,9 +272,9 @@ export default function PresidentSimulator() {
     }
   }
   const programme = candidate ? candidateById.get(candidate) : undefined
-  const switchTab = (next: 'simulateur' | 'programme') => {
+  const switchTab = (next: Tab) => {
     setTab(next)
-    try { window.history.replaceState(null, '', next === 'programme' ? '#mon-programme' : window.location.pathname) } catch { /* history unavailable */ }
+    try { window.history.replaceState(null, '', tabHash[next] || window.location.pathname) } catch { /* history unavailable */ }
   }
   const playProgramme = (ids: string[], candidateId?: string) => {
     setRun(null)
@@ -317,16 +322,17 @@ export default function PresidentSimulator() {
         </section>
 
         <div className="mp-tabs" role="tablist" aria-label="Vues du simulateur">
-          {([['simulateur', 'Simulateur'], ['programme', 'Mon programme']] as const).map(([id, label]) => (
+          {([['simulateur', 'Simulateur'], ['programme', 'Mon programme'], ['budget', 'Pilote du budget']] as const).map(([id, label]) => (
             <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? 'is-active' : ''} onClick={() => switchTab(id)}>
               {tab === id && <motion.span layoutId="mp-tab-pill" className="mp-tab-pill" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
               <span>{label}</span>
               {id === 'programme' && <small>optimal</small>}
+              {id === 'budget' && <small>2027</small>}
             </button>
           ))}
         </div>
 
-        {tab === 'programme' ? <MyProgramme onPlay={playProgramme} /> : (<>
+        {tab === 'programme' ? <MyProgramme onPlay={playProgramme} /> : tab === 'budget' ? <BudgetPilot /> : (<>
         <section className="mp-console" id="commandes" aria-label="Commandes du mandat" ref={consoleRef}>
           <div className="mp-clock">
             <span>Nous sommes en</span>
@@ -569,14 +575,14 @@ export default function PresidentSimulator() {
         <PresidentRecords path={path} scenario={scenario} />
         </>)}
 
-        <section className="mp-section mp-method" id="methode">
+        {tab !== 'budget' && <section className="mp-section mp-method" id="methode">
           <header className="mp-section-head"><h2>Comment fonctionne le simulateur</h2></header>
           <div className="mp-method-grid">
             <p><b>Point de départ.</b> Les valeurs de mai 2027 reprennent les dernières statistiques publiques connues à l’automne 2026 : Insee (dette, chômage, pauvreté), projet de budget 2027, Dares, Assurance maladie, Fondation pour le logement des défavorisés, Citepa, baromètre EY. La source de chaque indicateur s’affiche sous son graphique.</p>
             <p><b>Mécanique.</b> Chaque trimestre, le modèle calcule la croissance, le déficit et la dette ; le taux d’emprunt réagit à la dette, au déficit et à la note ; une agence révise la note deux fois par an. Le chômage suit la croissance (loi d’Okun), la pauvreté suit le chômage et les prix, le sans-abrisme suit la construction et le chômage. Le « sans réforme » applique les mêmes règles sans vos décisions.</p>
             <p><b>Score.</b> 50 correspond au pays sans vos réformes. Le score monte surtout quand la situation des six Français s’améliore, puis avec la dette, la note souveraine et la paix sociale. <b>Limites :</b> ce n’est pas une prévision ; les effets des réformes sont des ordres de grandeur affichés pour chaque mesure.</p>
           </div>
-        </section>
+        </section>}
       </main>
       {tab === 'simulateur' && <SectionNav ended={ended} />}
       <ToastStack toasts={toasts} onDismiss={(id) => setToasts((list) => list.filter((t) => t.id !== id))} />
