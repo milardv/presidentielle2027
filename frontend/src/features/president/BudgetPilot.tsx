@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'motion/react'
 import { AlertTriangle, Check, Gavel, Landmark, Lock, RotateCcw, ShieldAlert, Sparkles, UserRound, Users } from 'lucide-react'
 import { AnimatedNumber } from './fx'
+import { BudgetMoney } from './BudgetMoney'
 import {
   CENSURE_THRESHOLD, DEBT_2027, DEFICIT_2027, GDP_2027, SEATS, VACANT, acoss, budgetSources, caisseById, caisses, calendar, computeBudget, defaultChoices, deciderLabel,
   familyLabel, groups, leverAllowed, levers, lockedLines, optionAllowed, sliderBounds, statusLabel, statusOf,
@@ -295,6 +296,8 @@ export function BudgetPilot() {
 
       <div className="mp-bp-grid">
         <div className="mp-bp-main">
+          <BudgetMoney choices={choices} settings={settings} deficitPct={result.deficitPct} />
+
           <section className="mp-bp-block" aria-labelledby="mp-bp-caisses">
             <h3 id="mp-bp-caisses">Les caisses : qui manque d’argent, qui en a</h3>
             <p className="mp-bp-block-lede">Chaque caisse a ses recettes, ses dépenses et ses propres règles. Déplacer de l’argent de l’une à l’autre change leur couleur, mais pas le déficit public : toutes font partie des comptes publics. Seules les vraies économies et les nouveaux impôts le réduisent.</p>

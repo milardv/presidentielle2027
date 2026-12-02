@@ -334,9 +334,9 @@ export function sliderBounds(lever: SliderLever, settings: Settings): { min: num
   return { min: lever.min, max: lever.max }
 }
 
-interface LeverOutcome { id: string; effects: Effects; reaction: Reaction; impulse: number; multiplier: number; gage: number; changed: boolean }
+export interface LeverOutcome { id: string; effects: Effects; reaction: Reaction; impulse: number; multiplier: number; gage: number; changed: boolean }
 
-function outcomeOf(lever: Lever, value: string | number, settings: Settings): LeverOutcome {
+export function outcomeOf(lever: Lever, value: string | number, settings: Settings): LeverOutcome {
   const empty = { id: lever.id, effects: {}, reaction: {}, impulse: 0, multiplier: lever.multiplier, gage: 0, changed: false }
   if (!leverAllowed(lever, settings).ok) return empty
   if (lever.kind === 'choice') {

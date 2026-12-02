@@ -652,3 +652,101 @@
 @media (prefers-reduced-motion: reduce) {
   .mp-bp-tank i b, .mp-bp-tank::after, .mp-bp-caisse.is-sec .mp-bp-tank { animation: none; }
 }
+
+/* Budget pilot: where the money goes, where it comes from */
+.mp-money { --money-surface: var(--mp-card); }
+.mp-money-switch { display: inline-flex; gap: 4px; margin-bottom: 16px; padding: 4px; border: 1px solid var(--edition-rule); border-radius: 999px; background: var(--mp-card); }
+.mp-money-switch button { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border: 0; border-radius: 999px; background: none; color: var(--edition-muted); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.mp-money-switch button > :not(.mp-money-pill) { position: relative; z-index: 1; }
+.mp-money-switch button { z-index: 0; }
+.mp-money-switch button.is-active { color: #fff; }
+.mp-money-switch button svg { position: relative; z-index: 1; }
+.mp-money-pill { position: absolute; inset: 0; z-index: -1; border-radius: 999px; background: var(--edition-ink); }
+.mp-money-view { display: grid; gap: 18px; }
+.mp-money-view figure { margin: 0; padding: 14px 16px; border: 1px solid var(--edition-rule); border-radius: 10px; background: var(--mp-card); }
+.mp-money-view figcaption { margin-bottom: 10px; font-family: var(--edition-serif); font-size: 19px; font-weight: 600; line-height: 1.2; color: var(--edition-ink); }
+.mp-money-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; }
+.mp-money-stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 2px; padding: 12px 14px; border-left: 3px solid var(--edition-ink); background: var(--mp-card); }
+.mp-money-stats dt { color: var(--edition-muted); font-size: 12px; line-height: 1.4; }
+.mp-money-stats dd { margin: 0; font-family: var(--edition-serif); font-size: 28px; font-weight: 600; line-height: 1.1; color: var(--edition-ink); font-variant-numeric: tabular-nums; }
+
+.mp-money-spenders-bar { display: flex; gap: 2px; }
+.mp-money-spenders-bar > div { display: flex; flex-direction: column; min-width: 0; padding: 8px 10px; border-radius: 4px; color: #fff; }
+.mp-money-spenders-bar > .is-secu { background: #142235; }
+.mp-money-spenders-bar > .is-etat { background: #3b5578; }
+.mp-money-spenders-bar > .is-local { background: #7c93b3; }
+.mp-money-spenders-bar b { font-family: var(--edition-serif); font-size: 20px; line-height: 1.1; }
+.mp-money-spenders-bar span { font-size: 13px; font-weight: 700; }
+.mp-money-spenders-bar small { overflow: hidden; color: rgba(255,255,255,.8); font-size: 11px; line-height: 1.35; }
+.mp-money-bracket { position: relative; margin-top: 6px; padding-top: 10px; border-top: 2px solid var(--edition-ink); transition: width .5s ease; }
+.mp-money-bracket::before, .mp-money-bracket::after { content: ''; position: absolute; top: -8px; width: 2px; height: 8px; background: var(--edition-ink); }
+.mp-money-bracket::before { left: 0; } .mp-money-bracket::after { right: 0; }
+.mp-money-bracket > span { display: block; width: max(100%, 420px); color: var(--edition-ink); font-size: 12.5px; line-height: 1.4; }
+
+.mp-money-waffle-body { display: grid; grid-template-columns: minmax(180px, 250px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.mp-money-cells { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; aspect-ratio: 1; }
+.mp-money-cells i { display: block; border-radius: 3px; transition: opacity .2s; cursor: pointer; }
+.mp-money-cells i.is-dim, .mp-money-legend li.is-dim { opacity: .25; }
+.mp-money-legend { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.mp-money-legend li { transition: opacity .2s; }
+.mp-money-legend button { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto 70px; gap: 10px; align-items: center; width: 100%; padding: 6px 8px; border: 0; border-radius: 6px; background: none; color: var(--edition-ink); font: inherit; font-size: 13.5px; text-align: left; cursor: pointer; }
+.mp-money-legend li.is-active button, .mp-money-legend button:focus-visible { background: #eef1f4; outline: none; }
+.mp-money-legend i { width: 12px; height: 12px; border-radius: 3px; }
+.mp-money-legend b { font-family: var(--edition-serif); font-size: 18px; font-variant-numeric: tabular-nums; }
+.mp-money-legend small { color: var(--edition-muted); font-size: 11.5px; text-align: right; font-variant-numeric: tabular-nums; }
+.mp-money-detail { min-height: 40px; margin: 12px 0 0; color: var(--edition-ink); font-size: 13px; line-height: 1.5; }
+.mp-money-note { margin: 8px 0 0; padding: 8px 10px; border-radius: 6px; background: #f2efe6; color: var(--edition-muted); font-size: 12px; line-height: 1.5; }
+
+.mp-money-tree-lede { margin: -4px 0 10px; color: var(--edition-muted); font-size: 12.5px; }
+.mp-money-tree-grid { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 14px; align-items: stretch; }
+.mp-money-tree-box { position: relative; aspect-ratio: 16 / 10; }
+.mp-money-tree-box button { position: absolute; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 5px 6px; border: 0; border-top: 3px solid var(--tile); background: color-mix(in srgb, var(--tile) 24%, var(--mp-card)); box-shadow: inset 0 0 0 1px var(--mp-card), 0 0 0 1px var(--mp-card); color: var(--edition-ink); font: inherit; text-align: left; cursor: pointer; transition: left .45s ease, top .45s ease, width .45s ease, height .45s ease, background .2s; }
+.mp-money-tree-box button:hover, .mp-money-tree-box button.is-selected { background: color-mix(in srgb, var(--tile) 48%, var(--mp-card)); }
+.mp-money-tree-box button.is-selected { z-index: 1; outline: 2px solid var(--edition-ink); outline-offset: -2px; }
+.mp-money-tree-box button.is-up::after, .mp-money-tree-box button.is-down::after { position: absolute; top: 3px; right: 5px; font-size: 11px; font-weight: 900; }
+.mp-money-tree-box button.is-up::after { content: '▲'; color: var(--mp-good); }
+.mp-money-tree-box button.is-down::after { content: '▼'; color: var(--mp-bad); }
+.mp-money-tree-box span { font-size: 11.5px; font-weight: 700; line-height: 1.2; }
+.mp-money-tree-box b { font-family: var(--edition-serif); font-size: 16px; font-variant-numeric: tabular-nums; }
+.mp-money-tree-card { display: flex; flex-direction: column; gap: 6px; padding: 12px; border: 1px solid var(--edition-rule); border-top: 4px solid var(--tile); border-radius: 8px; background: #fff; }
+.mp-money-tree-fn { display: inline-flex; align-items: center; gap: 6px; color: var(--edition-muted); font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.mp-money-tree-fn i { width: 10px; height: 10px; border-radius: 3px; background: var(--tile); }
+.mp-money-tree-card h4 { margin: 0; font-family: var(--edition-serif); font-size: 20px; line-height: 1.15; }
+.mp-money-tree-card > strong { font-family: var(--edition-serif); font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+.mp-money-tree-card em, .mp-money-fall-value small { font-size: 11.5px; font-style: normal; font-weight: 800; }
+.mp-money-tree-card em.is-up, .mp-money-fall-value small.is-up { color: var(--mp-good); }
+.mp-money-tree-card em.is-down, .mp-money-fall-value small.is-down { color: var(--mp-bad); }
+.mp-money-tree-card dl { display: grid; gap: 4px; margin: 4px 0 0; }
+.mp-money-tree-card dl div { display: flex; justify-content: space-between; gap: 8px; padding-top: 4px; border-top: 1px dashed var(--edition-rule); font-size: 12px; }
+.mp-money-tree-card dt { color: var(--edition-muted); }
+.mp-money-tree-card dd { margin: 0; font-weight: 800; font-variant-numeric: tabular-nums; }
+.mp-money-tree-card p { margin: 0; color: var(--edition-muted); font-size: 12px; line-height: 1.45; }
+.mp-money-tree-card .mp-money-tree-lever { display: flex; gap: 5px; align-items: center; color: var(--edition-ink); font-weight: 700; }
+
+.mp-money-fall-head { margin: -2px 0 12px; font-size: 15px; color: var(--edition-ink); }
+.mp-money-fall-big { font-family: var(--edition-serif); font-size: 28px; font-weight: 700; color: var(--mp-bad); }
+.mp-money-fall ol { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.mp-money-fall li { display: grid; grid-template-columns: 200px minmax(0, 1fr) 110px; gap: 12px; align-items: center; min-height: 30px; }
+.mp-money-fall-label b { display: block; font-size: 13px; color: var(--edition-ink); }
+.mp-money-fall-label small { display: block; color: var(--edition-muted); font-size: 11px; line-height: 1.3; }
+.mp-money-fall-track { position: relative; height: 18px; }
+.mp-money-fall-track i { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
+.mp-money-fall li.is-plus i { background: #2f7d57; }
+.mp-money-fall li.is-minus i { background: #c9a227; }
+.mp-money-fall li.is-total i { background: var(--edition-ink); }
+.mp-money-fall li.is-loan i { background: repeating-linear-gradient(135deg, var(--mp-bad) 0 5px, #d98479 5px 9px); }
+.mp-money-fall li.is-total { margin: 4px 0; padding: 4px 0; border-top: 1px solid var(--edition-rule); }
+.mp-money-fall li.is-total .mp-money-fall-label b { font-weight: 900; }
+.mp-money-fall-value { display: flex; flex-direction: column; align-items: flex-end; font-weight: 800; font-size: 13.5px; font-variant-numeric: tabular-nums; color: var(--edition-ink); }
+.mp-money-sources { margin: 12px 0 0; color: var(--edition-muted); font-size: 11.5px; line-height: 1.5; }
+.mp-money-sources a { color: var(--edition-ink); }
+
+@media (max-width: 760px) {
+  .mp-money-stats { grid-template-columns: 1fr; }
+  .mp-money-waffle-body, .mp-money-tree-grid { grid-template-columns: 1fr; }
+  .mp-money-cells { max-width: 260px; }
+  .mp-money-spenders-bar small { display: none; }
+  .mp-money-fall li { grid-template-columns: minmax(0, 1fr) 96px; }
+  .mp-money-fall-track { grid-column: 1 / -1; grid-row: 2; }
+  .mp-money-bracket > span { width: 100%; }
+}
