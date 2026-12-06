@@ -1,4 +1,6 @@
 import { budget2027Article } from './budget2027Article.js'
+import { bardellaGuadeloupeArticle } from './bardellaGuadeloupeArticle.js'
+import { gaucheWeekendMeetingsArticle } from './gaucheWeekendMeetingsArticle.js'
 import { ecologistesVoteArticle } from './ecologistesVoteArticle.js'
 import { programmeLisnardArticle } from './programmeLisnardArticle.js'
 import { primaireDemocratesArticle } from './primaireDemocratesArticle.js'
@@ -7,6 +9,8 @@ import { primaireDroiteCentreDatesArticle } from './primaireDroiteCentreDatesArt
 import { semaineRecompositionArticle } from './semaineRecompositionArticle.js'
 
 export const actuArticles = [
+gaucheWeekendMeetingsArticle,
+bardellaGuadeloupeArticle,
 programmeLisnardArticle,
 ecologistesVoteArticle,
 semaineRecompositionArticle,
