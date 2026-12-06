@@ -18,5 +18,15 @@
 
 ## Visuels
 
-- Article gauche : `frontend/public/actu/melenchon-meeting-2012.webp`, déjà utilisé (Blandine Le Cain, CC BY 2.0).
+- Article gauche : voir la correction ci-dessous.
 - Article Bardella : `frontend/public/actu/jordan-bardella-2024.webp`. Source : « Jordan Bardella 2024.jpg », ManoSolo13241324, Wikimedia Commons, CC0, photo du 4 décembre 2024. Redimensionnée à 1 200 × 1 594 px et compressée en WebP avec Pillow, sans métadonnées EXIF.
+
+## Visuels uniques par article (correction du 6 décembre)
+
+Règle : une image n'illustre qu'un seul article.
+
+- `melenchon-le-havre-...` : `le-havre-docks-vauban.webp` (« Docks Vauban au Havre.jpg », Philippe Alès, CC BY-SA 4.0, novembre 2009) au lieu de la photo du meeting Mélenchon de 2012, réservée au dossier programme.
+- `programme-lisnard-...` : `david-lisnard-14-juillet-2024.webp` (« David Lisnard Discours 14 Juillet 2024.jpg », 321plq, CC BY 4.0) ; la photo de 2026 reste à l'article du 23 novembre.
+- `ecologistes-vote-...` : `marine-tondelier-2023.webp` (« Huma2023MarineTondelier.jpg », Selbymay, CC BY 4.0, 17 septembre 2023) ; l'urne reste à l'article sur la primaire des démocrates.
+
+Toutes redimensionnées et compressées en WebP avec Pillow, sans métadonnées EXIF.
