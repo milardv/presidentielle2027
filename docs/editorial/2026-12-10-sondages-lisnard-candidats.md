@@ -11,7 +11,7 @@
 
 ## Visuel
 
-`frontend/public/actu/david-lisnard-11-novembre-2024.webp`. Source : « D Lisnard 11 nov 2024 Cannes.jpg », Abxbay, Wikimedia Commons, CC0, photo du 11 novembre 2024. Recadrée sur David Lisnard (jeunes du SNU retirés du cadre), redimensionnée à 1 200 × 1 599 px et compressée en WebP avec Pillow, sans métadonnées EXIF ni GPS. Image non utilisée par un autre article.
+`frontend/public/actu/david-lisnard-2013.webp`. Source : « David Lisnard - 2013.jpg », Frantogian, Wikimedia Commons, CC BY-SA 3.0, photo du 16 octobre 2013 (centenaire du lycée Carnot, Cannes). Recadrée de la tête aux épaules, posée sur un fond flouté tiré de la même image (1 600 × 842 px), compressée en WebP avec Pillow, sans métadonnées EXIF. Remplace le 10 décembre la photo du 11 novembre 2024, jugée floue. Image non utilisée par un autre article (elle sert aussi de portrait sur la fiche candidat).
 
 ## Sondages
 
