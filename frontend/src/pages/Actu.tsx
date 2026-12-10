@@ -75,7 +75,7 @@ function ArticleCover({ article, eager = false }: { article: Article; eager?: bo
   return (
     <figure className="actu-cover">
       <img src={article.image} alt={article.imageAlt} style={{ objectPosition: article.imagePosition }} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} />
-      <figcaption>{article.imageCaption} <a href={article.imageCreditUrl} target="_blank" rel="noreferrer">{article.imageCredit} <ArrowUpRight size={12} aria-hidden="true" /></a>{article.imageLicenseUrl ? <a href={article.imageLicenseUrl} target="_blank" rel="noreferrer">Licence de la photo</a> : null}</figcaption>
+      <figcaption>{article.imageCaption} {article.imageCreditUrl ? <a href={article.imageCreditUrl} target="_blank" rel="noreferrer">{article.imageCredit} <ArrowUpRight size={12} aria-hidden="true" /></a> : <span>{article.imageCredit}</span>}{article.imageLicenseUrl ? <a href={article.imageLicenseUrl} target="_blank" rel="noreferrer">Licence de la photo</a> : null}</figcaption>
     </figure>
   )
 }

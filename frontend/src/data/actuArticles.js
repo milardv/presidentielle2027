@@ -1,4 +1,6 @@
 import { budget2027Article } from './budget2027Article.js'
+import { sondagesLisnardDecembreArticle } from './sondagesLisnardDecembreArticle.js'
+import { canonFrancaisVannesArticle } from './canonFrancaisVannesArticle.js'
 import { bardellaGuadeloupeArticle } from './bardellaGuadeloupeArticle.js'
 import { gaucheWeekendMeetingsArticle } from './gaucheWeekendMeetingsArticle.js'
 import { ecologistesVoteArticle } from './ecologistesVoteArticle.js'
@@ -9,6 +11,8 @@ import { primaireDroiteCentreDatesArticle } from './primaireDroiteCentreDatesArt
 import { semaineRecompositionArticle } from './semaineRecompositionArticle.js'
 
 export const actuArticles = [
+canonFrancaisVannesArticle,
+sondagesLisnardDecembreArticle,
 gaucheWeekendMeetingsArticle,
 bardellaGuadeloupeArticle,
 programmeLisnardArticle,

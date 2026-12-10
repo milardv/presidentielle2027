@@ -51,9 +51,16 @@ function parseFieldwork(line) {
   const range = line.match(/\{\{Opdrts\|(\d*)\|(\d{1,2})\|([A-Za-z]+)\|(\d{4})\|year\}\}/)
   if (range) {
     const [, startDay, endDay, month, year] = range
+    const fieldworkEnd = toIsoDate(endDay, month, year)
+    // {{Opdrts|26|3|Dec|2026}} spans from 26 November to 3 December.
+    if (startDay && Number(startDay) > Number(endDay)) {
+      const end = new Date(`${fieldworkEnd}T00:00:00Z`)
+      const start = new Date(Date.UTC(end.getUTCFullYear(), end.getUTCMonth() - 1, Number(startDay)))
+      return { fieldworkStart: start.toISOString().slice(0, 10), fieldworkEnd }
+    }
     return {
       fieldworkStart: toIsoDate(startDay || endDay, month, year),
-      fieldworkEnd: toIsoDate(endDay, month, year),
+      fieldworkEnd,
     }
   }
 
