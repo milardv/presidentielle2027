@@ -195,7 +195,24 @@ function getPartyShortLabel(party: string): string {
   return party.slice(0, 4).toUpperCase()
 }
 
-function buildCandidateAverages(polls: VotingIntentPoll[]): PollCandidateAggregate[] {
+const averageWindowDays = 30
+const averageMinScenarioCount = 5
+
+// Averages only the latest weeks of fieldwork, for candidates still running.
+function selectRecentPolls(polls: VotingIntentPoll[]): VotingIntentPoll[] {
+  const latestTime = Math.max(...polls.map((poll) => parseIsoDate(poll.fieldworkEnd)?.getTime() ?? 0))
+  if (!Number.isFinite(latestTime) || latestTime === 0) {
+    return polls
+  }
+  const cutoffTime = latestTime - averageWindowDays * 24 * 60 * 60 * 1000
+  return polls.filter((poll) => (parseIsoDate(poll.fieldworkEnd)?.getTime() ?? 0) >= cutoffTime)
+}
+
+function buildCandidateAverages(
+  allPolls: VotingIntentPoll[],
+  candidatesById: Map<string, Candidate>,
+): PollCandidateAggregate[] {
+  const polls = selectRecentPolls(allPolls)
   const aggregates = new Map<
     string,
     { candidateName: string; totalScore: number; scenarioCount: number; leaderCount: number }
@@ -204,6 +221,9 @@ function buildCandidateAverages(polls: VotingIntentPoll[]): PollCandidateAggrega
   polls.forEach((poll) => {
     poll.scenarios.forEach((scenario) => {
       scenario.scores.forEach((score) => {
+        if (candidatesById.get(score.candidateId)?.status === 'not_running') {
+          return
+        }
         const current =
           aggregates.get(score.candidateId) ??
           ({ candidateName: score.candidateName, totalScore: 0, scenarioCount: 0, leaderCount: 0 } as const)
@@ -227,6 +247,7 @@ function buildCandidateAverages(polls: VotingIntentPoll[]): PollCandidateAggrega
       scenarioCount: aggregate.scenarioCount,
       leaderCount: aggregate.leaderCount,
     }))
+    .filter((aggregate) => aggregate.scenarioCount >= averageMinScenarioCount)
     .sort((first, second) => second.averageScore - first.averageScore)
 }
 
@@ -941,7 +962,7 @@ function CandidateLeaderboard({
           <h2 className="mt-2 text-3xl font-black tracking-tight text-slate-950">Classement moyen des scénarios</h2>
         </div>
         <p className="max-w-2xl text-sm leading-relaxed text-slate-500">
-          Ce classement ne prédit pas le résultat final. Il donne un repère de niveau en moyenne simple, selon les scénarios de premier tour actuellement stockés.
+          Ce classement ne prédit pas le résultat final. Il donne un repère de niveau en moyenne simple des scénarios de premier tour dont le terrain s’achève dans les 30 jours précédant le dernier sondage, pour les personnalités toujours candidates et testées dans au moins cinq scénarios.
         </p>
       </div>
 
@@ -1468,7 +1489,7 @@ export default function Polls() {
   const latestStudy = filteredPolls[0] ?? null
   const latestFieldworkEnd = latestStudy?.fieldworkEnd ?? null
   const pollsterCount = useMemo(() => new Set(filteredPolls.map((poll) => poll.pollster)).size, [filteredPolls])
-  const topCandidates = useMemo(() => buildCandidateAverages(filteredPolls), [filteredPolls])
+  const topCandidates = useMemo(() => buildCandidateAverages(filteredPolls, candidatesById), [filteredPolls, candidatesById])
   const keyTakeaways = useMemo(
     () => buildKeyTakeaways(topCandidates, latestStudy, totalScenarios),
     [latestStudy, topCandidates, totalScenarios],

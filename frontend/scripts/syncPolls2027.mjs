@@ -193,9 +193,9 @@ function parseTable(sectionText) {
       remainingRows = parseRowspan(block[0])
       studies.push(current)
 
-      const cells = block.slice(3)
-      if (cells.length === candidates.length) {
-        current.scenarioRows.push(cells)
+      // Study-level cells (link, fieldwork, sample, sometimes abstention) precede the scores.
+      if (block.length >= 3 + candidates.length) {
+        current.scenarioRows.push(block.slice(-candidates.length))
       }
       remainingRows -= 1
       continue

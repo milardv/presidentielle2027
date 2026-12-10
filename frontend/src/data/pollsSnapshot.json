@@ -17,6 +17,86 @@
         "fieldworkEnd": "2026-12-03",
         "scenarios": [
           {
+            "label": "Marine Le Pen 29.5% / Jean-Luc Mélenchon 17.5% / David Lisnard 13.5% / Raphaël Glucksmann 11%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 29.5
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 17.5
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 13.5
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 11
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 7.5
+              },
+              {
+                "candidateId": "gabriel-attal",
+                "candidateName": "Gabriel Attal",
+                "score": 3
+              },
+              {
+                "candidateId": "bruno-retailleau",
+                "candidateName": "Bruno Retailleau",
+                "score": 3
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 3
+              },
+              {
+                "candidateId": "marine-tondelier",
+                "candidateName": "Marine Tondelier",
+                "score": 2.5
+              },
+              {
+                "candidateId": "dominique-de-villepin",
+                "candidateName": "Dominique de Villepin",
+                "score": 2.5
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 2
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 2
+              },
+              {
+                "candidateId": "teddy-riner",
+                "candidateName": "Teddy Riner",
+                "score": 1.5
+              },
+              {
+                "candidateId": "natacha-polony",
+                "candidateName": "Natacha Polony",
+                "score": 1
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 0.5
+              }
+            ]
+          },
+          {
             "label": "Marine Le Pen 30% / Jean-Luc Mélenchon 17.5% / David Lisnard 15.5% / Raphaël Glucksmann 12%",
             "scores": [
               {
@@ -286,6 +366,81 @@
         "fieldworkStart": "2026-12-02",
         "fieldworkEnd": "2026-12-03",
         "scenarios": [
+          {
+            "label": "Marine Le Pen 31% / Jean-Luc Mélenchon 17% / David Lisnard 16% / Raphaël Glucksmann 9%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 31
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 17
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 16
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 9
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 6
+              },
+              {
+                "candidateId": "gabriel-attal",
+                "candidateName": "Gabriel Attal",
+                "score": 5
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 5
+              },
+              {
+                "candidateId": "bruno-retailleau",
+                "candidateName": "Bruno Retailleau",
+                "score": 4
+              },
+              {
+                "candidateId": "dominique-de-villepin",
+                "candidateName": "Dominique de Villepin",
+                "score": 2
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 1
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 1
+              },
+              {
+                "candidateId": "marine-tondelier",
+                "candidateName": "Marine Tondelier",
+                "score": 1
+              },
+              {
+                "candidateId": "teddy-riner",
+                "candidateName": "Teddy Riner",
+                "score": 1
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 1
+              }
+            ]
+          },
           {
             "label": "Marine Le Pen 31% / Jean-Luc Mélenchon 17% / David Lisnard 16% / Raphaël Glucksmann 10%",
             "scores": [
@@ -636,6 +791,66 @@
         "fieldworkStart": "2026-12-02",
         "fieldworkEnd": "2026-12-03",
         "scenarios": [
+          {
+            "label": "Marine Le Pen 30.5% / Jean-Luc Mélenchon 19.5% / David Lisnard 17.5% / Raphaël Glucksmann 11.5%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 30.5
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 19.5
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 17.5
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 11.5
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 9
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 3.5
+              },
+              {
+                "candidateId": "teddy-riner",
+                "candidateName": "Teddy Riner",
+                "score": 3
+              },
+              {
+                "candidateId": "marine-tondelier",
+                "candidateName": "Marine Tondelier",
+                "score": 2
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 2
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 1
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 0.5
+              }
+            ]
+          },
           {
             "label": "Marine Le Pen 37% / Jean-Luc Mélenchon 21% / Édouard Philippe 15.5% / Raphaël Glucksmann 13%",
             "scores": [
