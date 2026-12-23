@@ -1,0 +1,82 @@
+export const lePenCassationArticle = {
+  slug: 'marine-le-pen-cour-de-cassation-qpc-rejetees-pourvoi-4-mars-2027',
+  path: '/actu/marine-le-pen-cour-de-cassation-qpc-rejetees-pourvoi-4-mars-2027/',
+  category: 'Décryptage',
+  eyebrow: 'Justice et présidentielle',
+  title: 'Marine Le Pen fixée en avril : ce que change le rejet de ses onze QPC par la Cour de cassation',
+  description: 'La Cour de cassation a refusé le 16 décembre 2026 de transmettre les onze questions de Marine Le Pen au Conseil constitutionnel. Son pourvoi sera examiné le 4 mars 2027. Trois scénarios, trois conséquences pour sa candidature.',
+  standfirst: 'Mercredi 16 décembre, la Cour de cassation a fermé la voie qui aurait repoussé le dossier après l’élection. Le pourvoi de Marine Le Pen sera examiné le 4 mars, pour une décision attendue début avril, à quelques semaines du premier tour. Le scénario le plus risqué pour sa candidature n’est pas celui que l’on croit.',
+  publishedAt: '2026-12-23',
+  readingMinutes: 5,
+  image: '/actu/cour-de-cassation-paris-2014.webp',
+  imagePosition: '50% 45%',
+  imageAlt: 'Façade de la Cour de cassation, à Paris, vue depuis la Seine',
+  imageCredit: 'DXR · Wikimedia Commons · CC BY-SA 3.0',
+  imageCreditUrl: 'https://commons.wikimedia.org/wiki/File:Cour_de_Cassation,_Paris_140320_1.jpg',
+  imageLicenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/deed.fr',
+  imageCaption: 'La Cour de cassation, à Paris, en mars 2014. Photo redimensionnée et compressée pour le web.',
+  keywords: ['Marine Le Pen cassation', 'pourvoi Marine Le Pen 4 mars 2027', 'QPC Marine Le Pen', 'inéligibilité Marine Le Pen présidentielle 2027', 'assistants parlementaires FN', 'bracelet électronique Marine Le Pen'],
+  opening: 'Le dossier des assistants parlementaires du Front national entre dans sa dernière ligne droite en même temps que la campagne. Depuis le rejet de ses questions prioritaires de constitutionnalité (QPC), Marine Le Pen a un calendrier, mais pas de certitude : les juristes ne s’accordent pas sur les effets d’une victoire devant la Cour. Voici ce qui est établi, ce qui est discuté, et ce que la candidate peut encore décider.',
+  keyPoints: [
+    { value: '11', label: 'questions de constitutionnalité, toutes écartées le 16 décembre' },
+    { value: '4 mars', label: 'date prévue pour l’examen du pourvoi' },
+    { value: '45 mois', label: 'd’inéligibilité prononcés en appel, dont 30 avec sursis' },
+  ],
+  method: 'Article arrêté au 23 décembre 2026. Les peines et les dates viennent du Club des juristes, de Public Sénat, de LCP et de l’AFP. Les effets d’une éventuelle cassation font débat entre juristes : nous rapportons les deux lectures sans trancher. Marine Le Pen conteste les faits qui lui sont reprochés, et sa condamnation n’est pas définitive tant que son pourvoi est en cours.',
+  sources: [
+    { id: 1, label: 'Présidentielle 2027 : la Cour de cassation rejette les onze QPC de Marine Le Pen', publisher: 'Le Club des juristes, 17 décembre 2026', url: 'https://www.leclubdesjuristes.com/en-bref/presidentielle-2027-la-cour-de-cassation-rejette-les-onze-qpc-de-marine-le-pen-19121/' },
+    { id: 2, label: 'La Cour de cassation se penchera finalement bien sur le sort judiciaire de Marine Le Pen avant l’élection', publisher: 'LCP, 16 décembre 2026', url: 'https://lcp.fr/actualites/presidentielle-2027-la-cour-de-cassation-se-penchera-finalement-bien-sur-le-sort' },
+    { id: 3, label: 'Affaire des assistants parlementaires du FN : la Cour de cassation rejette la question prioritaire de constitutionnalité', publisher: 'Public Sénat, 16 décembre 2026', url: 'https://www.publicsenat.fr/actualites/politique/affaire-des-assistants-parlementaires-du-fn-la-cour-de-cassation-rejette-la-question-prioritaire-de-constitutionnalite' },
+    { id: 4, label: 'Marine Le Pen ne voit « aucune raison pour l’instant » de retirer son pourvoi en cassation', publisher: 'AFP via Boursorama, 18 décembre 2026', url: 'https://www.boursorama.com/actualite-economique/actualites/marine-le-pen-ne-voit-aucune-raison-pour-l-instant-de-retirer-son-pourvoi-en-cassation-87a55a48ba2b7ae53c2d73d80873c355' },
+    { id: 5, label: '« Le calendrier judiciaire va heurter de plein fouet le calendrier électoral »', publisher: 'franceinfo, 17 décembre 2026', url: 'https://www.franceinfo.fr/politique/marine-le-pen/le-calendrier-judiciaire-va-heurter-de-plein-fouet-le-calendrier-electoral-marine-le-pen-toujours-sous-pression-apres-le-rejet-de-sa-qpc_8333628.html' },
+    { id: 6, label: 'Marine Le Pen se dit prête à faire campagne même sous bracelet électronique', publisher: 'Politique Matin d’après BFMTV, 16 décembre 2026', url: 'https://www.politiquematin.fr/marine-le-pen-bfmtv-bracelet-electronique-16-decembre-2026' },
+    { id: 7, label: 'Malgré son pourvoi en cassation, est-elle toujours inéligible comme l’affirment plusieurs juristes ?', publisher: 'Public Sénat, 8 juillet 2026', url: 'https://www.publicsenat.fr/actualites/politique/condamnation-de-marine-le-pen-malgre-son-pourvoi-en-cassation-est-elle-toujours-ineligible-comme-laffirment-plusieurs-juristes' },
+    { id: 8, label: 'La décision sur les dates de l’élection présidentielle « sera prise dans les jours qui viennent », selon Laurent Nuñez', publisher: 'franceinfo, 20 décembre 2026', url: 'https://www.franceinfo.fr/elections/la-decision-de-changer-les-dates-de-la-presidentielle-sera-prise-dans-les-jours-qui-viennent-selon-laurent-nunez_8337624.html' },
+    { id: 9, label: 'Présidentielle 2027 : le calendrier complet', publisher: 'Toute l’Europe, 22 décembre 2026', url: 'https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-calendrier-dates-inscription-candidats-vote/' },
+  ],
+  sections: [
+    {
+      id: 'decision', number: '01', title: 'Ce que la Cour a décidé',
+      paragraphs: [
+        { text: 'La défense de Marine Le Pen demandait que onze questions soient transmises au Conseil constitutionnel. Elle soutenait notamment que le détournement de fonds publics, qui vise les personnes « chargées d’une mission de service public », ne pouvait pas s’appliquer à des députés européens. La Cour de cassation a jugé ces questions soit « irrecevables », soit pas assez « sérieuses » pour être transmises.', sources: [1, 2] },
+        { text: 'L’enjeu était surtout le calendrier. Une transmission aurait décalé l’examen du pourvoi. Le refus maintient au contraire l’audience du 4 mars 2027, avec un arrêt attendu environ quatre semaines plus tard, soit fin mars ou début avril. La Cour n’a pas rejugé l’affaire et n’a rien dit du fond du pourvoi.', sources: [3, 6] },
+        { text: 'Rappel des peines. En première instance, en 2025, la députée du Pas-de-Calais avait été condamnée à cinq ans d’inéligibilité avec exécution immédiate. Le 7 juillet 2026, la cour d’appel de Paris a ramené cette inéligibilité à 45 mois dont 30 avec sursis, soit 15 mois ferme, déjà purgés, sans exécution provisoire. S’y ajoutent trois ans de prison dont un ferme, aménageable sous bracelet électronique, et 100 000 euros d’amende.', sources: [1, 3, 4, 7] },
+      ],
+    },
+    {
+      id: 'scenarios', number: '02', title: 'Trois scénarios, et un paradoxe',
+      paragraphs: [
+        { text: 'Si le pourvoi est rejeté, la condamnation devient définitive. Marine Le Pen reste éligible, puisque la partie ferme de l’inéligibilité est purgée. Le port d’un bracelet pendant la campagne paraît peu probable, selon LCP : il faut plusieurs semaines pour qu’un juge de l’application des peines soit saisi.', sources: [2, 5] },
+        { text: 'Si la Cour lui donne raison, l’arrêt d’appel est annulé et un nouveau procès doit se tenir, après l’élection. C’est là que se loge le paradoxe : pour plusieurs spécialistes, le jugement de première instance s’appliquerait de nouveau en attendant, avec ses cinq ans d’inéligibilité. Didier Guérin, ancien président de la chambre criminelle de la Cour de cassation, défend cette lecture. D’autres juristes la contestent, estimant qu’une décision d’appel efface celle de première instance.', sources: [2, 3, 7] },
+        { text: 'Troisième possibilité : se désister. Marine Le Pen peut retirer son pourvoi jusqu’à l’audience du 4 mars. Elle serait alors sûre de ne pas voir revivre le premier jugement, mais ferait campagne avec une condamnation définitive et une peine de prison ferme à exécuter sous bracelet.', sources: [2, 3] },
+      ],
+      table: {
+        caption: 'Ce que chaque issue changerait',
+        headers: ['Issue', 'Condamnation', 'Éligibilité', 'Point d’incertitude'],
+        rows: [
+          ['Pourvoi rejeté', 'Définitive', 'Conservée', 'Date de pose du bracelet'],
+          ['Arrêt d’appel annulé', 'Nouveau procès après l’élection', 'Discutée', 'Retour ou non des cinq ans d’inéligibilité'],
+          ['Pourvoi retiré avant le 4 mars', 'Définitive', 'Conservée', 'Campagne possible sous bracelet'],
+        ],
+        sources: [2, 3, 4, 5],
+      },
+    },
+    {
+      id: 'candidate', number: '03', title: 'La candidate ne veut « aucun risque »',
+      paragraphs: [
+        { text: 'Le 18 décembre, en Alsace, Marine Le Pen a dit ne voir « aucune raison pour l’instant d’envisager de retirer » son pourvoi, qui a selon elle « de grandes chances d’entraîner la cassation ». Ses avocats vont demander à la Cour « un avis précis » sur les conséquences d’une annulation. Elle avait auparavant assuré ne vouloir prendre « aucun risque » pour sa candidature.', sources: [4, 2] },
+        { text: 'Sa position sur le bracelet électronique a changé. Le 25 février, elle excluait d’être candidate dans ces conditions. Le 16 décembre, sur BFMTV, elle s’est dite prête à faire campagne « avec un boulet au pied ».', sources: [6, 1] },
+        { text: 'Chez ses adversaires, Jean-Luc Mélenchon a dit refuser que « l’élection soit en quelque sorte prise en charge par la justice ». Le constitutionnaliste Benjamin Morel juge « très peu probable que le Conseil constitutionnel n’enregistre pas sa candidature ». C’est en effet cette institution, et non la Cour de cassation, qui arrête la liste des candidats.', sources: [5, 7] },
+      ],
+      quote: { text: 'Je ferai campagne avec un boulet au pied, avec les mains liées dans le dos, s’il s’agit de sauver mon pays.', attribution: 'Marine Le Pen, sur BFMTV, le 16 décembre 2026', sources: [3] },
+    },
+    {
+      id: 'calendrier', number: '04', title: 'Un calendrier électoral lui-même en suspens',
+      paragraphs: [
+        { text: 'La liste officielle des candidats est attendue le 16 mars, donc entre l’audience et l’arrêt. Et les dates du scrutin ne sont pas définitives : prévu les 18 avril et 2 mai, il pourrait être avancé aux 11 et 25 avril. Le ministre de l’Intérieur, Laurent Nuñez, a indiqué le 20 décembre qu’« une majorité » des partis consultés le demandait et que la décision serait prise « dans les jours qui viennent ».', sources: [9, 8] },
+        { text: 'Notre lecture : un scrutin avancé d’une semaine réduirait encore l’intervalle entre l’arrêt de la Cour et le premier tour. Un arrêt rendu début avril tomberait alors à une dizaine de jours du vote, bien après la clôture des candidatures.', sources: [9] },
+        { text: 'À surveiller : la réponse de la Cour à la demande de clarification des avocats, la décision du gouvernement sur les dates, puis le choix de la candidate de maintenir ou non son pourvoi avant le 4 mars.', sources: [4, 8] },
+      ],
+    },
+  ],
+}

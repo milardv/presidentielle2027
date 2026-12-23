@@ -2,6 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { initializeApp } from 'firebase/app'
 import { collection, doc, getDocs, getFirestore, writeBatch } from 'firebase/firestore'
+import { candidates2027 } from '../src/data/candidates2027.js'
 import { getFirebaseConfig } from './firebaseConfig.mjs'
 import { reviewPollSources, useReviewedPollSource } from './lib/reviewPollSources.mjs'
 
@@ -20,6 +21,8 @@ const MONTHS = {
 }
 
 const SECTION_LABELS_FR = {
+  'January 2027': 'Janvier 2027',
+  'December 2026': 'Décembre 2026',
   'November 2026': 'Novembre 2026',
   'October 2026': 'Octobre 2026',
   'September 2026': 'Septembre 2026',
@@ -280,13 +283,15 @@ function parseFirstRound(wikitext) {
 
 function parseSecondRound(wikitext) {
   const block = extractBlock(wikitext, '== Second round ==', '== Scenario polling ==')
-  const activeBlock = block.split(/^===\s*Declined to be candidates\s*===/m)[0]
   const matchups = []
   const polls = []
 
-  for (const section of splitSubsections(activeBlock, 3)) {
+  for (const section of splitSubsections(block, 3)) {
     const { candidates, studies } = parseTable(section.text)
-    if (candidates.length !== 2 || studies.length === 0) {
+    if (candidates.length !== 2 || studies.length === 0 || !/\bvs\b/i.test(section.title)) {
+      continue
+    }
+    if (candidates.some((candidate) => candidates2027.find((entry) => entry.id === candidate.id)?.status === 'not_running')) {
       continue
     }
 
@@ -316,6 +321,12 @@ function parseSecondRound(wikitext) {
   return { matchups, polls: dedupeIds(polls).sort((a, b) => (a.fieldworkEnd < b.fieldworkEnd ? 1 : -1)) }
 }
 
+// Enough studies for the 30-day average to work from the snapshot alone.
+function selectSnapshotStudies(firstRound) {
+  const cutoff = Date.parse(firstRound[0].fieldworkEnd) - 35 * 24 * 60 * 60 * 1000
+  return firstRound.filter((study, index) => index < 6 || Date.parse(study.fieldworkEnd) >= cutoff)
+}
+
 function buildSnapshot(firstRound, secondRound) {
   return {
     generatedAt: DATA_LAST_UPDATED,
@@ -323,10 +334,11 @@ function buildSnapshot(firstRound, secondRound) {
     firstRound: {
       studyCount: firstRound.length,
       latestFieldworkEnd: firstRound[0]?.fieldworkEnd ?? null,
-      studies: firstRound.slice(0, 6).map(({ id, pollster, sourceUrl, sampleSize, fieldworkStart, fieldworkEnd, scenarios }) => ({
+      studies: selectSnapshotStudies(firstRound).map(({ id, pollster, sourceUrl, sectionLabel, sampleSize, fieldworkStart, fieldworkEnd, scenarios }) => ({
         id,
         pollster,
         sourceUrl,
+        sectionLabel,
         sampleSize,
         fieldworkStart,
         fieldworkEnd,
@@ -338,8 +350,9 @@ function buildSnapshot(firstRound, secondRound) {
         ...matchup,
         polls: secondRound.polls
           .filter((poll) => poll.matchupId === matchup.id)
-          .slice(0, 4)
-          .map(({ pollster, sourceUrl, sampleSize, fieldworkStart, fieldworkEnd, scores }) => ({
+          .slice(0, 6)
+          .map(({ id, pollster, sourceUrl, sampleSize, fieldworkStart, fieldworkEnd, scores }) => ({
+            id,
             pollster,
             sourceUrl,
             sampleSize,

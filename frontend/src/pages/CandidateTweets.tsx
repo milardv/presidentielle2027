@@ -119,6 +119,14 @@ export default function CandidateTweets() {
   const { tweets, isLoading: areTweetsLoading, loadError: tweetsLoadError } = useCandidateTweets(candidateId)
 
   const [leadTweet, otherTweets] = useMemo(() => [tweets[0] ?? null, tweets.slice(1)], [tweets])
+  const latestTweetDate = useMemo(() => tweets.map((tweet) => tweet.publishedAt).sort().at(-1) ?? null, [tweets])
+  const quotedPosts = useMemo(
+    () =>
+      (candidate?.interventions ?? [])
+        .filter((entry) => entry.type === 'post' && (!latestTweetDate || entry.source.date > latestTweetDate.slice(0, 10)))
+        .sort((first, second) => second.source.date.localeCompare(first.source.date)),
+    [candidate, latestTweetDate],
+  )
 
   if (isCandidateLoading || areTweetsLoading) {
     return <ProfileLoadingState />
@@ -161,7 +169,7 @@ export default function CandidateTweets() {
                 <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary">Tweets</p>
                 <h1 className="mt-2 text-3xl font-black tracking-tight text-slate-950 dark:text-white">{candidate.name}</h1>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  Jusqu’à dix publications publiques enregistrées du compte officiel. Les extraits sont signalés ; chaque lien permet de lire le message original sur X.
+                  Messages récents cités par la presse, puis publications enregistrées du compte officiel. Chaque lien mène à la page où le message a été lu.
                 </p>
               </div>
             </div>
@@ -195,16 +203,40 @@ export default function CandidateTweets() {
           </div>
         ) : null}
 
-        {!tweetsLoadError && tweets.length === 0 ? (
+        {quotedPosts.length > 0 ? (
+          <section className="quoted-posts">
+            <h2>Messages récents cités par la presse</h2>
+            <ul>
+              {quotedPosts.map((post) => (
+                <li key={post.id}>
+                  <time dateTime={post.source.date}>{formatFrenchDate(post.source.date)}</time>
+                  <blockquote>{post.excerpt}</blockquote>
+                  {post.context ? <p>{post.context}</p> : null}
+                  <a href={post.source.url} target="_blank" rel="noopener noreferrer">
+                    {post.source.label} <ExternalLink size={12} aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
+        {latestTweetDate ? (
+          <p className="quoted-posts-note">
+            Dernière publication enregistrée depuis X : {formatFrenchDate(latestTweetDate.slice(0, 10))}. X limite la lecture automatique des comptes, ce flux peut donc dater.
+          </p>
+        ) : null}
+
+        {!tweetsLoadError && tweets.length === 0 && quotedPosts.length === 0 ? (
           <section className="mt-6 rounded-[2rem] border border-dashed border-slate-300 bg-white/85 p-8 text-center dark:border-slate-700 dark:bg-slate-900/85">
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-[1.4rem] bg-primary/10 text-primary">
               <AtSign className="h-[28px] w-[28px]" />
             </div>
             <h2 className="mt-5 text-2xl font-black tracking-tight text-slate-950 dark:text-white">
-              Aucun tweet importé pour le moment
+              Aucun message enregistré pour le moment
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-              La synchronisation Playwright n’a pas encore rempli ce compte ou le profil n’est pas exploitable publiquement.
+              X limite la lecture automatique des comptes. Le compte officiel reste consultable par le lien ci-dessus, et les prises de parole vérifiées figurent sur la fiche.
             </p>
           </section>
         ) : null}

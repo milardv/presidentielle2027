@@ -5,6 +5,7 @@ export interface DesktopAppTabItem {
   to: string
   icon: string
   end?: boolean
+  desktopOnly?: boolean
 }
 
 interface DesktopAppTabsProps {

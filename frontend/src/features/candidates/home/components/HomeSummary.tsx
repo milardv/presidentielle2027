@@ -1,5 +1,6 @@
 import { ArrowDownRight, ArrowUpRight, BarChart3, BookOpen, CheckCircle2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { MethodDisclosure } from '../../../../components/MethodDisclosure'
 
 interface HomeSummaryProps {
   totalCount: number
@@ -23,10 +24,16 @@ export function HomeSummary({ totalCount, declaredCount, conditionalCount, lastU
           <Link to="/polls" className="edition-button edition-button-quiet">Lire les sondages <ArrowUpRight size={18} /></Link>
         </div>
         <div className="edition-hero-facts" aria-label="État des candidatures suivies">
-          <div><strong>{totalCount}</strong><span>profils suivis</span></div>
+          <div><strong>{totalCount}</strong><span>en lice ou en réflexion</span></div>
           <div><strong>{declaredCount}</strong><span>candidatures déclarées</span></div>
-          <div><strong>{conditionalCount}</strong><span>situations à confirmer</span></div>
+          <div><strong>{conditionalCount}</strong><span>{conditionalCount > 1 ? 'décisions attendues' : 'décision attendue'}</span></div>
         </div>
+        <MethodDisclosure title="Comment ces candidatures sont comptées" formula="en lice ou en réflexion = candidatures déclarées + décisions attendues">
+          <p>
+            Une candidature est « déclarée » quand la personne ou son parti l’a annoncée publiquement. « Décision attendue » regroupe les candidatures conditionnelles et les personnalités qui disent encore réfléchir.
+            Les candidats retirés, battus à une primaire ou ralliés sortent du compte ; leur fiche reste en ligne. La liste officielle ne sera connue qu’après le contrôle des <Link to="/parrainages">500 parrainages</Link>.
+          </p>
+        </MethodDisclosure>
       </div>
       <div className="edition-hero-media">
         <img src={ELYSEE_HERO_IMAGE_URL} alt="Illustration du palais de l’Élysée et d’une urne électorale" fetchPriority="high" />

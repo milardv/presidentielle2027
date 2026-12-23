@@ -22,4 +22,5 @@ export interface SecondRoundMatchup {
   latestPoll: SecondRoundPoll
   polls: SecondRoundPoll[]
   averages: PollCandidateScore[]
+  averagedPollCount: number
 }

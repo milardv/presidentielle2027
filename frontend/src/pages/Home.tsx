@@ -1,5 +1,6 @@
 import { HomeAlert } from '../features/candidates/home/components/HomeAlert'
 import { CandidatesGrid } from '../features/candidates/home/components/CandidatesGrid'
+import { HomeDecryptage } from '../features/candidates/home/components/HomeDecryptage'
 import { HomeDesktopFooter } from '../features/candidates/home/components/HomeDesktopFooter'
 import { HomeEmptyState } from '../features/candidates/home/components/HomeEmptyState'
 import { HomeHeader } from '../features/candidates/home/components/HomeHeader'
@@ -55,6 +56,8 @@ export default function Home() {
           conditionalCount={conditionalCount}
           lastUpdateLabel={lastUpdateLabel}
         />
+
+        <HomeDecryptage />
 
         <section id="quiz" className="mx-auto mb-10 max-w-6xl scroll-mt-24">
           <PoliticalQuiz variant="embedded" />

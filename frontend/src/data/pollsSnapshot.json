@@ -1,17 +1,1720 @@
 {
-  "generatedAt": "2026-12-10",
+  "generatedAt": "2026-12-23",
   "source": {
     "label": "Wikipédia – Opinion polling for the 2027 French presidential election",
     "url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_French_presidential_election"
   },
   "firstRound": {
-    "studyCount": 77,
-    "latestFieldworkEnd": "2026-12-03",
+    "studyCount": 84,
+    "latestFieldworkEnd": "2026-12-17",
     "studies": [
+      {
+        "id": "harris-interactive-2026-12-17",
+        "pollster": "Harris Interactive",
+        "sourceUrl": "https://www.rtl.fr/actu/politique/sondage-rtl-presidentielle-2027-melenchon-en-legere-progression-et-lisnard-solide-les-candidats-au-coude-a-coude-pour-le-second-tour-7900709381",
+        "sectionLabel": "Décembre 2026",
+        "sampleSize": 2059,
+        "fieldworkStart": "2026-12-15",
+        "fieldworkEnd": "2026-12-17",
+        "scenarios": [
+          {
+            "label": "Marine Le Pen 31% / Jean-Luc Mélenchon 19% / David Lisnard 17% / Raphaël Glucksmann 10%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 31
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 19
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 17
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 10
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 6
+              },
+              {
+                "candidateId": "gabriel-attal",
+                "candidateName": "Gabriel Attal",
+                "score": 5
+              },
+              {
+                "candidateId": "bruno-retailleau",
+                "candidateName": "Bruno Retailleau",
+                "score": 3
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 3
+              },
+              {
+                "candidateId": "dominique-de-villepin",
+                "candidateName": "Dominique de Villepin",
+                "score": 2
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 1
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 1
+              },
+              {
+                "candidateId": "teddy-riner",
+                "candidateName": "Teddy Riner",
+                "score": 1
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 1
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 31% / Jean-Luc Mélenchon 19% / David Lisnard 18% / Raphaël Glucksmann 10%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 31
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 19
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 18
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 10
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 8
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 4
+              },
+              {
+                "candidateId": "bruno-retailleau",
+                "candidateName": "Bruno Retailleau",
+                "score": 3
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 2
+              },
+              {
+                "candidateId": "dominique-de-villepin",
+                "candidateName": "Dominique de Villepin",
+                "score": 2
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 1
+              },
+              {
+                "candidateId": "teddy-riner",
+                "candidateName": "Teddy Riner",
+                "score": 1
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 1
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 32% / Jean-Luc Mélenchon 18% / David Lisnard 18% / Raphaël Glucksmann 11%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 32
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 18
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 18
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 11
+              },
+              {
+                "candidateId": "gabriel-attal",
+                "candidateName": "Gabriel Attal",
+                "score": 6
+              },
+              {
+                "candidateId": "bruno-retailleau",
+                "candidateName": "Bruno Retailleau",
+                "score": 4
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 4
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 2
+              },
+              {
+                "candidateId": "dominique-de-villepin",
+                "candidateName": "Dominique de Villepin",
+                "score": 2
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 1
+              },
+              {
+                "candidateId": "teddy-riner",
+                "candidateName": "Teddy Riner",
+                "score": 1
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ifop-2026-12-16",
+        "pollster": "Ifop",
+        "sourceUrl": "https://www.sudradio.fr/sud-radio/exclu-presidentielle-2027-david-lisnard-confirme-la-tendance",
+        "sectionLabel": "Décembre 2026",
+        "sampleSize": 1605,
+        "fieldworkStart": "2026-12-14",
+        "fieldworkEnd": "2026-12-16",
+        "scenarios": [
+          {
+            "label": "Marine Le Pen 31.5% / Jean-Luc Mélenchon 19% / David Lisnard 17% / Raphaël Glucksmann 11.5%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 31.5
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 19
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 17
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 11.5
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 6
+              },
+              {
+                "candidateId": "gabriel-attal",
+                "candidateName": "Gabriel Attal",
+                "score": 3
+              },
+              {
+                "candidateId": "bruno-retailleau",
+                "candidateName": "Bruno Retailleau",
+                "score": 2.5
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 2.5
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 2
+              },
+              {
+                "candidateId": "dominique-de-villepin",
+                "candidateName": "Dominique de Villepin",
+                "score": 1.5
+              },
+              {
+                "candidateId": "natacha-polony",
+                "candidateName": "Natacha Polony",
+                "score": 1
+              },
+              {
+                "candidateId": "teddy-riner",
+                "candidateName": "Teddy Riner",
+                "score": 1
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 1
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 0.5
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 33% / Jean-Luc Mélenchon 20% / David Lisnard 18.5% / Raphaël Glucksmann 12%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 33
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 20
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 18.5
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 12
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 8
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 3
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 2.5
+              },
+              {
+                "candidateId": "dominique-de-villepin",
+                "candidateName": "Dominique de Villepin",
+                "score": 2
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 1
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 0
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 35.5% / Jean-Luc Mélenchon 21.5% / Édouard Philippe 16.5% / Raphaël Glucksmann 15.5%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 35.5
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 21.5
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 16.5
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 15.5
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 5
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 3
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 2.5
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 0.5
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 33% / David Lisnard 23% / Jean-Luc Mélenchon 21.5% / Raphaël Glucksmann 15%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 33
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 23
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 21.5
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 15
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 3
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 2.5
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 2
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "yougov-2026-12-15",
+        "pollster": "Yougov",
+        "sourceUrl": "https://www.huffingtonpost.fr/politique/article/dans-notre-sondage-pour-la-presidentielle-le-match-est-toujours-aussi-serre-pour-la-deuxieme-place_375077.html",
+        "sectionLabel": "Décembre 2026",
+        "sampleSize": 1045,
+        "fieldworkStart": "2026-12-09",
+        "fieldworkEnd": "2026-12-15",
+        "scenarios": [
+          {
+            "label": "Marine Le Pen 32% / David Lisnard 14% / Jean-Luc Mélenchon 13% / Raphaël Glucksmann 12%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 32
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 14
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 13
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 12
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 6
+              },
+              {
+                "candidateId": "bruno-retailleau",
+                "candidateName": "Bruno Retailleau",
+                "score": 4
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 4
+              },
+              {
+                "candidateId": "gabriel-attal",
+                "candidateName": "Gabriel Attal",
+                "score": 3
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 2
+              },
+              {
+                "candidateId": "marine-tondelier",
+                "candidateName": "Marine Tondelier",
+                "score": 2
+              },
+              {
+                "candidateId": "dominique-de-villepin",
+                "candidateName": "Dominique de Villepin",
+                "score": 2
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 2
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 1
+              },
+              {
+                "candidateId": "natacha-polony",
+                "candidateName": "Natacha Polony",
+                "score": 1
+              },
+              {
+                "candidateId": "teddy-riner",
+                "candidateName": "Teddy Riner",
+                "score": 1
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 33% / David Lisnard 17% / Jean-Luc Mélenchon 14% / Raphaël Glucksmann 12%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 33
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 17
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 14
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 12
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 7
+              },
+              {
+                "candidateId": "dominique-de-villepin",
+                "candidateName": "Dominique de Villepin",
+                "score": 4
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 4
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 3
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 2
+              },
+              {
+                "candidateId": "marine-tondelier",
+                "candidateName": "Marine Tondelier",
+                "score": 2
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 2
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 35% / David Lisnard 20% / Jean-Luc Mélenchon 16% / Raphaël Glucksmann 14%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 35
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 20
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 16
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 14
+              },
+              {
+                "candidateId": "dominique-de-villepin",
+                "candidateName": "Dominique de Villepin",
+                "score": 5
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 4
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 3
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 3
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 1
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 39% / Jean-Luc Mélenchon 16% / Raphaël Glucksmann 15% / Édouard Philippe 12%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 39
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 16
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 15
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 12
+              },
+              {
+                "candidateId": "dominique-de-villepin",
+                "candidateName": "Dominique de Villepin",
+                "score": 5
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 5
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 4
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 3
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 2
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 34% / David Lisnard 18% / Jean-Luc Mélenchon 15% / Raphaël Glucksmann 12%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 34
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 18
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 15
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 12
+              },
+              {
+                "candidateId": "gabriel-attal",
+                "candidateName": "Gabriel Attal",
+                "score": 5
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 4
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 3
+              },
+              {
+                "candidateId": "marine-tondelier",
+                "candidateName": "Marine Tondelier",
+                "score": 3
+              },
+              {
+                "candidateId": "dominique-de-villepin",
+                "candidateName": "Dominique de Villepin",
+                "score": 3
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 2
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 1
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 31% / Jean-Luc Mélenchon 15% / David Lisnard 15% / Raphaël Glucksmann 12%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 31
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 15
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 15
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 12
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 5
+              },
+              {
+                "candidateId": "gabriel-attal",
+                "candidateName": "Gabriel Attal",
+                "score": 4
+              },
+              {
+                "candidateId": "bruno-retailleau",
+                "candidateName": "Bruno Retailleau",
+                "score": 4
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 3
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 3
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 3
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 2
+              },
+              {
+                "candidateId": "marine-tondelier",
+                "candidateName": "Marine Tondelier",
+                "score": 2
+              },
+              {
+                "candidateId": "dominique-de-villepin",
+                "candidateName": "Dominique de Villepin",
+                "score": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "opinionway-2026-12-15",
+        "pollster": "Opinionway",
+        "sourceUrl": "https://www.cnews.fr/france/2026-12-15/sondage-david-lisnard-donne-vainqueur-face-marine-le-pen-au-second-tour-de-la",
+        "sectionLabel": "Décembre 2026",
+        "sampleSize": 1032,
+        "fieldworkStart": "2026-12-14",
+        "fieldworkEnd": "2026-12-15",
+        "scenarios": [
+          {
+            "label": "Marine Le Pen 32% / Jean-Luc Mélenchon 19% / David Lisnard 18% / Raphaël Glucksmann 12%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 32
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 19
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 18
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 12
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 7
+              },
+              {
+                "candidateId": "bruno-retailleau",
+                "candidateName": "Bruno Retailleau",
+                "score": 3
+              },
+              {
+                "candidateId": "gabriel-attal",
+                "candidateName": "Gabriel Attal",
+                "score": 2
+              },
+              {
+                "candidateId": "dominique-de-villepin",
+                "candidateName": "Dominique de Villepin",
+                "score": 2
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 2
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 1
+              },
+              {
+                "candidateId": "teddy-riner",
+                "candidateName": "Teddy Riner",
+                "score": 1
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 1
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 0.5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "elabe-2026-12-11",
+        "pollster": "Elabe",
+        "sourceUrl": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/",
+        "sectionLabel": "Décembre 2026",
+        "sampleSize": 1420,
+        "fieldworkStart": "2026-12-10",
+        "fieldworkEnd": "2026-12-11",
+        "scenarios": [
+          {
+            "label": "Marine Le Pen 30% / Jean-Luc Mélenchon 17% / David Lisnard 14.5% / Raphaël Glucksmann 11.5%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 30
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 17
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 14.5
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 11.5
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 6.5
+              },
+              {
+                "candidateId": "gabriel-attal",
+                "candidateName": "Gabriel Attal",
+                "score": 3
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 3
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 3
+              },
+              {
+                "candidateId": "bruno-retailleau",
+                "candidateName": "Bruno Retailleau",
+                "score": 2.5
+              },
+              {
+                "candidateId": "dominique-de-villepin",
+                "candidateName": "Dominique de Villepin",
+                "score": 2
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 1.5
+              },
+              {
+                "candidateId": "natacha-polony",
+                "candidateName": "Natacha Polony",
+                "score": 1.5
+              },
+              {
+                "candidateId": "marine-tondelier",
+                "candidateName": "Marine Tondelier",
+                "score": 1.5
+              },
+              {
+                "candidateId": "teddy-riner",
+                "candidateName": "Teddy Riner",
+                "score": 1.5
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 1
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 31% / Jean-Luc Mélenchon 18.5% / David Lisnard 18% / Raphaël Glucksmann 13%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 31
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 18.5
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 18
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 13
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 9.5
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 3.5
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 3
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 2
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 1.5
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 32% / Jean-Luc Mélenchon 20% / David Lisnard 19.5% / Édouard Philippe 10%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 32
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 20
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 19.5
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 10
+              },
+              {
+                "candidateId": "francois-hollande",
+                "candidateName": "François Hollande",
+                "score": 8
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 3
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 3
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 3
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 1
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 33% / David Lisnard 21% / Jean-Luc Mélenchon 19% / Raphaël Glucksmann 17%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 33
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 21
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 19
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 17
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 3.5
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 3
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 2.5
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 0.5
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 38.5% / Jean-Luc Mélenchon 19% / Raphaël Glucksmann 15.5% / Édouard Philippe 15.5%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 38.5
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 19
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 15.5
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 15.5
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 4
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 3.5
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 3
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ifop-2026-12-09",
+        "pollster": "Ifop",
+        "sourceUrl": "https://www.ifopgroup.com/article/les-intentions-de-vote-a-lelection-presidentielle-6/",
+        "sectionLabel": "Décembre 2026",
+        "sampleSize": 1884,
+        "fieldworkStart": "2026-12-07",
+        "fieldworkEnd": "2026-12-09",
+        "scenarios": [
+          {
+            "label": "Marine Le Pen 31% / Jean-Luc Mélenchon 18% / David Lisnard 17% / Raphaël Glucksmann 10%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 31
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 18
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 17
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 10
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 7
+              },
+              {
+                "candidateId": "gabriel-attal",
+                "candidateName": "Gabriel Attal",
+                "score": 3
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 3
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 2
+              },
+              {
+                "candidateId": "bruno-retailleau",
+                "candidateName": "Bruno Retailleau",
+                "score": 2
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 2
+              },
+              {
+                "candidateId": "marine-tondelier",
+                "candidateName": "Marine Tondelier",
+                "score": 1.5
+              },
+              {
+                "candidateId": "teddy-riner",
+                "candidateName": "Teddy Riner",
+                "score": 1.5
+              },
+              {
+                "candidateId": "dominique-de-villepin",
+                "candidateName": "Dominique de Villepin",
+                "score": 1.5
+              },
+              {
+                "candidateId": "natacha-polony",
+                "candidateName": "Natacha Polony",
+                "score": 1
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 0
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 32% / Jean-Luc Mélenchon 18.5% / David Lisnard 18% / Raphaël Glucksmann 11%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 32
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 18.5
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 18
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 11
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 7
+              },
+              {
+                "candidateId": "gabriel-attal",
+                "candidateName": "Gabriel Attal",
+                "score": 3
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 3
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 2
+              },
+              {
+                "candidateId": "dominique-de-villepin",
+                "candidateName": "Dominique de Villepin",
+                "score": 2
+              },
+              {
+                "candidateId": "bruno-retailleau",
+                "candidateName": "Bruno Retailleau",
+                "score": 2
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 1
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 0.5
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 32% / David Lisnard 19% / Jean-Luc Mélenchon 18.5% / Raphaël Glucksmann 12%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 32
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 19
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 18.5
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 12
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 9
+              },
+              {
+                "candidateId": "dominique-de-villepin",
+                "candidateName": "Dominique de Villepin",
+                "score": 3
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 3
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 2
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 1
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 0.5
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 35% / Jean-Luc Mélenchon 20% / Édouard Philippe 17% / Raphaël Glucksmann 15.5%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 35
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 20
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 17
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 15.5
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 5
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 3.5
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 3
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 0.5
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 32% / David Lisnard 23% / Jean-Luc Mélenchon 21% / Raphaël Glucksmann 15%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 32
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 23
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 21
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 15
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 3.5
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 3
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 2
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 0.5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "opinionway-2026-12-09",
+        "pollster": "Opinionway",
+        "sourceUrl": "https://www.lesechos.fr/elections/presidentielle/sondage-presidentielle-2027-tous-les-resultats-du-barometre-presitrack-2250959",
+        "sectionLabel": "Décembre 2026",
+        "sampleSize": 945,
+        "fieldworkStart": "2026-12-08",
+        "fieldworkEnd": "2026-12-09",
+        "scenarios": [
+          {
+            "label": "Marine Le Pen 34% / Jean-Luc Mélenchon 18% / David Lisnard 16% / Raphaël Glucksmann 12%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 34
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 18
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 16
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 12
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 7
+              },
+              {
+                "candidateId": "bruno-retailleau",
+                "candidateName": "Bruno Retailleau",
+                "score": 3
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 3
+              },
+              {
+                "candidateId": "gabriel-attal",
+                "candidateName": "Gabriel Attal",
+                "score": 2
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 1
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 1
+              },
+              {
+                "candidateId": "marine-tondelier",
+                "candidateName": "Marine Tondelier",
+                "score": 1
+              },
+              {
+                "candidateId": "teddy-riner",
+                "candidateName": "Teddy Riner",
+                "score": 1
+              },
+              {
+                "candidateId": "dominique-de-villepin",
+                "candidateName": "Dominique de Villepin",
+                "score": 1
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 1
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 34% / Jean-Luc Mélenchon 17% / David Lisnard 16% / Raphaël Glucksmann 12%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 34
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 17
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 16
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 12
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 9
+              },
+              {
+                "candidateId": "bruno-retailleau",
+                "candidateName": "Bruno Retailleau",
+                "score": 3
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 3
+              },
+              {
+                "candidateId": "dominique-de-villepin",
+                "candidateName": "Dominique de Villepin",
+                "score": 2
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 1
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 1
+              },
+              {
+                "candidateId": "marine-tondelier",
+                "candidateName": "Marine Tondelier",
+                "score": 1
+              },
+              {
+                "candidateId": "teddy-riner",
+                "candidateName": "Teddy Riner",
+                "score": 1
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 1
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 35% / Jean-Luc Mélenchon 18% / David Lisnard 18% / Raphaël Glucksmann 12%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 35
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 18
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 18
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 12
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 8
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 3
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 2
+              },
+              {
+                "candidateId": "dominique-de-villepin",
+                "candidateName": "Dominique de Villepin",
+                "score": 2
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 1
+              },
+              {
+                "candidateId": "teddy-riner",
+                "candidateName": "Teddy Riner",
+                "score": 1
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 1
+              }
+            ]
+          }
+        ]
+      },
       {
         "id": "ipsos-2026-12-03",
         "pollster": "Ipsos",
         "sourceUrl": "https://www.ipsos.com/sites/default/files/ct/news/documents/2026-12/enquete-electorale-francaise-2026-vague-4-rapport-complet-web.pdf",
+        "sectionLabel": "Décembre 2026",
         "sampleSize": 12490,
         "fieldworkStart": "2026-11-26",
         "fieldworkEnd": "2026-12-03",
@@ -362,6 +2065,7 @@
         "id": "harris-interactive-2026-12-03",
         "pollster": "Harris Interactive",
         "sourceUrl": "https://tolunacorporate.com/wp-content/uploads/2026/12/Rapport-Toluna-Harris-Interactive-Barometre-Presidentielle-2027-Vague-11-M6-RTL-LExpress-7-decembre-2026.pdf",
+        "sectionLabel": "Décembre 2026",
         "sampleSize": 2103,
         "fieldworkStart": "2026-12-02",
         "fieldworkEnd": "2026-12-03",
@@ -787,6 +2491,7 @@
         "id": "odoxa-2026-12-03",
         "pollster": "Odoxa",
         "sourceUrl": "https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/",
+        "sectionLabel": "Décembre 2026",
         "sampleSize": 1302,
         "fieldworkStart": "2026-12-02",
         "fieldworkEnd": "2026-12-03",
@@ -967,6 +2672,7 @@
         "id": "ifop-2026-11-30",
         "pollster": "Ifop",
         "sourceUrl": "https://www.ifopgroup.com/wp-content/uploads/2026/12/122961-resultats-ensemble.pdf",
+        "sectionLabel": "Novembre 2026",
         "sampleSize": 1690,
         "fieldworkStart": "2026-11-27",
         "fieldworkEnd": "2026-11-30",
@@ -1372,6 +3078,7 @@
         "id": "cluster17-2026-11-26",
         "pollster": "Cluster17",
         "sourceUrl": "https://www.bfmtv.com/politique/elections/presidentielle/video-presidentielle-marine-le-pen-28-5-a-35-et-jean-luc-melenchon-22-en-tete-des-intentions-de-vote-au-premier-tour-dans-un-nouveau-sondage-cluster-17-politico_VN-202611300233.html",
+        "sectionLabel": "Novembre 2026",
         "sampleSize": 1534,
         "fieldworkStart": "2026-11-24",
         "fieldworkEnd": "2026-11-26",
@@ -1692,6 +3399,7 @@
         "id": "opinionway-2026-11-26-2",
         "pollster": "OpinionWay",
         "sourceUrl": "https://www.cnews.fr/france/2026-11-26/presidentielle-2027-marine-le-pen-toujours-favorite-david-lisnard-simpose-en-3e",
+        "sectionLabel": "Novembre 2026",
         "sampleSize": 912,
         "fieldworkStart": "2026-11-25",
         "fieldworkEnd": "2026-11-26",
@@ -1777,6 +3485,1552 @@
             ]
           }
         ]
+      },
+      {
+        "id": "opinionway-2026-11-26",
+        "pollster": "OpinionWay",
+        "sourceUrl": "https://www.rcf.fr/articles/actualite/sondage-opinionway-pour-rcf-notre-dame-et-la-vie-la-percee-de-david-lisnard-dans",
+        "sectionLabel": "Novembre 2026",
+        "sampleSize": 912,
+        "fieldworkStart": "2026-11-25",
+        "fieldworkEnd": "2026-11-26",
+        "scenarios": [
+          {
+            "label": "Marine Le Pen 33% / Jean-Luc Mélenchon 16% / David Lisnard 11% / Raphaël Glucksmann 10%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 33
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 16
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 11
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 10
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 7
+              },
+              {
+                "candidateId": "gabriel-attal",
+                "candidateName": "Gabriel Attal",
+                "score": 5
+              },
+              {
+                "candidateId": "bruno-retailleau",
+                "candidateName": "Bruno Retailleau",
+                "score": 4
+              },
+              {
+                "candidateId": "dominique-de-villepin",
+                "candidateName": "Dominique de Villepin",
+                "score": 3
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 3
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 2
+              },
+              {
+                "candidateId": "marine-tondelier",
+                "candidateName": "Marine Tondelier",
+                "score": 2
+              },
+              {
+                "candidateId": "teddy-riner",
+                "candidateName": "Teddy Riner",
+                "score": 2
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 1
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "harris-interactive-2026-11-19",
+        "pollster": "Harris Interactive",
+        "sourceUrl": "https://tolunacorporate.com/wp-content/uploads/2026/11/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-10-M6-RTL-LExpress-23-novembre-2026.pdf",
+        "sectionLabel": "Novembre 2026",
+        "sampleSize": 2088,
+        "fieldworkStart": "2026-11-18",
+        "fieldworkEnd": "2026-11-19",
+        "scenarios": [
+          {
+            "label": "Marine Le Pen 31% / Jean-Luc Mélenchon 18% / Raphaël Glucksmann 11% / David Lisnard 11%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 31
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 18
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 11
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 11
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 9
+              },
+              {
+                "candidateId": "gabriel-attal",
+                "candidateName": "Gabriel Attal",
+                "score": 4
+              },
+              {
+                "candidateId": "teddy-riner",
+                "candidateName": "Teddy Riner",
+                "score": 4
+              },
+              {
+                "candidateId": "bruno-retailleau",
+                "candidateName": "Bruno Retailleau",
+                "score": 4
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 4
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 1
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 1
+              },
+              {
+                "candidateId": "marine-tondelier",
+                "candidateName": "Marine Tondelier",
+                "score": 1
+              },
+              {
+                "candidateId": "dominique-de-villepin",
+                "candidateName": "Dominique de Villepin",
+                "score": 1
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 1
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 31% / Jean-Luc Mélenchon 19% / Raphaël Glucksmann 11% / David Lisnard 11%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 31
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 19
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 11
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 11
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 10
+              },
+              {
+                "candidateId": "teddy-riner",
+                "candidateName": "Teddy Riner",
+                "score": 4
+              },
+              {
+                "candidateId": "bruno-retailleau",
+                "candidateName": "Bruno Retailleau",
+                "score": 4
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 4
+              },
+              {
+                "candidateId": "dominique-de-villepin",
+                "candidateName": "Dominique de Villepin",
+                "score": 2
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 1
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 1
+              },
+              {
+                "candidateId": "marine-tondelier",
+                "candidateName": "Marine Tondelier",
+                "score": 1
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 1
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 30% / Jean-Luc Mélenchon 19% / David Lisnard 12% / Raphaël Glucksmann 11%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 30
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 19
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 12
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 11
+              },
+              {
+                "candidateId": "gabriel-attal",
+                "candidateName": "Gabriel Attal",
+                "score": 7
+              },
+              {
+                "candidateId": "teddy-riner",
+                "candidateName": "Teddy Riner",
+                "score": 5
+              },
+              {
+                "candidateId": "bruno-retailleau",
+                "candidateName": "Bruno Retailleau",
+                "score": 5
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 4
+              },
+              {
+                "candidateId": "marine-tondelier",
+                "candidateName": "Marine Tondelier",
+                "score": 2
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 1
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 1
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "yougov-2026-11-17",
+        "pollster": "YouGov",
+        "sourceUrl": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/R%C3%A9sultats_YouGov_pour_le_HuffPost_Intentions_de_vote_Novembre_2026_17.11.2026.pdf",
+        "sectionLabel": "Novembre 2026",
+        "sampleSize": 952,
+        "fieldworkStart": "2026-11-12",
+        "fieldworkEnd": "2026-11-17",
+        "scenarios": [
+          {
+            "label": "Marine Le Pen 32% / Jean-Luc Mélenchon 19% / Raphaël Glucksmann 9% / David Lisnard 9%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 32
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 19
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 9
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 9
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 8
+              },
+              {
+                "candidateId": "bruno-retailleau",
+                "candidateName": "Bruno Retailleau",
+                "score": 6
+              },
+              {
+                "candidateId": "gabriel-attal",
+                "candidateName": "Gabriel Attal",
+                "score": 5
+              },
+              {
+                "candidateId": "marine-tondelier",
+                "candidateName": "Marine Tondelier",
+                "score": 4
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 3
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 2
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 2
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 1
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 34% / Jean-Luc Mélenchon 19% / Raphaël Glucksmann 10% / David Lisnard 10%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 34
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 19
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 10
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 10
+              },
+              {
+                "candidateId": "bruno-retailleau",
+                "candidateName": "Bruno Retailleau",
+                "score": 8
+              },
+              {
+                "candidateId": "gabriel-attal",
+                "candidateName": "Gabriel Attal",
+                "score": 7
+              },
+              {
+                "candidateId": "marine-tondelier",
+                "candidateName": "Marine Tondelier",
+                "score": 6
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 3
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 2
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 1
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 1
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 33% / Jean-Luc Mélenchon 19% / Raphaël Glucksmann 10% / David Lisnard 10%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 33
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 19
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 10
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 10
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 9
+              },
+              {
+                "candidateId": "bruno-retailleau",
+                "candidateName": "Bruno Retailleau",
+                "score": 7
+              },
+              {
+                "candidateId": "marine-tondelier",
+                "candidateName": "Marine Tondelier",
+                "score": 4
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 3
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 3
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 2
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 1
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 40% / Jean-Luc Mélenchon 22% / Édouard Philippe 16% / Raphaël Glucksmann 12%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 40
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 22
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 16
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 12
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 4
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 3
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 2
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 1
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 32% / Jean-Luc Mélenchon 17% / Raphaël Glucksmann 9% / David Lisnard 9%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 32
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 17
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 9
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 9
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 7
+              },
+              {
+                "candidateId": "bruno-retailleau",
+                "candidateName": "Bruno Retailleau",
+                "score": 6
+              },
+              {
+                "candidateId": "marine-tondelier",
+                "candidateName": "Marine Tondelier",
+                "score": 5
+              },
+              {
+                "candidateId": "gabriel-attal",
+                "candidateName": "Gabriel Attal",
+                "score": 4
+              },
+              {
+                "candidateId": "teddy-riner",
+                "candidateName": "Teddy Riner",
+                "score": 3
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 3
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 2
+              },
+              {
+                "candidateId": "dominique-de-villepin",
+                "candidateName": "Dominique de Villepin",
+                "score": 2
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 2
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ifop-2026-11-16",
+        "pollster": "Ifop",
+        "sourceUrl": "https://www.tf1info.fr/politique/elections/presidentielle/en-direct-election-presidentielle-2027-en-panne-dans-les-sondages-edouard-philippe-presente-son-projet-a-date-conference-de-presse-2476527.html",
+        "sectionLabel": "Novembre 2026",
+        "sampleSize": 1690,
+        "fieldworkStart": "2026-11-13",
+        "fieldworkEnd": "2026-11-16",
+        "scenarios": [
+          {
+            "label": "Marine Le Pen 32% / Jean-Luc Mélenchon 17% / Édouard Philippe 10% / Raphaël Glucksmann 8%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 32
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 17
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 10
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 8
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 8
+              },
+              {
+                "candidateId": "gabriel-attal",
+                "candidateName": "Gabriel Attal",
+                "score": 4.5
+              },
+              {
+                "candidateId": "teddy-riner",
+                "candidateName": "Teddy Riner",
+                "score": 4
+              },
+              {
+                "candidateId": "bruno-retailleau",
+                "candidateName": "Bruno Retailleau",
+                "score": 4
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 3
+              },
+              {
+                "candidateId": "francois-ruffin",
+                "candidateName": "François Ruffin",
+                "score": 2
+              },
+              {
+                "candidateId": "marine-tondelier",
+                "candidateName": "Marine Tondelier",
+                "score": 2
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 1.5
+              },
+              {
+                "candidateId": "dominique-de-villepin",
+                "candidateName": "Dominique de Villepin",
+                "score": 1.5
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 1.5
+              },
+              {
+                "candidateId": "natacha-polony",
+                "candidateName": "Natacha Polony",
+                "score": 1
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 34% / Jean-Luc Mélenchon 19% / Édouard Philippe 11% / Raphaël Glucksmann 10%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 34
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 19
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 11
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 10
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 9
+              },
+              {
+                "candidateId": "gabriel-attal",
+                "candidateName": "Gabriel Attal",
+                "score": 4
+              },
+              {
+                "candidateId": "bruno-retailleau",
+                "candidateName": "Bruno Retailleau",
+                "score": 4
+              },
+              {
+                "candidateId": "marine-tondelier",
+                "candidateName": "Marine Tondelier",
+                "score": 3
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 3
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 2.5
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 1.5
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 0.5
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 35% / Jean-Luc Mélenchon 19.5% / Édouard Philippe 12% / Raphaël Glucksmann 10%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 35
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 19.5
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 12
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 10
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 10
+              },
+              {
+                "candidateId": "bruno-retailleau",
+                "candidateName": "Bruno Retailleau",
+                "score": 4
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 3
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 2.5
+              },
+              {
+                "candidateId": "marine-tondelier",
+                "candidateName": "Marine Tondelier",
+                "score": 2.5
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 1.5
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 0.5
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 35% / Jean-Luc Mélenchon 19% / Raphaël Glucksmann 11% / David Lisnard 11%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 35
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 19
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 11
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 11
+              },
+              {
+                "candidateId": "gabriel-attal",
+                "candidateName": "Gabriel Attal",
+                "score": 9
+              },
+              {
+                "candidateId": "bruno-retailleau",
+                "candidateName": "Bruno Retailleau",
+                "score": 5
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 3
+              },
+              {
+                "candidateId": "marine-tondelier",
+                "candidateName": "Marine Tondelier",
+                "score": 2.5
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 2
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 2
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 0.5
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 34% / Jean-Luc Mélenchon 19.5% / Édouard Philippe 14% / David Lisnard 12%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 34
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 19.5
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 14
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 12
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 11
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 3
+              },
+              {
+                "candidateId": "marine-tondelier",
+                "candidateName": "Marine Tondelier",
+                "score": 2.5
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 2
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 1.5
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 0.5
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 36% / Jean-Luc Mélenchon 19% / Édouard Philippe 15% / Raphaël Glucksmann 11.5%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 36
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 19
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 15
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 11.5
+              },
+              {
+                "candidateId": "bruno-retailleau",
+                "candidateName": "Bruno Retailleau",
+                "score": 7
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 3.5
+              },
+              {
+                "candidateId": "marine-tondelier",
+                "candidateName": "Marine Tondelier",
+                "score": 3
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 2.5
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 2
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 0.5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "elabe-2026-11-13",
+        "pollster": "Elabe",
+        "sourceUrl": "https://www.bfmtv.com/politique/elections/presidentielle/sondage-bfmtv-presidentielle-2027-jean-luc-melenchon-continue-sa-progression-teddy-riner-devant-gabriel-attal-dans-l-un-des-scenarios-testes_AN-202611140315.html",
+        "sectionLabel": "Novembre 2026",
+        "sampleSize": 1391,
+        "fieldworkStart": "2026-11-12",
+        "fieldworkEnd": "2026-11-13",
+        "scenarios": [
+          {
+            "label": "Marine Le Pen 33% / Jean-Luc Mélenchon 17% / Édouard Philippe 15% / Raphaël Glucksmann 13.5%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 33
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 17
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 15
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 13.5
+              },
+              {
+                "candidateId": "bruno-retailleau",
+                "candidateName": "Bruno Retailleau",
+                "score": 6
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 4.5
+              },
+              {
+                "candidateId": "marine-tondelier",
+                "candidateName": "Marine Tondelier",
+                "score": 3
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 3
+              },
+              {
+                "candidateId": "dominique-de-villepin",
+                "candidateName": "Dominique de Villepin",
+                "score": 2.5
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 2
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 0.5
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 33% / Jean-Luc Mélenchon 17.5% / Raphaël Glucksmann 14% / Gabriel Attal 10%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 33
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 17.5
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 14
+              },
+              {
+                "candidateId": "gabriel-attal",
+                "candidateName": "Gabriel Attal",
+                "score": 10
+              },
+              {
+                "candidateId": "bruno-retailleau",
+                "candidateName": "Bruno Retailleau",
+                "score": 9
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 4.5
+              },
+              {
+                "candidateId": "marine-tondelier",
+                "candidateName": "Marine Tondelier",
+                "score": 3
+              },
+              {
+                "candidateId": "dominique-de-villepin",
+                "candidateName": "Dominique de Villepin",
+                "score": 3
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 2.5
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 2.5
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 1
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 33% / Jean-Luc Mélenchon 17.5% / Raphaël Glucksmann 13% / Édouard Philippe 12%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 33
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 17.5
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 13
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 12
+              },
+              {
+                "candidateId": "bruno-retailleau",
+                "candidateName": "Bruno Retailleau",
+                "score": 6
+              },
+              {
+                "candidateId": "gabriel-attal",
+                "candidateName": "Gabriel Attal",
+                "score": 5.5
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 4
+              },
+              {
+                "candidateId": "marine-tondelier",
+                "candidateName": "Marine Tondelier",
+                "score": 3.5
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 3
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 2
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 0.5
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 32% / Jean-Luc Mélenchon 17.5% / Raphaël Glucksmann 14% / David Lisnard 10.5%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 32
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 17.5
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 14
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 10.5
+              },
+              {
+                "candidateId": "gabriel-attal",
+                "candidateName": "Gabriel Attal",
+                "score": 8.5
+              },
+              {
+                "candidateId": "bruno-retailleau",
+                "candidateName": "Bruno Retailleau",
+                "score": 6
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 4
+              },
+              {
+                "candidateId": "francois-ruffin",
+                "candidateName": "François Ruffin",
+                "score": 3
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 2.5
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 1.5
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 0.5
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 32.5% / Jean-Luc Mélenchon 18.5% / Raphaël Glucksmann 13.5% / Édouard Philippe 13%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 32.5
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 18.5
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 13.5
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 13
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 9
+              },
+              {
+                "candidateId": "bruno-retailleau",
+                "candidateName": "Bruno Retailleau",
+                "score": 4
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 3.5
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 3
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 2.5
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 0.5
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 31% / Jean-Luc Mélenchon 17% / Raphaël Glucksmann 10.5% / Édouard Philippe 9.5%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 31
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 17
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 10.5
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 9.5
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 8
+              },
+              {
+                "candidateId": "teddy-riner",
+                "candidateName": "Teddy Riner",
+                "score": 4.5
+              },
+              {
+                "candidateId": "gabriel-attal",
+                "candidateName": "Gabriel Attal",
+                "score": 4
+              },
+              {
+                "candidateId": "bruno-retailleau",
+                "candidateName": "Bruno Retailleau",
+                "score": 4
+              },
+              {
+                "candidateId": "marine-tondelier",
+                "candidateName": "Marine Tondelier",
+                "score": 3
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 3
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 2
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 1.5
+              },
+              {
+                "candidateId": "natacha-polony",
+                "candidateName": "Natacha Polony",
+                "score": 1.5
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 0.5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "opinionway-2026-11-12",
+        "pollster": "OpinionWay",
+        "sourceUrl": "https://www.cnews.fr/france/2026-11-12/presidentielle-2027-marine-le-pen-reste-en-tete-des-intentions-de-vote-teddy",
+        "sectionLabel": "Novembre 2026",
+        "sampleSize": 964,
+        "fieldworkStart": "2026-11-10",
+        "fieldworkEnd": "2026-11-12",
+        "scenarios": [
+          {
+            "label": "Marine Le Pen 31% / Jean-Luc Mélenchon 16% / Édouard Philippe 12% / Raphaël Glucksmann 10%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 31
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 16
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 12
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 10
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 9
+              },
+              {
+                "candidateId": "teddy-riner",
+                "candidateName": "Teddy Riner",
+                "score": 4
+              },
+              {
+                "candidateId": "bruno-retailleau",
+                "candidateName": "Bruno Retailleau",
+                "score": 4
+              },
+              {
+                "candidateId": "marine-tondelier",
+                "candidateName": "Marine Tondelier",
+                "score": 3
+              },
+              {
+                "candidateId": "gabriel-attal",
+                "candidateName": "Gabriel Attal",
+                "score": 3
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 3
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 2
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 2
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 1
+              },
+              {
+                "candidateId": "karim-bouamrane",
+                "candidateName": "Karim Bouamrane",
+                "score": 0.5
+              }
+            ]
+          },
+          {
+            "label": "Marine Le Pen 32% / Jean-Luc Mélenchon 16% / Édouard Philippe 12% / Raphaël Glucksmann 10%",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 32
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 16
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 12
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 10
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 10
+              },
+              {
+                "candidateId": "bruno-retailleau",
+                "candidateName": "Bruno Retailleau",
+                "score": 5
+              },
+              {
+                "candidateId": "gabriel-attal",
+                "candidateName": "Gabriel Attal",
+                "score": 4
+              },
+              {
+                "candidateId": "marine-tondelier",
+                "candidateName": "Marine Tondelier",
+                "score": 3
+              },
+              {
+                "candidateId": "fabien-roussel",
+                "candidateName": "Fabien Roussel",
+                "score": 2
+              },
+              {
+                "candidateId": "nicolas-dupont-aignan",
+                "candidateName": "Nicolas Dupont-Aignan",
+                "score": 2
+              },
+              {
+                "candidateId": "eric-zemmour",
+                "candidateName": "Éric Zemmour",
+                "score": 2
+              },
+              {
+                "candidateId": "nathalie-arthaud",
+                "candidateName": "Nathalie Arthaud",
+                "score": 1
+              },
+              {
+                "candidateId": "karim-bouamrane",
+                "candidateName": "Karim Bouamrane",
+                "score": 1
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -1797,6 +5051,107 @@
         ],
         "polls": [
           {
+            "id": "lisnard-vs-le-pen-ifop-2026-12-16",
+            "pollster": "Ifop",
+            "sourceUrl": "https://www.ifopgroup.com/wp-content/uploads/2026/12/122961-resultats-ensemble.pdf",
+            "sampleSize": 1694,
+            "fieldworkStart": "2026-12-14",
+            "fieldworkEnd": "2026-12-16",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 51
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 49
+              }
+            ]
+          },
+          {
+            "id": "lisnard-vs-le-pen-yougov-2026-12-15",
+            "pollster": "YouGov",
+            "sourceUrl": "https://www.huffingtonpost.fr/politique/article/dans-notre-sondage-pour-la-presidentielle-le-match-est-toujours-aussi-serre-pour-la-deuxieme-place_375077.html",
+            "sampleSize": 1045,
+            "fieldworkStart": "2026-12-09",
+            "fieldworkEnd": "2026-12-15",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 53
+              },
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 47
+              }
+            ]
+          },
+          {
+            "id": "lisnard-vs-le-pen-opinionway-2026-12-15",
+            "pollster": "OpinionWay",
+            "sourceUrl": "https://www.cnews.fr/france/2026-12-15/sondage-david-lisnard-donne-vainqueur-face-marine-le-pen-au-second-tour-de-la",
+            "sampleSize": 1032,
+            "fieldworkStart": "2026-12-14",
+            "fieldworkEnd": "2026-12-15",
+            "scores": [
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 51
+              },
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 49
+              }
+            ]
+          },
+          {
+            "id": "lisnard-vs-le-pen-elabe-2026-12-11",
+            "pollster": "Elabe",
+            "sourceUrl": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/",
+            "sampleSize": 1694,
+            "fieldworkStart": "2026-12-10",
+            "fieldworkEnd": "2026-12-11",
+            "scores": [
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 50.5
+              },
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 49.5
+              }
+            ]
+          },
+          {
+            "id": "lisnard-vs-le-pen-ifop-2026-12-09",
+            "pollster": "Ifop",
+            "sourceUrl": "https://www.ifopgroup.com/wp-content/uploads/2026/12/122961-resultats-ensemble.pdf",
+            "sampleSize": 1694,
+            "fieldworkStart": "2026-12-07",
+            "fieldworkEnd": "2026-12-09",
+            "scores": [
+              {
+                "candidateId": "david-lisnard",
+                "candidateName": "David Lisnard",
+                "score": 50
+              },
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 50
+              }
+            ]
+          },
+          {
+            "id": "lisnard-vs-le-pen-harris-interactive-2026-12-03",
             "pollster": "Harris Interactive",
             "sourceUrl": "https://tolunacorporate.com/wp-content/uploads/2026/12/Rapport-Toluna-Harris-Interactive-Barometre-Presidentielle-2027-Vague-11-M6-RTL-LExpress-7-decembre-2026.pdf",
             "sampleSize": 2103,
@@ -1812,63 +5167,6 @@
                 "candidateId": "marine-le-pen",
                 "candidateName": "Marine Le Pen",
                 "score": 50
-              }
-            ]
-          },
-          {
-            "pollster": "Odoxa",
-            "sourceUrl": "https://tolunacorporate.com/wp-content/uploads/2026/12/Rapport-Toluna-Harris-Interactive-Barometre-Presidentielle-2027-Vague-11-M6-RTL-LExpress-7-decembre-2026.pdf",
-            "sampleSize": 1303,
-            "fieldworkStart": "2026-12-02",
-            "fieldworkEnd": "2026-12-03",
-            "scores": [
-              {
-                "candidateId": "david-lisnard",
-                "candidateName": "David Lisnard",
-                "score": 53
-              },
-              {
-                "candidateId": "marine-le-pen",
-                "candidateName": "Marine Le Pen",
-                "score": 47
-              }
-            ]
-          },
-          {
-            "pollster": "Ifop",
-            "sourceUrl": "https://www.ifopgroup.com/wp-content/uploads/2026/12/122961-resultats-ensemble.pdf",
-            "sampleSize": 1694,
-            "fieldworkStart": "2026-11-27",
-            "fieldworkEnd": "2026-11-30",
-            "scores": [
-              {
-                "candidateId": "marine-le-pen",
-                "candidateName": "Marine Le Pen",
-                "score": 53
-              },
-              {
-                "candidateId": "david-lisnard",
-                "candidateName": "David Lisnard",
-                "score": 47
-              }
-            ]
-          },
-          {
-            "pollster": "OpinionWay",
-            "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
-            "sampleSize": 912,
-            "fieldworkStart": "2026-11-25",
-            "fieldworkEnd": "2026-11-26",
-            "scores": [
-              {
-                "candidateId": "marine-le-pen",
-                "candidateName": "Marine Le Pen",
-                "score": 55
-              },
-              {
-                "candidateId": "david-lisnard",
-                "candidateName": "David Lisnard",
-                "score": 45
               }
             ]
           }
@@ -1889,6 +5187,7 @@
         ],
         "polls": [
           {
+            "id": "melenchon-vs-le-pen-harris-interactive-2026-12-03",
             "pollster": "Harris Interactive",
             "sourceUrl": "https://tolunacorporate.com/wp-content/uploads/2026/12/Rapport-Toluna-Harris-Interactive-Barometre-Presidentielle-2027-Vague-11-M6-RTL-LExpress-7-decembre-2026.pdf",
             "sampleSize": 2103,
@@ -1908,6 +5207,7 @@
             ]
           },
           {
+            "id": "melenchon-vs-le-pen-harris-interactive-2026-11-19",
             "pollster": "Harris Interactive",
             "sourceUrl": "https://tolunacorporate.com/wp-content/uploads/2026/11/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-10-M6-RTL-LExpress-23-novembre-2026.pdf",
             "sampleSize": 2088,
@@ -1927,6 +5227,7 @@
             ]
           },
           {
+            "id": "melenchon-vs-le-pen-yougov-2026-11-17",
             "pollster": "YouGov",
             "sourceUrl": "https://www.huffingtonpost.fr/politique/article/dans-notre-sondage-sur-la-presidentielle-2027-edouard-philippe-atteint-la-cote-d-alerte_360406.html",
             "sampleSize": 952,
@@ -1946,6 +5247,7 @@
             ]
           },
           {
+            "id": "melenchon-vs-le-pen-harris-interactive-2026-11-05",
             "pollster": "Harris Interactive",
             "sourceUrl": "https://tolunacorporate.com/wp-content/uploads/2026/11/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-9-M6-RTL-9-novembre-2026.pdf",
             "sampleSize": 2101,
@@ -1961,6 +5263,46 @@
                 "candidateId": "jean-luc-melenchon",
                 "candidateName": "Jean-Luc Mélenchon",
                 "score": 32
+              }
+            ]
+          },
+          {
+            "id": "melenchon-vs-le-pen-opinionway-2026-10-22",
+            "pollster": "OpinionWay",
+            "sourceUrl": "https://www.opinion-way.com/wp-content/uploads/2026/10/OpinionWay-pour-CNEWS-Les-intentions-de-vote-a-lelection-presidentielle-2027-22-octobre-2026.pdf",
+            "sampleSize": 973,
+            "fieldworkStart": "2026-10-21",
+            "fieldworkEnd": "2026-10-22",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 69
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 31
+              }
+            ]
+          },
+          {
+            "id": "melenchon-vs-le-pen-harris-interactive-2026-10-21",
+            "pollster": "Harris Interactive",
+            "sourceUrl": "https://tolunacorporate.com/wp-content/uploads/2026/10/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-8-M6-RTL-23-octobre-2026-1.pdf",
+            "sampleSize": 2094,
+            "fieldworkStart": "2026-10-19",
+            "fieldworkEnd": "2026-10-21",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 70
+              },
+              {
+                "candidateId": "jean-luc-melenchon",
+                "candidateName": "Jean-Luc Mélenchon",
+                "score": 30
               }
             ]
           }
@@ -1981,6 +5323,7 @@
         ],
         "polls": [
           {
+            "id": "philippe-vs-le-pen-harris-interactive-2026-11-05",
             "pollster": "Harris Interactive",
             "sourceUrl": "https://tolunacorporate.com/wp-content/uploads/2026/11/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-9-M6-RTL-9-novembre-2026.pdf",
             "sampleSize": 2101,
@@ -2000,6 +5343,7 @@
             ]
           },
           {
+            "id": "philippe-vs-le-pen-opinionway-2026-10-22",
             "pollster": "OpinionWay",
             "sourceUrl": "https://www.opinion-way.com/wp-content/uploads/2026/10/OpinionWay-pour-CNEWS-Les-intentions-de-vote-a-lelection-presidentielle-2027-22-octobre-2026.pdf",
             "sampleSize": 973,
@@ -2019,6 +5363,7 @@
             ]
           },
           {
+            "id": "philippe-vs-le-pen-harris-interactive-2026-10-21",
             "pollster": "Harris Interactive",
             "sourceUrl": "https://tolunacorporate.com/wp-content/uploads/2026/10/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-8-M6-RTL-23-octobre-2026-1.pdf",
             "sampleSize": 2094,
@@ -2038,6 +5383,7 @@
             ]
           },
           {
+            "id": "philippe-vs-le-pen-ifop-2026-10-19",
             "pollster": "Ifop",
             "sourceUrl": "https://www.ifopgroup.com/wp-content/uploads/2026/10/122853-barometre-de-lelection-presidentielle-vague-7-resultats-densemble.pdf",
             "sampleSize": 1928,
@@ -2053,6 +5399,46 @@
                 "candidateId": "edouard-philippe",
                 "candidateName": "Édouard Philippe",
                 "score": 44
+              }
+            ]
+          },
+          {
+            "id": "philippe-vs-le-pen-elabe-2026-10-16",
+            "pollster": "Elabe",
+            "sourceUrl": "https://www.bfmtv.com/politique/elections/presidentielle/sondage-bfmtv-presidentielle-2027-edouard-philippe-raphael-glucksmann-et-jean-luc-melenchon-donnes-au-coude-a-coude-derriere-marine-le-pen_AN-202610170298.html",
+            "sampleSize": 1701,
+            "fieldworkStart": "2026-10-14",
+            "fieldworkEnd": "2026-10-16",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 52.5
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 47.5
+              }
+            ]
+          },
+          {
+            "id": "philippe-vs-le-pen-yougov-2026-10-15",
+            "pollster": "YouGov",
+            "sourceUrl": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/R%C3%A9sultats_YouGov_pour_le_HuffPost_Intentions_de_vote_Octobre_2026_as_sent_16.10.2026.pdf",
+            "sampleSize": 1094,
+            "fieldworkStart": "2026-10-12",
+            "fieldworkEnd": "2026-10-15",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 52
+              },
+              {
+                "candidateId": "edouard-philippe",
+                "candidateName": "Édouard Philippe",
+                "score": 48
               }
             ]
           }
@@ -2073,6 +5459,7 @@
         ],
         "polls": [
           {
+            "id": "glucksmann-vs-le-pen-harris-interactive-2026-11-05",
             "pollster": "Harris Interactive",
             "sourceUrl": "https://tolunacorporate.com/wp-content/uploads/2026/11/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-9-M6-RTL-9-novembre-2026.pdf",
             "sampleSize": 2101,
@@ -2092,6 +5479,7 @@
             ]
           },
           {
+            "id": "glucksmann-vs-le-pen-opinionway-2026-10-22",
             "pollster": "OpinionWay",
             "sourceUrl": "https://www.opinion-way.com/wp-content/uploads/2026/10/OpinionWay-pour-CNEWS-Les-intentions-de-vote-a-lelection-presidentielle-2027-22-octobre-2026.pdf",
             "sampleSize": 973,
@@ -2111,6 +5499,7 @@
             ]
           },
           {
+            "id": "glucksmann-vs-le-pen-harris-interactive-2026-10-21",
             "pollster": "Harris Interactive",
             "sourceUrl": "https://tolunacorporate.com/wp-content/uploads/2026/10/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-8-M6-RTL-23-octobre-2026-1.pdf",
             "sampleSize": 2094,
@@ -2130,6 +5519,7 @@
             ]
           },
           {
+            "id": "glucksmann-vs-le-pen-ifop-2026-10-19",
             "pollster": "Ifop",
             "sourceUrl": "https://www.ifopgroup.com/wp-content/uploads/2026/10/122853-barometre-de-lelection-presidentielle-vague-7-resultats-densemble.pdf",
             "sampleSize": 1928,
@@ -2145,6 +5535,46 @@
                 "candidateId": "raphael-glucksmann",
                 "candidateName": "Raphaël Glucksmann",
                 "score": 43
+              }
+            ]
+          },
+          {
+            "id": "glucksmann-vs-le-pen-elabe-2026-10-16",
+            "pollster": "Elabe",
+            "sourceUrl": "https://www.bfmtv.com/politique/elections/presidentielle/sondage-bfmtv-presidentielle-2027-edouard-philippe-raphael-glucksmann-et-jean-luc-melenchon-donnes-au-coude-a-coude-derriere-marine-le-pen_AN-202610170298.html",
+            "sampleSize": 1701,
+            "fieldworkStart": "2026-10-14",
+            "fieldworkEnd": "2026-10-16",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 53.5
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 46.5
+              }
+            ]
+          },
+          {
+            "id": "glucksmann-vs-le-pen-yougov-2026-10-15",
+            "pollster": "YouGov",
+            "sourceUrl": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/R%C3%A9sultats_YouGov_pour_le_HuffPost_Intentions_de_vote_Octobre_2026_as_sent_16.10.2026.pdf",
+            "sampleSize": 1094,
+            "fieldworkStart": "2026-10-12",
+            "fieldworkEnd": "2026-10-15",
+            "scores": [
+              {
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 55
+              },
+              {
+                "candidateId": "raphael-glucksmann",
+                "candidateName": "Raphaël Glucksmann",
+                "score": 45
               }
             ]
           }
@@ -2165,6 +5595,7 @@
         ],
         "polls": [
           {
+            "id": "attal-vs-le-pen-ifop-2026-10-19",
             "pollster": "Ifop",
             "sourceUrl": "https://www.ifopgroup.com/wp-content/uploads/2026/10/122853-barometre-de-lelection-presidentielle-vague-7-resultats-densemble.pdf",
             "sampleSize": 1928,
@@ -2184,6 +5615,7 @@
             ]
           },
           {
+            "id": "attal-vs-le-pen-yougov-2026-10-15",
             "pollster": "YouGov",
             "sourceUrl": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/R%C3%A9sultats_YouGov_pour_le_HuffPost_Intentions_de_vote_Octobre_2026_as_sent_16.10.2026.pdf",
             "sampleSize": 1094,
@@ -2203,6 +5635,7 @@
             ]
           },
           {
+            "id": "attal-vs-le-pen-harris-interactive-2026-09-10",
             "pollster": "Harris Interactive",
             "sourceUrl": "https://tolunacorporate.com/wp-content/uploads/2026/09/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-5-M6-RTL-14-septembre-2026.pdf",
             "sampleSize": 2052,
@@ -2222,6 +5655,7 @@
             ]
           },
           {
+            "id": "attal-vs-le-pen-ifop-2026-08-25",
             "pollster": "Ifop",
             "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
             "sampleSize": 1598,
@@ -2239,58 +5673,44 @@
                 "score": 46
               }
             ]
-          }
-        ]
-      },
-      {
-        "id": "hollande-vs-le-pen",
-        "label": "Hollande vs Le Pen",
-        "candidates": [
-          {
-            "id": "francois-hollande",
-            "name": "François Hollande"
           },
           {
-            "id": "marine-le-pen",
-            "name": "Marine Le Pen"
-          }
-        ],
-        "polls": [
-          {
-            "pollster": "Ifop",
-            "sourceUrl": "https://www.ifopgroup.com/wp-content/uploads/2026/10/122853-barometre-de-lelection-presidentielle-vague-7-resultats-densemble.pdf",
-            "sampleSize": 1928,
-            "fieldworkStart": "2026-10-17",
-            "fieldworkEnd": "2026-10-19",
+            "id": "attal-vs-le-pen-harris-interactive-2026-08-19",
+            "pollster": "Harris Interactive",
+            "sourceUrl": "https://tolunacorporate.com/wp-content/uploads/2026/09/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-4-M6-RTL-Aout-2026.pdf",
+            "sampleSize": 1764,
+            "fieldworkStart": "2026-08-18",
+            "fieldworkEnd": "2026-08-19",
             "scores": [
               {
                 "candidateId": "marine-le-pen",
                 "candidateName": "Marine Le Pen",
-                "score": 59
+                "score": 57
               },
               {
-                "candidateId": "francois-hollande",
-                "candidateName": "François Hollande",
-                "score": 41
+                "candidateId": "gabriel-attal",
+                "candidateName": "Gabriel Attal",
+                "score": 43
               }
             ]
           },
           {
-            "pollster": "Ifop",
-            "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
-            "sampleSize": 1598,
-            "fieldworkStart": "2026-08-24",
-            "fieldworkEnd": "2026-08-25",
+            "id": "attal-vs-le-pen-cluster17-2026-07-24",
+            "pollster": "Cluster17",
+            "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/aout/10246-pres-cluster17-le-grand-continent-31-aout.pdf",
+            "sampleSize": 1506,
+            "fieldworkStart": "2026-07-22",
+            "fieldworkEnd": "2026-07-24",
             "scores": [
               {
                 "candidateId": "marine-le-pen",
                 "candidateName": "Marine Le Pen",
-                "score": 54
+                "score": 56
               },
               {
-                "candidateId": "francois-hollande",
-                "candidateName": "François Hollande",
-                "score": 46
+                "candidateId": "gabriel-attal",
+                "candidateName": "Gabriel Attal",
+                "score": 44
               }
             ]
           }
@@ -2311,6 +5731,7 @@
         ],
         "polls": [
           {
+            "id": "retailleau-vs-le-pen-ifop-2026-08-25",
             "pollster": "Ifop",
             "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
             "sampleSize": 1598,
@@ -2330,6 +5751,7 @@
             ]
           },
           {
+            "id": "retailleau-vs-le-pen-cluster17-2026-07-24",
             "pollster": "Cluster17",
             "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/aout/10246-pres-cluster17-le-grand-continent-31-aout.pdf",
             "sampleSize": 1506,
@@ -2351,92 +5773,56 @@
         ]
       },
       {
-        "id": "no-longer-candidates",
-        "label": "No longer candidates",
+        "id": "hollande-vs-le-pen",
+        "label": "Hollande vs Le Pen",
         "candidates": [
           {
-            "id": "edouard-philippe",
-            "name": "Édouard Philippe"
+            "id": "francois-hollande",
+            "name": "François Hollande"
           },
           {
-            "id": "jordan-bardella",
-            "name": "Jordan Bardella"
+            "id": "marine-le-pen",
+            "name": "Marine Le Pen"
           }
         ],
         "polls": [
           {
-            "pollster": "Harris Interactive",
-            "sourceUrl": "https://tolunacorporate.com/wp-content/uploads/2026/05/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-2-M6-RTL-Mai-2026.pdf",
-            "sampleSize": 1744,
-            "fieldworkStart": "2026-05-25",
-            "fieldworkEnd": "2026-05-27",
+            "id": "hollande-vs-le-pen-ifop-2026-10-19",
+            "pollster": "Ifop",
+            "sourceUrl": "https://www.ifopgroup.com/wp-content/uploads/2026/10/122853-barometre-de-lelection-presidentielle-vague-7-resultats-densemble.pdf",
+            "sampleSize": 1928,
+            "fieldworkStart": "2026-10-17",
+            "fieldworkEnd": "2026-10-19",
             "scores": [
               {
-                "candidateId": "jordan-bardella",
-                "candidateName": "Jordan Bardella",
-                "score": 68
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
+                "score": 59
               },
               {
-                "candidateId": "edouard-philippe",
-                "candidateName": "Édouard Philippe",
-                "score": 32
+                "candidateId": "francois-hollande",
+                "candidateName": "François Hollande",
+                "score": 41
               }
             ]
           },
           {
-            "pollster": "Harris Interactive",
-            "sourceUrl": "https://tolunacorporate.com/wp-content/uploads/2026/05/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-2-M6-RTL-Mai-2026.pdf",
-            "sampleSize": 1744,
-            "fieldworkStart": "2026-05-25",
-            "fieldworkEnd": "2026-05-27",
+            "id": "hollande-vs-le-pen-ifop-2026-08-25",
+            "pollster": "Ifop",
+            "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
+            "sampleSize": 1598,
+            "fieldworkStart": "2026-08-24",
+            "fieldworkEnd": "2026-08-25",
             "scores": [
               {
-                "candidateId": "jordan-bardella",
-                "candidateName": "Jordan Bardella",
-                "score": 57
-              },
-              {
-                "candidateId": "edouard-philippe",
-                "candidateName": "Édouard Philippe",
-                "score": 43
-              }
-            ]
-          },
-          {
-            "pollster": "Harris Interactive",
-            "sourceUrl": "https://tolunacorporate.com/wp-content/uploads/2026/05/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-2-M6-RTL-Mai-2026.pdf",
-            "sampleSize": 1744,
-            "fieldworkStart": "2026-05-25",
-            "fieldworkEnd": "2026-05-27",
-            "scores": [
-              {
-                "candidateId": "jordan-bardella",
-                "candidateName": "Jordan Bardella",
+                "candidateId": "marine-le-pen",
+                "candidateName": "Marine Le Pen",
                 "score": 54
               },
               {
-                "candidateId": "edouard-philippe",
-                "candidateName": "Édouard Philippe",
+                "candidateId": "francois-hollande",
+                "candidateName": "François Hollande",
                 "score": 46
-              }
-            ]
-          },
-          {
-            "pollster": "Odoxa",
-            "sourceUrl": "https://www.odoxa.fr/sondage/philippe-seffondre-melenchon-decolle-bardella-simpose/",
-            "sampleSize": 1005,
-            "fieldworkStart": "2026-05-20",
-            "fieldworkEnd": "2026-05-21",
-            "scores": [
-              {
-                "candidateId": "jordan-bardella",
-                "candidateName": "Jordan Bardella",
-                "score": 52
-              },
-              {
-                "candidateId": "edouard-philippe",
-                "candidateName": "Édouard Philippe",
-                "score": 48
               }
             ]
           }

@@ -29,7 +29,8 @@ export function useCandidates(): UseCandidatesResult {
           return
         }
 
-        setCandidates(dbCandidates)
+        // Withdrawn or beaten candidates keep their page, but leave the list of the race.
+        setCandidates(dbCandidates.filter((candidate) => candidate.status !== 'not_running'))
       } catch (readError) {
         if (!active) {
           return
@@ -62,7 +63,7 @@ export function useCandidates(): UseCandidatesResult {
   )
 
   const conditionalCount = useMemo(
-    () => candidates.filter((candidate) => candidate.status === 'conditional').length,
+    () => candidates.filter((candidate) => candidate.status === 'conditional' || candidate.status === 'intent').length,
     [candidates],
   )
 

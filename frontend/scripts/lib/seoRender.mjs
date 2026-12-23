@@ -21,9 +21,11 @@ import {
   latestMilestone,
   statusGroupLabel,
 } from '../../src/seo/candidateSeo.js'
+import { SIDE_EFFECTS_UPDATED_AT, sideEffectMeasures, sideEffectPeriods } from '../../src/data/sideEffects.js'
+import { SPONSORSHIP_UPDATED_AT, sponsorshipCalendar, sponsorshipElectionDate, sponsorshipPromises, sponsorshipRules } from '../../src/data/sponsorships.js'
 import { FUTURE_HORIZON_YEAR, FUTURE_MODEL_UPDATED_AT, policyLevers } from '../../src/data/futureIndicators.js'
-import { buildCandidateFutureModel } from '../../src/features/future/futureModel.js'
-import { pollsRouteSeo, quizRouteSeo, sourcesRouteSeo } from '../../src/seo/appRoutesSeo.js'
+import { buildCandidateFutureModel, formatLeverValue } from '../../src/features/future/futureModel.js'
+import { pollsRouteSeo, quizRouteSeo, sideEffectsRouteSeo, sourcesRouteSeo, sponsorshipsRouteSeo } from '../../src/seo/appRoutesSeo.js'
 import pollsSnapshot from '../../src/data/pollsSnapshot.json' with { type: 'json' }
 import { QUIZ_UPDATED_AT, candidateStances, quizAnswerOptions, quizQuestions } from '../../src/data/quizData.js'
 
@@ -179,6 +181,8 @@ function renderNav() {
       <a class="action" href="/candidats-presidentielle-2027/">Candidats</a>
       <a class="action" href="/polls/">Sondages</a>
       <a class="action" href="/actu/">Actu</a>
+      <a class="action" href="/effets-de-bord/">Effets de bord</a>
+      <a class="action" href="/parrainages/">Parrainages</a>
       <a class="action" href="/primaire-gauche-presidentielle-2027/">Primaires</a>
       <a class="action" href="/presidentielle-2027/">Guide 2027</a>
       <a class="action" href="/sources/">Sources</a>
@@ -228,7 +232,7 @@ export function renderCandidateTable(candidates = sortedCandidates()) {
 }
 
 function renderSourceLink(source) {
-  return `<a href="${escapeHtml(source.url)}" rel="noopener nofollow" target="_blank">${escapeHtml(source.label)}</a> (${escapeHtml(formatFrenchDate(source.date))})`
+  return `<a href="${escapeHtml(source.url)}" rel="noopener nofollow" target="_blank">${escapeHtml(source.label)}</a>${source.date ? ` (${escapeHtml(formatFrenchDate(source.date))})` : ''}`
 }
 
 export function renderCandidateFallback(candidate) {
@@ -338,17 +342,16 @@ export function renderCandidateFutureFallback(candidate) {
     return `<main id="seo-root-fallback"><h1>${escapeHtml(seo.title)}</h1><p class="lead">${escapeHtml(candidate.name)} ne se présente pas à l’élection : pas de projection.</p>${renderNav()}</main>`
   }
 
-  const firstName = candidate.name.split(' ')[0]
   const leverChips = Object.entries(model.levers.values)
     .filter(([, value]) => value !== 0)
-    .map(([lever, value]) => `<li><strong>${escapeHtml(policyLevers[lever].label)} :</strong> ${escapeHtml(String(value))} ${escapeHtml(policyLevers[lever].unit)}</li>`)
+    .map(([lever, value]) => `<li><strong>${escapeHtml(policyLevers[lever].label)} :</strong> ${escapeHtml(formatLeverValue(value, policyLevers[lever].unit))}</li>`)
     .join('')
 
   return `<main id="seo-root-fallback">
     <p class="eyebrow">La France dans 5 ans · projection ${FUTURE_HORIZON_YEAR}</p>
     <h1>${escapeHtml(seo.title)}</h1>
     <p class="lead">${escapeHtml(seo.description)}</p>
-    <p class="meta">${model.improving} indicateurs en mieux que la tendance, ${model.worsening} en moins bien, ${model.neutral} sans écart significatif · modèle mis à jour le <time datetime="${FUTURE_MODEL_UPDATED_AT}">${escapeHtml(formatFrenchDate(FUTURE_MODEL_UPDATED_AT))}</time>.</p>
+    <p class="meta">Modèle mis à jour le <time datetime="${FUTURE_MODEL_UPDATED_AT}">${escapeHtml(formatFrenchDate(FUTURE_MODEL_UPDATED_AT))}</time>.</p>
     ${renderNav()}
 
     <section class="panel">
@@ -362,7 +365,7 @@ export function renderCandidateFutureFallback(candidate) {
         (entry) => `<section class="panel">
       <h2>${escapeHtml(entry.category.label)}</h2>
       <table class="candidate-table">
-        <thead><tr><th scope="col">Indicateur</th><th scope="col">Aujourd’hui</th><th scope="col">Tendance ${FUTURE_HORIZON_YEAR}</th><th scope="col">Avec ${escapeHtml(firstName)} (intervalle 80 %)</th><th scope="col">Écart</th></tr></thead>
+        <thead><tr><th scope="col">Indicateur</th><th scope="col">Aujourd’hui</th><th scope="col">Tendance ${FUTURE_HORIZON_YEAR}</th><th scope="col">Avec ce programme (fourchette)</th><th scope="col">Écart</th></tr></thead>
         <tbody>
           ${entry.projections
             .map(
@@ -371,7 +374,7 @@ export function renderCandidateFutureFallback(candidate) {
             <td>${escapeHtml(formatIndicatorValue(projection.today, projection.indicator))} <span class="source">${escapeHtml(projection.indicator.baseline.label)}</span></td>
             <td>${escapeHtml(formatIndicatorValue(projection.trend, projection.indicator))}</td>
             <td><strong>${escapeHtml(formatIndicatorValue(projection.median, projection.indicator))}</strong> (${escapeHtml(formatIndicatorValue(projection.p10, projection.indicator))} à ${escapeHtml(formatIndicatorValue(projection.p90, projection.indicator))})</td>
-            <td>${escapeHtml(formatDelta(projection.deltaVsTrend, projection.indicator))} · ${projection.improvesVsTrend === null ? 'comme la tendance' : projection.improvesVsTrend ? 'mieux' : 'moins bien'}</td>
+            <td>${escapeHtml(formatDelta(projection.deltaVsTrend, projection.indicator))} · ${projection.improvesVsTrend === null ? 'issue incertaine' : projection.improvesVsTrend ? 'mieux' : 'moins bien'}</td>
           </tr>`,
             )
             .join('')}
@@ -383,7 +386,7 @@ export function renderCandidateFutureFallback(candidate) {
 
     <section class="panel">
       <h2>Méthode</h2>
-      <p>Pour chaque indicateur, le modèle part de la dernière valeur publiée (Insee, Eurostat, Citepa, SSMSI, Cevipof…), prolonge la tendance sans changement de politique jusqu’en ${FUTURE_HORIZON_YEAR}, puis ajoute l’effet de chaque levier du programme (impulsion budgétaire, âge de la retraite, SMIC, fiscalité du patrimoine, transition écologique, justice pénale, immigration, institutions, rapport à l’Union européenne…) multiplié par une élasticité issue de la littérature économique. L’incertitude combine celle de la tendance et celle de chaque élasticité ; l’intervalle affiché couvre 80 % des cas. Le détail du calcul et les sources de chaque indicateur sont affichés sur la page interactive.</p>
+      <p>Le modèle avance année par année de 2027 à ${FUTURE_HORIZON_YEAR} : les mesures changent l’activité, l’activité change le chômage et les recettes, le déficit alimente la dette, et la dette renchérit les intérêts. Le point de départ et la tendance viennent de l’Insee, de la Banque de France, du Citepa, du SDES, de la DEPP et du Cevipof ; le coût net des programmes vient de Trajectoires France quand il existe, d’une estimation de la rédaction sinon. La fourchette contient 8 simulations sur 10. Chaque calcul et ses sources sont détaillés sur la page interactive.</p>
       <div class="links">
         <a href="${escapeHtml(candidateProfilePath(candidate))}">Fiche de ${escapeHtml(candidate.name)}</a>
         <a href="/candidats-presidentielle-2027/">Tous les candidats</a>
@@ -597,6 +600,50 @@ export function renderPollsFallback() {
         <a href="/simulateur-presidentielle-2027/">Comparer les scénarios</a>
         <a href="/candidats-presidentielle-2027/">Liste des candidats</a>
       </div>
+    </section>
+  </main>`
+}
+
+export function renderSideEffectsFallback() {
+  const signs = { 1: 'Favorable', 0: 'Discuté', [-1]: 'Défavorable' }
+  return `<main id="seo-root-fallback">
+    <p class="eyebrow">Présidentielle 2027 · Décryptage</p>
+    <h1>Bonne idée aujourd’hui, et dans dix ans ?</h1>
+    <p class="lead">${escapeHtml(sideEffectsRouteSeo.description)}</p>
+    ${renderUpdatedLine(SIDE_EFFECTS_UPDATED_AT)}
+    ${renderNav()}
+    ${sideEffectMeasures
+      .map(
+        (measure) => `<section class="panel" id="${escapeHtml(measure.id)}">
+      <h2>${escapeHtml(measure.title)}</h2>
+      <p>La promesse : ${escapeHtml(measure.promise)} ${escapeHtml(measure.headlineGain)}</p>
+      <ul>${measure.effects.map((effect) => `<li><strong>${escapeHtml(sideEffectPeriods[effect.period].label)} · ${signs[effect.direction]} :</strong> ${escapeHtml(effect.label)} (${escapeHtml(effect.magnitude)}). ${effect.sources.map((source) => renderSourceLink(source)).join(' ')}</li>`).join('')}</ul>
+      <p>Ce que disent les études : ${escapeHtml(measure.verdict)}. ${escapeHtml(measure.verdictReason)}</p>
+    </section>`,
+      )
+      .join('')}
+  </main>`
+}
+
+export function renderSponsorshipsFallback() {
+  return `<main id="seo-root-fallback">
+    <p class="eyebrow">Présidentielle 2027 · Parrainages</p>
+    <h1>Qui aura ses 500 parrainages ?</h1>
+    <p class="lead">${escapeHtml(sponsorshipsRouteSeo.description)}</p>
+    ${renderUpdatedLine(SPONSORSHIP_UPDATED_AT)}
+    ${renderNav()}
+    <section class="panel">
+      <h2>Promesses déclarées, non vérifiées</h2>
+      <ul>${sponsorshipPromises.map((entry) => `<li><strong>${escapeHtml(entry.name)} :</strong> ${escapeHtml(entry.countLabel)} (${escapeHtml(formatFrenchDate(entry.date))}). ${escapeHtml(entry.note)} ${renderSourceLink(entry.source)}</li>`).join('')}</ul>
+    </section>
+    <section class="panel">
+      <h2>Calendrier</h2>
+      <p>${escapeHtml(sponsorshipElectionDate.text)}</p>
+      <ul>${sponsorshipCalendar.map((entry) => `<li>${escapeHtml(entry.event)} : ${escapeHtml(formatFrenchDate(entry.date))}</li>`).join('')}</ul>
+    </section>
+    <section class="panel">
+      <h2>Règles</h2>
+      <ul>${sponsorshipRules.map((rule) => `<li><strong>${escapeHtml(rule.label)} :</strong> ${escapeHtml(rule.value)}. ${renderSourceLink(rule.source)}</li>`).join('')}</ul>
     </section>
   </main>`
 }

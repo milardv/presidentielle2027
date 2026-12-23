@@ -1,4 +1,5 @@
 import { collection, getDocs, orderBy, query } from 'firebase/firestore'
+import pollsSnapshot from '../data/pollsSnapshot.json'
 import { db } from '../firebase'
 import type { PollCandidateScore } from '../data/pollTypes'
 import type { SecondRoundMatchup, SecondRoundPoll } from '../data/secondRoundPollTypes'
@@ -51,6 +52,16 @@ export function parseSecondRoundPoll(id: string, data: Record<string, unknown>):
   }
 }
 
+// Latest poll of each pollster within 45 days of the latest fieldwork of the duel.
+function selectRecentSecondRoundPolls(sorted: SecondRoundPoll[]): SecondRoundPoll[] {
+  const cutoff = Date.parse(sorted[0].fieldworkEnd) - 45 * 24 * 60 * 60 * 1000
+  const latestByPollster = new Map<string, SecondRoundPoll>()
+  for (const poll of sorted) {
+    if (Date.parse(poll.fieldworkEnd) >= cutoff && !latestByPollster.has(poll.pollster)) latestByPollster.set(poll.pollster, poll)
+  }
+  return [...latestByPollster.values()]
+}
+
 export function groupSecondRoundPolls(polls: SecondRoundPoll[]): SecondRoundMatchup[] {
   const byMatchup = new Map<string, SecondRoundPoll[]>()
   for (const poll of polls) {
@@ -62,8 +73,9 @@ export function groupSecondRoundPolls(polls: SecondRoundPoll[]): SecondRoundMatc
       const sorted = [...matchupPolls].sort((a, b) => (a.fieldworkEnd < b.fieldworkEnd ? 1 : -1))
       const latestPoll = sorted[0]
       const candidates = latestPoll.scores.map((score) => ({ ...score, score: 0 }))
+      const recentPolls = selectRecentSecondRoundPolls(sorted)
       const averages = candidates.map((candidate) => {
-        const values = sorted
+        const values = recentPolls
           .map((poll) => poll.scores.find((score) => score.candidateId === candidate.candidateId)?.score)
           .filter((value): value is number => typeof value === 'number')
         return {
@@ -72,16 +84,39 @@ export function groupSecondRoundPolls(polls: SecondRoundPoll[]): SecondRoundMatc
         }
       })
 
-      return { id, label: latestPoll.matchupLabel, candidates, latestPoll, polls: sorted, averages }
+      return { id, label: latestPoll.matchupLabel, candidates, latestPoll, polls: sorted, averages, averagedPollCount: recentPolls.length }
     })
     .sort((a, b) => (a.latestPoll.fieldworkEnd < b.latestPoll.fieldworkEnd ? 1 : -1))
 }
 
-export async function getSecondRoundPollsFromDatabase(): Promise<SecondRoundPoll[]> {
-  const queryRef = query(collection(db, SECOND_ROUND_COLLECTION), orderBy('fieldworkEnd', 'desc'))
-  const snapshot = await getDocs(queryRef)
+const activeMatchupIds = new Set(pollsSnapshot.secondRound.matchups.map((matchup) => matchup.id))
 
-  return snapshot.docs
-    .map((entry) => parseSecondRoundPoll(entry.id, entry.data()))
-    .filter((entry): entry is SecondRoundPoll => entry !== null)
+const snapshotPolls: SecondRoundPoll[] = pollsSnapshot.secondRound.matchups.flatMap((matchup) =>
+  matchup.polls.map((poll) => ({
+    ...poll,
+    id: poll.id,
+    matchupId: matchup.id,
+    matchupLabel: matchup.label,
+    sourceLabel: poll.pollster,
+    winnerId: poll.scores[0].score === poll.scores[1].score ? null : poll.scores[0].candidateId,
+    dataLastUpdated: pollsSnapshot.generatedAt,
+  })),
+)
+
+export async function getSecondRoundPolls(): Promise<SecondRoundPoll[]> {
+  const merged = new Map(snapshotPolls.map((poll) => [poll.id, poll]))
+
+  try {
+    const snapshot = await getDocs(query(collection(db, SECOND_ROUND_COLLECTION), orderBy('fieldworkEnd', 'desc')))
+    for (const entry of snapshot.docs) {
+      const poll = parseSecondRoundPoll(entry.id, entry.data())
+      if (poll && activeMatchupIds.has(poll.matchupId) && (poll.dataLastUpdated ?? '') >= (merged.get(poll.id)?.dataLastUpdated ?? '')) {
+        merged.set(poll.id, poll)
+      }
+    }
+  } catch (error) {
+    console.warn('Firestore unavailable, serving the latest second-round polls only.', error)
+  }
+
+  return [...merged.values()].sort((first, second) => second.fieldworkEnd.localeCompare(first.fieldworkEnd))
 }

@@ -24,11 +24,3 @@ export interface VotingIntentPoll {
   scenarios: PollScenario[]
   dataLastUpdated?: string
 }
-
-export interface PollCandidateAggregate {
-  candidateId: string
-  candidateName: string
-  averageScore: number
-  scenarioCount: number
-  leaderCount: number
-}

@@ -2,8 +2,10 @@ import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { CANDIDATE_DATA_LAST_UPDATED, candidates2027 } from '../src/data/candidates2027.js'
 import { QUIZ_UPDATED_AT } from '../src/data/quizData.js'
+import { SIDE_EFFECTS_UPDATED_AT } from '../src/data/sideEffects.js'
+import { SPONSORSHIP_UPDATED_AT } from '../src/data/sponsorships.js'
 import { actuArticles } from '../src/data/actuArticles.js'
-import { knowledgeRouteSeo, pollsRouteSeo, presidentRouteSeo, quizRouteSeo, sourcesRouteSeo } from '../src/seo/appRoutesSeo.js'
+import { knowledgeRouteSeo, pollsRouteSeo, presidentRouteSeo, quizRouteSeo, sideEffectsRouteSeo, sourcesRouteSeo, sponsorshipsRouteSeo } from '../src/seo/appRoutesSeo.js'
 import {
   HEAD_MARKERS,
   ROOT_MARKERS,
@@ -24,7 +26,9 @@ import {
   renderPollsFallback,
   renderQuizFallback,
   renderQuizResultFallback,
+  renderSideEffectsFallback,
   renderSourcesFallback,
+  renderSponsorshipsFallback,
   replaceBetweenMarkers,
   runningCandidates,
 } from './lib/seoRender.mjs'
@@ -93,6 +97,16 @@ const routes = [
     path: sourcesRouteSeo.path,
     head: buildAppRouteHead(sourcesRouteSeo, { dateModified: CANDIDATE_DATA_LAST_UPDATED }),
     root: renderSourcesFallback(),
+  },
+  {
+    path: sideEffectsRouteSeo.path,
+    head: buildAppRouteHead(sideEffectsRouteSeo, { dateModified: SIDE_EFFECTS_UPDATED_AT }),
+    root: renderSideEffectsFallback(),
+  },
+  {
+    path: sponsorshipsRouteSeo.path,
+    head: buildAppRouteHead(sponsorshipsRouteSeo, { dateModified: SPONSORSHIP_UPDATED_AT }),
+    root: renderSponsorshipsFallback(),
   },
   {
     path: quizRouteSeo.path,

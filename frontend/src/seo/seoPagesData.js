@@ -4,7 +4,7 @@ export const SITE_LOGO_PATH = '/site-logo.svg'
 export const SITE_FAVICON_PATH = '/favicon.svg'
 export const SITE_SOCIAL_IMAGE_PATH = '/site-social-card.svg'
 
-const LAST_EDITORIAL_UPDATE = '2026-10-12'
+const LAST_EDITORIAL_UPDATE = '2026-12-23'
 
 function candidatePage({
   slug,
@@ -48,7 +48,7 @@ export const seoPages = [
     description:
       'Présidentielle 2027 : dates officielles (18 avril et 2 mai 2027), candidats déclarés, résultats des primaires, sondages et règles utiles pour suivre la campagne.',
     heroEyebrow: 'Guide 2027',
-    heroTitle: 'Présidentielle 2027 : ce qu’il faut savoir à la rentrée 2026',
+    heroTitle: 'Présidentielle 2027 : ce qu’il faut savoir fin 2026',
     heroIntro:
       'Les dates sont fixées : premier tour le 18 avril 2027, second tour le 2 mai. Une vingtaine de candidatures sont déjà déclarées, de Marine Le Pen à Jean-Luc Mélenchon en passant par Édouard Philippe, Gabriel Attal et Bruno Retailleau, tandis que la gauche social-démocrate a désigné Raphaël Glucksmann le 11 octobre.',
     queries: ['présidentielle 2027', 'élection présidentielle 2027', 'qui sera président en 2027', 'qui sera candidat 2027'],
@@ -63,7 +63,7 @@ export const seoPages = [
         title: 'Ce que l’on sait déjà sur 2027',
         paragraphs: [
           'Le calendrier est officiel depuis le Conseil des ministres du 1er juillet 2026 : les Français voteront les dimanches 18 avril et 2 mai 2027. Le paysage est exceptionnellement fragmenté, avec une trentaine de prétendants identifiés, bien au-delà des douze candidats de 2022.',
-          'Plusieurs blocs sont désormais lisibles. À l’extrême droite, Marine Le Pen, redevenue éligible après l’arrêt d’appel du 7 juillet 2026, forme un ticket avec Jordan Bardella, et Éric Zemmour est candidat. Au centre et à droite, Édouard Philippe, Gabriel Attal, Bruno Retailleau, Xavier Bertrand et David Lisnard se disputent un même espace. À gauche, Jean-Luc Mélenchon, Fabien Roussel, François Ruffin et Bernard Cazeneuve sont déclarés, tandis que Raphaël Glucksmann a remporté la primaire « Choisir 2027 » le 11 octobre.',
+          'Plusieurs blocs sont désormais lisibles. À l’extrême droite, Marine Le Pen, redevenue éligible après l’arrêt d’appel du 7 juillet 2026, forme un ticket avec Jordan Bardella, et Éric Zemmour est candidat. Au centre et à droite, Édouard Philippe, Gabriel Attal, Bruno Retailleau, David Lisnard et Dominique de Villepin se disputent un même espace, et Xavier Bertrand doit s’exprimer en janvier. À gauche, Jean-Luc Mélenchon a reçu le soutien des Écologistes le 13 décembre, Raphaël Glucksmann, vainqueur de la primaire « Choisir 2027 », ceux de Karim Bouamrane et de Bernard Cazeneuve ; Fabien Roussel maintient sa candidature.',
         ],
       },
       {
@@ -76,7 +76,7 @@ export const seoPages = [
       {
         title: 'Les prochaines étapes du calendrier',
         paragraphs: [
-          'Octobre 2026 : primaire « Choisir 2027 » du PS, de Place publique et de la GRS (9-10 octobre, puis 16-17 octobre en cas de second tour) entre Olivier Faure, Raphaël Glucksmann, Jérôme Guedj, Emmanuel Maurel et Ségolène Royal. Décembre 2026 : référendum interne des Écologistes (10-13 décembre) sur le maintien de la candidature de Marine Tondelier.',
+          'Octobre 2026 : Raphaël Glucksmann remporte la primaire « Choisir 2027 » du PS, de Place publique et de la GRS. Décembre 2026 : les Écologistes approuvent à 67 % l’accord avec La France insoumise et Marine Tondelier retire sa candidature le 13 décembre. Janvier 2027 : décisions attendues de Xavier Bertrand et de François Hollande.',
           'Début 2027 : décret de convocation des électeurs, collecte des parrainages, puis publication de la liste officielle des candidats par le Conseil constitutionnel. Avril 2027 : campagne officielle, premier tour le 18 avril, second tour le 2 mai. Le nouveau président entre en fonction au plus tard le 13 mai 2027.',
         ],
       },
@@ -90,7 +90,7 @@ export const seoPages = [
       {
         question: 'Qui est déjà candidat à la présidentielle 2027 ?',
         answer:
-          'Parmi les candidats déclarés figurent Marine Le Pen, Édouard Philippe, Gabriel Attal, Bruno Retailleau, Jean-Luc Mélenchon, Éric Zemmour, Xavier Bertrand, David Lisnard, Fabien Roussel, François Ruffin, Bernard Cazeneuve, Karim Bouamrane, Delphine Batho, Nathalie Arthaud, Nicolas Dupont-Aignan, Florian Philippot et François Asselineau. Raphaël Glucksmann a remporté la primaire sociale-démocrate le 11 octobre ; ses quatre concurrents y ont été éliminés.',
+          'Parmi les candidats déclarés figurent Marine Le Pen, Édouard Philippe, Gabriel Attal, Bruno Retailleau, Jean-Luc Mélenchon, Raphaël Glucksmann, Éric Zemmour, David Lisnard, Dominique de Villepin, Fabien Roussel, Delphine Batho, Nathalie Arthaud, Nicolas Dupont-Aignan, Florian Philippot, François Asselineau, Natacha Polony, Olivier Becht, Gilles Platret et Teddy Riner. Marine Tondelier, François Ruffin et Karim Bouamrane se sont retirés entre le 21 novembre et le 13 décembre.',
       },
       {
         question: 'Où voir les sondages de la présidentielle 2027 ?',
@@ -117,7 +117,7 @@ export const seoPages = [
     heroEyebrow: 'Sondages 2027',
     heroTitle: 'Sondage présidentielle 2027 : ce que montrent vraiment les intentions de vote',
     heroIntro:
-      'À la rentrée 2026, les sondages de premier tour placent Marine Le Pen nettement en tête (32 à 35 %), devant Jean-Luc Mélenchon et Édouard Philippe (14 à 17 %), puis Raphaël Glucksmann, Gabriel Attal et Bruno Retailleau. Au second tour, les duels testés face à Marine Le Pen sont serrés ou favorables au RN. Pour bien lire ces chiffres, il faut comparer les instituts, les dates de terrain et les scénarios testés.',
+      'Mi-décembre 2026, les sondages de premier tour placent Marine Le Pen nettement en tête (30 à 39 % selon les scénarios). Derrière, Jean-Luc Mélenchon et David Lisnard se disputent la deuxième place, devant Raphaël Glucksmann et Édouard Philippe. Au second tour, David Lisnard fait jeu égal avec Marine Le Pen selon les instituts. Pour bien lire ces chiffres, il faut comparer les instituts, les dates de terrain et les scénarios testés.',
     queries: [
       'présidentielle 2027 sondage',
       'sondage présidentielle 2027',
@@ -129,18 +129,18 @@ export const seoPages = [
       'probabilité victoire présidentielle 2027',
     ],
     summary: [
-      'Marine Le Pen domine le premier tour dans toutes les enquêtes de septembre 2026 (Harris Interactive, Ipsos, OpinionWay, Elabe).',
-      'La deuxième place se joue entre Jean-Luc Mélenchon et Édouard Philippe, avec Raphaël Glucksmann et Gabriel Attal en embuscade.',
+      'Marine Le Pen domine le premier tour dans toutes les enquêtes de décembre 2026 (Harris Interactive, Ifop, YouGov, OpinionWay, Elabe).',
+      'La deuxième place se joue entre Jean-Luc Mélenchon et David Lisnard, séparés de 1 à 2,5 points dans les cinq derniers sondages.',
       'Un sondage vaut surtout par sa date, son institut et la composition exacte de son scénario : comparez avant de conclure.',
     ],
     updatedAt: LAST_EDITORIAL_UPDATE,
     pollSnapshot: true,
     sections: [
       {
-        title: 'Où en sont les intentions de vote à la rentrée 2026 ?',
+        title: 'Où en sont les intentions de vote fin décembre 2026 ?',
         paragraphs: [
-          'Les enquêtes publiées début septembre 2026 convergent : Marine Le Pen, redevenue éligible et déclarée depuis le 7 juillet, recueille entre 32 et 35 % des intentions de vote au premier tour selon les scénarios. Jean-Luc Mélenchon (15 à 17 %) et Édouard Philippe (14 à 17 %) se disputent la qualification pour le second tour, devant Raphaël Glucksmann (9 à 13 %), Gabriel Attal (8 à 13 %) et Bruno Retailleau (6 à 10 %).',
-          'Au second tour, les duels testés face à Marine Le Pen donnent des résultats serrés : Édouard Philippe est le mieux placé pour la battre, tandis que Gabriel Attal et Jean-Luc Mélenchon sont donnés perdants dans les dernières enquêtes. Le tableau ci-dessous reprend les derniers sondages publiés, avec leurs sources.',
+          'Dans les enquêtes terminées entre le 9 et le 17 décembre 2026, Marine Le Pen recueille entre 30 et 39 % des intentions de vote au premier tour. Jean-Luc Mélenchon (13 à 21,5 %) et David Lisnard (12 à 23 %) se disputent la qualification pour le second tour, devant Raphaël Glucksmann (10 à 17 %) et Édouard Philippe (5 à 17 %). Ces fourchettes sont larges, car chaque scénario teste une liste de candidats différente : un score monte quand un concurrent proche est retiré.',
+          'Au second tour, les six enquêtes de décembre donnent à David Lisnard entre 47 et 51 % face à Marine Le Pen, un écart compris dans la marge d’erreur pour la plupart. Jean-Luc Mélenchon est donné à 31 % dans le seul duel testé (Harris Interactive, 3 décembre). Le tableau ci-dessous reprend les derniers sondages publiés, avec leurs sources.',
         ],
       },
       {
@@ -160,7 +160,7 @@ export const seoPages = [
       {
         title: 'Peut-on déjà savoir qui va gagner ?',
         paragraphs: [
-          'Non. À l’automne 2026, il est encore trop tôt pour confondre intentions de vote et résultat final. La primaire socialiste d’octobre, le référendum interne des Écologistes en décembre et la course aux parrainages peuvent encore modifier l’offre de premier tour.',
+          'Non. Fin décembre 2026, il est encore trop tôt pour confondre intentions de vote et résultat final. L’audience de la Cour de cassation sur le pourvoi de Marine Le Pen, fixée au 4 mars 2027, et la course aux parrainages peuvent encore modifier l’offre de premier tour.',
           'En revanche, les sondages permettent déjà d’identifier les candidats les plus visibles, les plus testés et les plus capables d’entrer dans une course crédible au premier tour.',
         ],
       },
@@ -169,12 +169,12 @@ export const seoPages = [
       {
         question: 'Qui est en tête des sondages pour la présidentielle 2027 ?',
         answer:
-          'Marine Le Pen, avec 32 à 35 % des intentions de vote de premier tour dans les enquêtes de septembre 2026, loin devant Jean-Luc Mélenchon et Édouard Philippe (14 à 17 %).',
+          'Marine Le Pen, avec 30 à 39 % des intentions de vote de premier tour selon les scénarios dans les enquêtes de mi-décembre 2026, loin devant Jean-Luc Mélenchon et David Lisnard.',
       },
       {
         question: 'Qui peut battre Marine Le Pen au second tour ?',
         answer:
-          'Dans les duels testés à l’été 2026, Édouard Philippe est le candidat le plus proche d’une victoire face à Marine Le Pen (46 à 49 % selon les instituts, contre 51 à 54 % pour elle), alors que Gabriel Attal (45 %) et Jean-Luc Mélenchon sont nettement distancés.',
+          'Dans les duels testés en décembre 2026, David Lisnard est le seul donné à égalité ou devant par certains instituts : 51 % chez OpinionWay, 50,5 % chez Elabe, 50 % chez Harris Interactive, 49 à 50 % chez Ifop et 47 % chez YouGov.',
       },
       {
         question: 'Où voir les derniers sondages présidentielle 2027 ?',
@@ -225,15 +225,15 @@ export const seoPages = [
       {
         title: 'Les candidats déclarés bloc par bloc',
         paragraphs: [
-          'Extrême droite et souverainistes : Marine Le Pen (RN, déclarée le 7 juillet 2026 en ticket avec Jordan Bardella), Éric Zemmour (Reconquête, 17 septembre 2026), Nicolas Dupont-Aignan (DLF), Florian Philippot (Les Patriotes) et François Asselineau (UPR). Droite et centre : Édouard Philippe (Horizons, soutenu par Gérald Darmanin), Gabriel Attal (Renaissance, 22 mai 2026), Bruno Retailleau (désigné par LR le 19 avril 2026), Xavier Bertrand (Nous France, 26 août 2026) et David Lisnard (Nouvelle Énergie, 31 mars 2026).',
-          'Gauche : Jean-Luc Mélenchon (LFI, 3 mai 2026), Fabien Roussel (PCF, 6 septembre 2026), François Ruffin (Debout !), Bernard Cazeneuve (La Convention, 16 juillet 2026), Karim Bouamrane (PS, 9 juin 2026), Delphine Batho (Génération Écologie) et Nathalie Arthaud (Lutte ouvrière). Marine Tondelier (Les Écologistes) maintient provisoirement sa candidature, soumise à un référendum interne du 10 au 13 décembre 2026.',
+          'Extrême droite et souverainistes : Marine Le Pen (RN, déclarée le 7 juillet 2026 en ticket avec Jordan Bardella), Éric Zemmour (Reconquête, 17 septembre 2026), Nicolas Dupont-Aignan (DLF), Florian Philippot (Les Patriotes) et François Asselineau (UPR). Droite et centre : Édouard Philippe (Horizons, soutenu par Gérald Darmanin), Gabriel Attal (Renaissance, 22 mai 2026), Bruno Retailleau (désigné par LR le 19 avril 2026), David Lisnard (Nouvelle Énergie, 31 mars 2026), Dominique de Villepin (La France humaniste, 20 novembre 2026), Olivier Becht (24 septembre 2026) et Gilles Platret (8 octobre 2026).',
+          'Gauche : Jean-Luc Mélenchon (LFI, 3 mai 2026), Raphaël Glucksmann (Place publique, vainqueur de la primaire du 11 octobre 2026), Fabien Roussel (PCF, 6 septembre 2026), Delphine Batho (Génération Écologie) et Nathalie Arthaud (Lutte ouvrière). Hors des blocs habituels : Natacha Polony (Nous sommes la France, 14 octobre 2026) et Teddy Riner (sans étiquette).',
         ],
       },
       {
         title: 'Les primaires et les candidatures encore ouvertes',
         paragraphs: [
           'La primaire « Choisir 2027 », organisée par le PS, Place publique et la Gauche républicaine et socialiste, a été remportée par Raphaël Glucksmann le 11 octobre 2026, dès le premier tour, avec 66,17 % des voix. Olivier Faure, Ségolène Royal, Emmanuel Maurel et Jérôme Guedj sont éliminés de cette désignation. La primaire de la gauche unitaire prévue le 11 octobre a été abandonnée de fait après le vote des adhérents PS du 9 juillet 2026.',
-          'Parmi les candidatures pressenties : Dominique de Villepin (La France humaniste) cherche ses parrainages ; François Hollande doit se prononcer en décembre ; Bruno Le Maire et Élisabeth Borne réfléchissent. À l’inverse, Gérald Darmanin (rallié à Édouard Philippe), Sarah Knafo (soutien d’Éric Zemmour), Clémentine Autain et Benjamin Lucas ont renoncé, et Jordan Bardella n’est pas candidat.',
+          'Deux décisions restent attendues en janvier 2027 : celle de Xavier Bertrand, qui a repoussé son annonce, et celle de François Hollande, qui se prononcera à la fin du mois. À l’inverse, François Ruffin (21 novembre), Karim Bouamrane (3 décembre) et Marine Tondelier (13 décembre) se sont retirés, Bernard Cazeneuve soutient Raphaël Glucksmann depuis le 18 décembre, Gérald Darmanin a rallié Édouard Philippe et Jordan Bardella n’est pas candidat.',
         ],
       },
       {
@@ -248,7 +248,7 @@ export const seoPages = [
       {
         question: 'Combien de candidats à la présidentielle 2027 ?',
         answer:
-          'Au 12 octobre 2026, les candidatures déclarées restent multiples. Raphaël Glucksmann a remporté la primaire sociale-démocrate et ses quatre concurrents ne sont plus en lice dans cette désignation. La liste définitive, fixée par le Conseil constitutionnel courant mars 2027 après vérification des 500 parrainages, sera nettement plus courte : douze candidats en 2022, seize au maximum en 2002.',
+          'Au 23 décembre 2026, les candidatures déclarées restent multiples malgré plusieurs retraits à gauche. La liste définitive, fixée par le Conseil constitutionnel courant mars 2027 après vérification des 500 parrainages, sera nettement plus courte : douze candidats en 2022, seize au maximum en 2002.',
       },
       {
         question: 'Marine Le Pen est-elle candidate en 2027 ?',
@@ -300,7 +300,7 @@ export const seoPages = [
         title: 'Le calendrier avant le vote',
         paragraphs: [
           'Début 2027, le décret de convocation des électeurs ouvrira la période de collecte des 500 parrainages d’élus. Le Conseil constitutionnel publiera ensuite la liste officielle des candidats, attendue vers la mi-mars 2027, puis la campagne officielle s’ouvrira début avril avec l’égalité stricte des temps de parole.',
-          'D’ici là, plusieurs échéances structurent la pré-campagne : victoire de Raphaël Glucksmann à « Choisir 2027 » le 11 octobre 2026, référendum interne des Écologistes du 10 au 13 décembre 2026 et décisions attendues de plusieurs prétendants, dont François Hollande en décembre.',
+          'D’ici là, plusieurs échéances structurent la pré-campagne : victoire de Raphaël Glucksmann à « Choisir 2027 » le 11 octobre 2026, accord des Écologistes avec La France insoumise approuvé le 13 décembre 2026, décisions de Xavier Bertrand et de François Hollande attendues en janvier, audience de la Cour de cassation sur le pourvoi de Marine Le Pen le 4 mars 2027.',
         ],
       },
       {
@@ -507,7 +507,7 @@ export const seoPages = [
         title: 'Avant le vote : parrainages et liste officielle',
         paragraphs: [
           'Pour être candidat, il faut réunir 500 présentations d’élus issus d’au moins 30 départements, transmises au Conseil constitutionnel, qui publie la liste officielle des candidats environ un mois avant le premier tour. La campagne officielle s’ouvre ensuite, avec égalité stricte des temps de parole dans les médias audiovisuels.',
-          'En 2022, douze candidats figuraient sur cette liste ; pour 2027, une trentaine de prétendants sont identifiés à la rentrée 2026, ce qui rend la course aux parrainages particulièrement sélective.',
+          'En 2022, douze candidats figuraient sur cette liste ; pour 2027, une trentaine de prétendants sont identifiés fin 2026, ce qui rend la course aux parrainages particulièrement sélective.',
         ],
       },
       {
@@ -567,7 +567,7 @@ export const seoPages = [
     "Faure : 14,46 % ; Royal : 7,62 % ; Maurel : 5,92 % ; Guedj : 5,83 %.",
     "Cette primaire ne désigne pas un candidat commun de toute la gauche."
   ],
-  "updatedAt": "2026-10-12",
+  "updatedAt": "2026-12-23",
   "sections": [
     {
       "title": "Le résultat du 11 octobre 2026",
@@ -584,7 +584,7 @@ export const seoPages = [
     {
       "title": "Un pôle social-démocrate dans une gauche divisée",
       "paragraphs": [
-        "Le projet de primaire unitaire plus large a laissé place à « Choisir 2027 », organisé par le PS, Place publique et la GRS. Jean-Luc Mélenchon, Fabien Roussel, François Ruffin, Bernard Cazeneuve et Karim Bouamrane restent dans des démarches distinctes. Marine Tondelier ne participait pas à ce scrutin et sa stratégie doit encore être soumise à un référendum interne en décembre."
+        "Le projet de primaire unitaire plus large a laissé place à « Choisir 2027 », organisé par le PS, Place publique et la GRS. Jean-Luc Mélenchon et Fabien Roussel sont restés dans des démarches distinctes. François Ruffin s’est retiré le 21 novembre, Karim Bouamrane le 3 décembre et Marine Tondelier le 13 décembre, après l’accord des Écologistes avec La France insoumise. Bernard Cazeneuve soutient Raphaël Glucksmann depuis le 18 décembre."
       ]
     },
     {
@@ -645,7 +645,7 @@ export const seoPages = [
     updatedAt: LAST_EDITORIAL_UPDATE,
     sections: [
       {
-        title: 'Ce qu’un simulateur peut vraiment montrer à l’automne 2026',
+        title: 'Ce qu’un simulateur peut vraiment montrer fin 2026',
         paragraphs: [
           'À ce stade, un outil sérieux ne peut pas dire qui sera élu en 2027. En revanche, il peut comparer les candidats présents dans les sondages, observer comment un scénario change quand un nom entre ou sort (Le Pen ou Bardella, Philippe ou Attal, Glucksmann ou Faure), et mesurer quels blocs restent les plus solides.',
           'C’est déjà beaucoup : cela permet de voir qui pèse réellement, qui n’existe que dans certains cas de figure et quels duels deviennent crédibles selon les configurations testées.',
@@ -654,7 +654,7 @@ export const seoPages = [
       {
         title: 'Ce qu’il ne faut pas promettre',
         paragraphs: [
-          'Un simulateur honnête ne doit pas transformer des données encore incomplètes en prophétie. La primaire socialiste d’octobre et la course aux parrainages de début 2027 modifieront encore l’offre, et la campagne réelle changera les rapports de force.',
+          'Un simulateur honnête ne doit pas transformer des données encore incomplètes en prophétie. La décision de la Cour de cassation et la course aux parrainages de début 2027 peuvent encore modifier l’offre, et la campagne réelle changera les rapports de force.',
           'La bonne approche consiste donc à comparer, hiérarchiser et observer les tendances, plutôt qu’à faire croire qu’un algorithme sait déjà qui gagnera la présidentielle 2027.',
         ],
       },
@@ -709,7 +709,7 @@ export const seoPages = [
         title: 'Ce que change sa candidature',
         paragraphs: [
           'Sa présence réorganise immédiatement le premier tour. Jordan Bardella, longtemps préparé comme remplaçant avec un passage de relais envisagé dès septembre 2026, n’est plus candidat et devient le volet Matignon d’un « ticket » assumé.',
-          'À l’extrême droite, elle affronte Éric Zemmour, candidat depuis le 17 septembre 2026, ainsi que les souverainistes Nicolas Dupont-Aignan et Florian Philippot. Face à elle, le centre et la droite arrivent divisés entre Édouard Philippe, Gabriel Attal, Bruno Retailleau, Xavier Bertrand et David Lisnard.',
+          'À l’extrême droite, elle affronte Éric Zemmour, candidat depuis le 17 septembre 2026, ainsi que les souverainistes Nicolas Dupont-Aignan et Florian Philippot. Face à elle, le centre et la droite arrivent divisés entre Édouard Philippe, Gabriel Attal, Bruno Retailleau, David Lisnard et Dominique de Villepin.',
         ],
       },
     ],
@@ -859,7 +859,7 @@ export const seoPages = [
       {
         title: 'Un rassemblement encore incomplet',
         paragraphs: [
-          'Le 8 septembre 2026, il a appelé la droite et le centre à se rassembler derrière sa candidature. Bruno Retailleau, désigné par les adhérents LR, a immédiatement refusé ; Xavier Bertrand et David Lisnard maintiennent leurs candidatures ; Gabriel Attal est candidat depuis mai.',
+          'Le 8 septembre 2026, il a appelé la droite et le centre à se rassembler derrière sa candidature. Bruno Retailleau, désigné par les adhérents LR, a immédiatement refusé ; David Lisnard et Gabriel Attal maintiennent leurs candidatures, et Xavier Bertrand a repoussé son annonce à janvier 2027.',
           'Sa capacité à dominer cet espace dans les sondages, puis à agréger au second tour, sera l’un des enjeux centraux de la campagne.',
         ],
       },
@@ -888,12 +888,12 @@ export const seoPages = [
       'Bruno Retailleau est le candidat des Républicains pour la présidentielle 2027, désigné par les adhérents le 19 avril 2026. Ligne de droite d’autorité, refus de la main tendue d’Édouard Philippe et lecture de ses sondages.',
     heroTitle: 'Retailleau 2027 : le candidat de LR face à une droite éclatée',
     heroIntro:
-      'Président des Républicains, Bruno Retailleau a été investi par les adhérents du parti le 19 avril 2026. Il refuse la main tendue d’Édouard Philippe et défend une candidature de droite autonome, alors que Xavier Bertrand et David Lisnard se présentent aussi en dehors de LR.',
+      'Président des Républicains, Bruno Retailleau a été investi par les adhérents du parti le 19 avril 2026. Il refuse la main tendue d’Édouard Philippe et défend une candidature de droite autonome, alors que David Lisnard se présente en dehors de LR et que Xavier Bertrand a repoussé son annonce à janvier 2027.',
     queries: ['retailleau 2027', 'bruno retailleau 2027', 'retailleau candidat présidentielle', 'candidat lr 2027'],
     summary: [
       'Désigné candidat des Républicains le 19 avril 2026 par un vote des adhérents.',
       'Il a refusé le 8 septembre 2026 le rassemblement proposé par Édouard Philippe.',
-      'La droite arrive divisée : Retailleau (LR), Bertrand (Nous France), Lisnard (Nouvelle Énergie).',
+      'La droite arrive divisée : Retailleau (LR), Lisnard (Nouvelle Énergie), Villepin (La France humaniste).',
     ],
     candidatePath: '/candidats/bruno-retailleau',
     sections: [
@@ -907,7 +907,7 @@ export const seoPages = [
       {
         title: 'Le refus du rassemblement derrière Philippe',
         paragraphs: [
-          'Le 8 septembre 2026, Édouard Philippe a tendu la main à la droite et au centre ; Bruno Retailleau a décliné, préférant maintenir une offre LR distincte du bloc central. La droite reste par ailleurs divisée sur l’idée d’une primaire, défendue par David Lisnard et Laurent Wauquiez mais refusée par Xavier Bertrand et Édouard Philippe.',
+          'Le 8 septembre 2026, Édouard Philippe a tendu la main à la droite et au centre ; Bruno Retailleau a décliné, préférant maintenir une offre LR distincte du bloc central. Le projet de primaire de la droite et du centre a été abandonné en décembre 2026.',
           'Sa capacité à devancer Bertrand et Lisnard dans les sondages, puis à rivaliser avec Philippe et Attal pour l’accès au second tour, sera la clé de sa campagne.',
         ],
       },
@@ -920,7 +920,7 @@ export const seoPages = [
       {
         question: 'Y aura-t-il une primaire à droite ?',
         answer:
-          'Rien n’est acquis. Lisnard, Wauquiez et Darmanin y étaient favorables, mais Bertrand et Philippe la refusent. À ce stade, Retailleau, Bertrand et Lisnard sont tous trois candidats.',
+          'Non, le projet a été abandonné en décembre 2026. Retailleau, Lisnard, Villepin, Philippe et Attal sont candidats chacun de leur côté.',
       },
       {
         question: 'Pourquoi Retailleau refuse-t-il de soutenir Édouard Philippe ?',
@@ -936,7 +936,7 @@ export const seoPages = [
       'Jean-Luc Mélenchon est candidat à la présidentielle 2027, déclaré le 3 mai 2026 pour une quatrième candidature consécutive, hors de toute primaire. Ligne, stratégie et poids dans les sondages.',
     heroTitle: 'Mélenchon 2027 : une quatrième candidature hors primaire',
     heroIntro:
-      'Jean-Luc Mélenchon a officialisé le 3 mai 2026 sa quatrième candidature consécutive. Fidèle à son refus de toute primaire, il affronte une gauche éclatée entre Raphaël Glucksmann, vainqueur de « Choisir 2027 », Fabien Roussel, François Ruffin et les écologistes.',
+      'Jean-Luc Mélenchon a officialisé le 3 mai 2026 sa quatrième candidature consécutive. Fidèle à son refus de toute primaire, il a obtenu le soutien des Écologistes le 13 décembre et fait face à gauche à Raphaël Glucksmann, vainqueur de « Choisir 2027 », et à Fabien Roussel.',
     queries: ['mélenchon 2027', 'jean-luc mélenchon 2027', 'mélenchon candidat 2027', 'gauche 2027'],
     summary: [
       'Candidat déclaré depuis le 3 mai 2026, pour la quatrième fois consécutive.',
@@ -1077,15 +1077,15 @@ export const seoPages = [
 }),
   candidatePage({
     slug: 'villepin-2027',
-    title: 'Villepin 2027 : candidature pressentie, La France humaniste et parrainages',
+    title: 'Villepin 2027 : candidature, La France humaniste et parrainages',
     description:
-      'Dominique de Villepin candidat en 2027 ? L’ancien Premier ministre a lancé La France humaniste en juin 2025 et cherche ses 500 parrainages sans candidature officielle. Statut, ligne politique et perspectives.',
-    heroTitle: 'Villepin 2027 : une candidature pressentie, pas encore déclarée',
+      'Dominique de Villepin candidat en 2027 ? L’ancien Premier ministre, fondateur de La France humaniste, s’est déclaré le 20 novembre 2026 et cherche ses 500 parrainages. Statut, ligne politique et perspectives.',
+    heroTitle: 'Villepin 2027 : une candidature déclarée, des parrainages à réunir',
     heroIntro:
-      'Dominique de Villepin a lancé le 24 juin 2025 le mouvement La France humaniste comme étape vers la présidentielle. À la rentrée 2026, il n’est toujours pas formellement candidat mais travaille à réunir les 500 présentations d’élus, en se positionnant comme candidat de l’unité républicaine.',
+      'Dominique de Villepin a lancé le 24 juin 2025 le mouvement La France humaniste comme étape vers la présidentielle. Il se déclare candidat le 20 novembre 2026, refuse la primaire de la droite et du centre et doit encore réunir ses 500 présentations d’élus.',
     queries: ['villepin 2027', 'dominique de villepin candidat', 'villepin présidentielle 2027', 'la france humaniste'],
     summary: [
-      'Statut : candidature pressentie, non officiellement déclarée au 22 septembre 2026.',
+      'Statut : candidat déclaré depuis le 20 novembre 2026.',
       'Son mouvement La France humaniste, lancé en juin 2025, prépare la collecte des parrainages.',
       'Il occupe un espace de centre-droit gaulliste, distinct de Philippe, Attal et Retailleau.',
     ],
@@ -1095,13 +1095,13 @@ export const seoPages = [
         title: 'Un retour par les idées',
         paragraphs: [
           'Premier ministre de 2005 à 2007 après avoir dirigé les Affaires étrangères et l’Intérieur, Dominique de Villepin est revenu dans le débat public par ses prises de position sur les questions internationales. Le 24 juin 2025, il a annoncé la création de La France humaniste, « mouvement d’idées et de citoyens ».',
-          'Début 2026, il affirmait vouloir « être présent pour cette grande bataille ». Les listes de prétendants établies à la rentrée 2026 le classent parmi les candidatures pressenties cherchant encore leurs parrainages.',
+          'Début 2026, il affirmait vouloir « être présent pour cette grande bataille ». Il officialise sa candidature le 20 novembre 2026.',
         ],
       },
       {
         title: 'Quel espace pour lui ?',
         paragraphs: [
-          'Le centre-droit est encombré : Édouard Philippe, Gabriel Attal, Bruno Retailleau, Xavier Bertrand et David Lisnard sont déjà déclarés. Dominique de Villepin mise sur une stature internationale et un discours d’unité républicaine pour se distinguer.',
+          'Le centre-droit est encombré : Édouard Philippe, Gabriel Attal, Bruno Retailleau et David Lisnard sont également candidats. Dominique de Villepin mise sur une stature internationale et un discours d’unité républicaine pour se distinguer.',
           'Sans parti implanté ni élus locaux en nombre, la collecte des 500 parrainages début 2027 sera le véritable test de sa candidature.',
         ],
       },
@@ -1110,7 +1110,7 @@ export const seoPages = [
       {
         question: 'Dominique de Villepin est-il candidat en 2027 ?',
         answer:
-          'Pas officiellement. Il a lancé La France humaniste en vue de 2027 et cherche ses parrainages, mais n’a pas formellement déclaré sa candidature au 22 septembre 2026.',
+          'Oui. Il s’est déclaré le 20 novembre 2026, en alternative au macronisme, au RN et à LFI. Il doit encore réunir ses 500 parrainages.',
       },
       {
         question: 'Qu’est-ce que La France humaniste ?',

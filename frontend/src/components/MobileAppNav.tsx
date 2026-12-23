@@ -7,7 +7,8 @@ interface MobileAppNavProps {
   className?: string
 }
 
-export function MobileAppNav({ items, className = '' }: MobileAppNavProps) {
+export function MobileAppNav({ items: allItems, className = '' }: MobileAppNavProps) {
+  const items = allItems.filter((item) => !item.desktopOnly)
   const icons = { home: Home, poll: BarChart3, news: Newspaper, quiz: Vote, challenge: BrainCircuit, president: Landmark, person: UserRound }
   return (
     <nav

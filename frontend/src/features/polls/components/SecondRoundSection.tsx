@@ -98,7 +98,7 @@ function MatchupCard({ matchup, candidatesById }: { matchup: SecondRoundMatchup;
       {matchup.polls.length > 1 ? (
         <div className="mt-4 border-t border-slate-200 pt-4">
           <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">
-            Moyenne sur {matchup.polls.length} sondages
+            Moyenne des {matchup.averagedPollCount} dernier{matchup.averagedPollCount > 1 ? 's' : ''} institut{matchup.averagedPollCount > 1 ? 's' : ''}
           </p>
           <p className="mt-1 text-sm font-semibold text-slate-700">
             {matchup.averages.map((average) => `${average.candidateName} ${formatPercent(average.score)} %`).join(' – ')}
@@ -137,7 +137,7 @@ export function SecondRoundSection({ matchups, candidatesById, isLoading, loadEr
         </div>
         <p className="max-w-2xl text-sm leading-relaxed text-slate-500">
           Les instituts testent plusieurs finales possibles face à Marine Le Pen. Chaque carte affiche le dernier sondage publié
-          et la moyenne simple des enquêtes disponibles pour ce duel.
+          et une moyenne : la dernière enquête de chaque institut, dans les 45 jours précédant le dernier terrain du duel, à poids égal.
         </p>
       </div>
 

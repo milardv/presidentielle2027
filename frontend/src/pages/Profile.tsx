@@ -10,6 +10,7 @@ import { ProfileHeroSection } from '../features/candidates/profile/components/Pr
 import { ProfileInterventionsSection } from '../features/candidates/profile/components/ProfileInterventionsSection'
 import { ProfileLoadingState } from '../features/candidates/profile/components/ProfileLoadingState'
 import { ProfilePageHeader } from '../features/candidates/profile/components/ProfilePageHeader'
+import { ProfileProgrammeSection } from '../features/candidates/profile/components/ProfileProgrammeSection'
 import { ProfileSourcesSection } from '../features/candidates/profile/components/ProfileSourcesSection'
 import { ProfileTimelineSection } from '../features/candidates/profile/components/ProfileTimelineSection'
 import { useCandidateProfile } from '../features/candidates/profile/hooks/useCandidateProfile'
@@ -95,6 +96,7 @@ export default function Profile() {
 
         <div className="p-4 sm:p-6 space-y-8">
           <ProfileBioSection candidate={candidate} />
+          <ProfileProgrammeSection candidateId={candidate.id} isRunning={candidate.status !== 'not_running'} />
           <ProfileTimelineSection candidateId={candidate.id} timeline={viewModel.timeline} />
           <ProfileInterventionsSection candidateId={candidate.id} entries={candidate.interventions ?? []} />
           <ProfileSourcesSection sources={candidate.sources} />

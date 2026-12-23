@@ -31,7 +31,7 @@ body { background: var(--edition-paper); color: var(--edition-ink); }
 .edition-brand-name b { color: var(--edition-red); font-weight: 600; }
 .edition-brand-name small { display: block; margin-top: 5px; color: var(--edition-muted); font-family: 'Public Sans', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
 .edition-desktop-nav { display: flex; align-items: center; align-self: stretch; gap: 32px; }
-.edition-nav-link { display: flex; align-items: center; position: relative; color: #435267; font-size: 13px; font-weight: 700; transition: color 160ms ease-out; }
+.edition-nav-link { display: flex; align-items: center; position: relative; color: #435267; font-size: 13px; font-weight: 700; white-space: nowrap; transition: color 160ms ease-out; }
 .edition-nav-link:hover, .edition-nav-link.is-active { color: var(--edition-ink); }
 .edition-nav-link.is-active::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--edition-red); }
 .edition-header-actions { display: flex; align-items: center; justify-content: flex-end; gap: 22px; }
@@ -152,6 +152,10 @@ body { background: var(--edition-paper); color: var(--edition-ink); }
 
 @media (hover: hover) and (pointer: fine) {
   .edition-home #home-candidates a[class*='candidate-card-reveal']:hover { transform: translateY(-3px); box-shadow: 0 18px 42px rgba(20,34,53,.13); }
+}
+@media (max-width: 1240px) {
+  .edition-desktop-nav { gap: 20px; }
+  .edition-sources-link { display: none; }
 }
 @media (max-width: 1000px) {
   .edition-header-inner { grid-template-columns: auto 1fr; }

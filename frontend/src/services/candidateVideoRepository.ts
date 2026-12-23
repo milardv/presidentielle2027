@@ -1,6 +1,7 @@
 import { collection, getDocs, query, where } from 'firebase/firestore'
 import type { CandidateVideo } from '../data/candidateVideoTypes'
 import { db } from '../firebase'
+import { getStaticCandidate } from './candidateMerge'
 import { decodeHtmlEntities } from '../utils/htmlEntities'
 
 const RAW_INTERVENTIONS_COLLECTION = 'candidate_interventions_2027'
@@ -10,6 +11,10 @@ function extractVideoIdFromUrl(url: string): string | null {
     const parsedUrl = new URL(url)
     if (parsedUrl.hostname.includes('youtu.be')) {
       return parsedUrl.pathname.replace(/^\//, '') || null
+    }
+
+    if (parsedUrl.pathname.startsWith('/shorts/')) {
+      return parsedUrl.pathname.split('/')[2] || null
     }
 
     return parsedUrl.searchParams.get('v')
@@ -80,6 +85,28 @@ function parseCandidateVideo(id: string, data: Record<string, unknown>): Candida
   }
 }
 
+// Videos checked by hand come first: they fill the gaps left by the automatic YouTube import.
+function getCuratedVideos(candidateId: string): CandidateVideo[] {
+  return (getStaticCandidate(candidateId)?.interventions ?? []).flatMap((entry) => {
+    const videoId = entry.type === 'video' ? extractVideoIdFromUrl(entry.source.url) : null
+    return videoId
+      ? [{
+          id: entry.id,
+          candidateId,
+          title: entry.title,
+          excerpt: entry.excerpt,
+          context: entry.context,
+          url: entry.source.url,
+          sourceLabel: entry.source.label,
+          publishedAt: entry.source.date,
+          channelTitle: entry.source.label.replace(/\s*\(YouTube\)$/u, '').replace(/^YouTube\s*[•|-]\s*/u, ''),
+          thumbnailUrl: inferThumbnailUrl(videoId),
+          videoId,
+        }]
+      : []
+  })
+}
+
 export async function getCandidateVideosFromDatabase(candidateId: string): Promise<CandidateVideo[]> {
   const queryRef = query(
     collection(db, RAW_INTERVENTIONS_COLLECTION),
@@ -88,8 +115,12 @@ export async function getCandidateVideosFromDatabase(candidateId: string): Promi
   )
   const snapshot = await getDocs(queryRef)
 
-  return snapshot.docs
+  const curated = getCuratedVideos(candidateId)
+  const curatedIds = new Set(curated.map((video) => video.videoId))
+  const imported = snapshot.docs
     .map((entry) => parseCandidateVideo(entry.id, entry.data()))
-    .filter((video): video is CandidateVideo => video !== null)
+    .filter((video): video is CandidateVideo => video !== null && !curatedIds.has(video.videoId))
+
+  return [...curated, ...imported]
     .sort((first, second) => second.publishedAt.localeCompare(first.publishedAt))
 }

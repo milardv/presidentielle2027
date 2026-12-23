@@ -13,6 +13,8 @@ export function HomeDesktopFooter() {
           <Link to="/">Accueil</Link>
           <Link to="/polls">Sondages</Link>
           <Link to="/actu">Actu</Link>
+          <Link to="/effets-de-bord">Effets de bord</Link>
+          <Link to="/parrainages">Parrainages</Link>
           <Link to="/quiz">Quiz</Link>
           <Link to="/defi">Défi connaissances</Link>
           <Link to="/moi-president">Moi président</Link>

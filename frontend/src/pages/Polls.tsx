@@ -15,7 +15,7 @@ import {
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import type { Candidate } from '../data/candidateTypes'
-import type { PollCandidateAggregate, PollScenario, VotingIntentPoll } from '../data/pollTypes'
+import type { PollScenario, VotingIntentPoll } from '../data/pollTypes'
 import { AppSiteHeader } from '../components/AppSiteHeader'
 import { HomeAlert } from '../features/candidates/home/components/HomeAlert'
 import { HomeDesktopFooter } from '../features/candidates/home/components/HomeDesktopFooter'
@@ -25,9 +25,11 @@ import {
   getCandidateInitials,
   getCandidatePartyAccentColor,
 } from '../features/candidates/shared/candidateUi'
+import { PollAverageSection } from '../features/polls/components/PollAverageSection'
 import { PollsMobileNav } from '../features/polls/components/PollsMobileNav'
 import { SecondRoundSection } from '../features/polls/components/SecondRoundSection'
 import { usePolls } from '../features/polls/hooks/usePolls'
+import { computePollAverage, simulateQualification, type PollCandidateAverage } from '../features/polls/pollAverage.js'
 import { useSecondRoundPolls } from '../features/polls/hooks/useSecondRoundPolls'
 import { pollsRouteSeo } from '../seo/appRoutesSeo.js'
 import { SeoHead } from '../seo/SeoHead'
@@ -195,98 +197,38 @@ function getPartyShortLabel(party: string): string {
   return party.slice(0, 4).toUpperCase()
 }
 
-const averageWindowDays = 30
-const averageMinScenarioCount = 5
-
-// Averages only the latest weeks of fieldwork, for candidates still running.
-function selectRecentPolls(polls: VotingIntentPoll[]): VotingIntentPoll[] {
-  const latestTime = Math.max(...polls.map((poll) => parseIsoDate(poll.fieldworkEnd)?.getTime() ?? 0))
-  if (!Number.isFinite(latestTime) || latestTime === 0) {
-    return polls
-  }
-  const cutoffTime = latestTime - averageWindowDays * 24 * 60 * 60 * 1000
-  return polls.filter((poll) => (parseIsoDate(poll.fieldworkEnd)?.getTime() ?? 0) >= cutoffTime)
-}
-
-function buildCandidateAverages(
-  allPolls: VotingIntentPoll[],
-  candidatesById: Map<string, Candidate>,
-): PollCandidateAggregate[] {
-  const polls = selectRecentPolls(allPolls)
-  const aggregates = new Map<
-    string,
-    { candidateName: string; totalScore: number; scenarioCount: number; leaderCount: number }
-  >()
-
-  polls.forEach((poll) => {
-    poll.scenarios.forEach((scenario) => {
-      scenario.scores.forEach((score) => {
-        if (candidatesById.get(score.candidateId)?.status === 'not_running') {
-          return
-        }
-        const current =
-          aggregates.get(score.candidateId) ??
-          ({ candidateName: score.candidateName, totalScore: 0, scenarioCount: 0, leaderCount: 0 } as const)
-
-        aggregates.set(score.candidateId, {
-          candidateName: score.candidateName,
-          totalScore: current.totalScore + score.score,
-          scenarioCount: current.scenarioCount + 1,
-          leaderCount:
-            current.leaderCount + (scenario.leader?.candidateId === score.candidateId ? 1 : 0),
-        })
-      })
-    })
-  })
-
-  return [...aggregates.entries()]
-    .map(([candidateId, aggregate]) => ({
-      candidateId,
-      candidateName: aggregate.candidateName,
-      averageScore: aggregate.totalScore / aggregate.scenarioCount,
-      scenarioCount: aggregate.scenarioCount,
-      leaderCount: aggregate.leaderCount,
-    }))
-    .filter((aggregate) => aggregate.scenarioCount >= averageMinScenarioCount)
-    .sort((first, second) => second.averageScore - first.averageScore)
-}
-
 function buildKeyTakeaways(
-  topCandidates: PollCandidateAggregate[],
+  topCandidates: PollCandidateAverage[],
   latestStudy: VotingIntentPoll | null,
   totalScenarios: number,
 ): string[] {
-  const leader = topCandidates[0]
-  const runnerUp = topCandidates[1]
+  const [leader, runnerUp, third] = topCandidates
   const leftLeader = topCandidates.find((candidate) => leftCandidateIds.has(candidate.candidateId))
   const takeaways: string[] = []
 
   if (leader) {
     takeaways.push(
-      `${leader.candidateName} domine l'échantillon avec ${leader.averageScore.toFixed(1)}% en moyenne sur ${leader.scenarioCount} scénarios et ${leader.leaderCount} arrivées en tête.`,
+      `${leader.candidateName} est en tête avec ${formatScore(leader.averageScore)} % en moyenne pondérée, entre ${formatScore(leader.low)} et ${formatScore(leader.high)} % selon l’étude.`,
     )
   }
 
-  if (leader && runnerUp) {
+  if (runnerUp && third) {
+    const gap = runnerUp.averageScore - third.averageScore
+    const margin = Math.hypot(runnerUp.marginOfError, third.marginOfError)
     takeaways.push(
-      `${runnerUp.candidateName} suit à ${runnerUp.averageScore.toFixed(1)}% de moyenne, soit ${Math.abs(leader.averageScore - runnerUp.averageScore).toFixed(1)} points derrière la tête moyenne.`,
+      `${runnerUp.candidateName} (${formatScore(runnerUp.averageScore)} %) devance ${third.candidateName} (${formatScore(third.averageScore)} %) de ${formatScore(gap)} point${gap >= 2 ? 's' : ''} pour la deuxième place${gap < margin ? ', un écart inférieur à la marge d’erreur' : ''}.`,
     )
   }
 
   if (leftLeader) {
     takeaways.push(
-      `À gauche, ${leftLeader.candidateName} ressort comme le profil le plus haut avec ${leftLeader.averageScore.toFixed(1)}% de moyenne sur ${leftLeader.scenarioCount} scénarios testés.`,
+      `À gauche, ${leftLeader.candidateName} est le mieux placé avec ${formatScore(leftLeader.averageScore)} % sur ${leftLeader.studyCount} études récentes.`,
     )
   }
 
   if (latestStudy) {
-    const latestLeaders = latestStudy.scenarios
-      .slice(0, 2)
-      .map((scenario) => scenario.label)
-      .join(' ; ')
-
     takeaways.push(
-      `Dernier terrain disponible (${latestStudy.pollster}, ${latestStudy.fieldworkEnd}) : ${latestLeaders || `${totalScenarios} scénarios enregistrés`}.`,
+      `Dernier terrain disponible (${latestStudy.pollster}, ${latestStudy.fieldworkEnd}) : ${latestStudy.scenarios[0]?.label ?? `${totalScenarios} scénarios enregistrés`}.`,
     )
   }
 
@@ -944,90 +886,6 @@ function PollInsightsPanel({
   )
 }
 
-function CandidateLeaderboard({
-  candidates,
-  candidatesById,
-}: {
-  candidates: PollCandidateAggregate[]
-  candidatesById: Map<string, Candidate>
-}) {
-  const displayedCandidates = candidates.slice(0, 8)
-  const maxAverageScore = displayedCandidates[0]?.averageScore ?? 0
-
-  return (
-    <section className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-[0_18px_50px_rgba(15,23,42,0.06)] sm:p-8">
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary">Vue agrégée</p>
-          <h2 className="mt-2 text-3xl font-black tracking-tight text-slate-950">Classement moyen des scénarios</h2>
-        </div>
-        <p className="max-w-2xl text-sm leading-relaxed text-slate-500">
-          Ce classement ne prédit pas le résultat final. Il donne un repère de niveau en moyenne simple des scénarios de premier tour dont le terrain s’achève dans les 30 jours précédant le dernier sondage, pour les personnalités toujours candidates et testées dans au moins cinq scénarios.
-        </p>
-      </div>
-
-      <div className="mt-8 grid gap-4 xl:grid-cols-2">
-        {displayedCandidates.map((candidate, index) => {
-          const candidateMeta = candidatesById.get(candidate.candidateId)
-          const accentColor = getCandidatePartyAccentColor(candidateMeta?.party ?? '')
-          const displayName = candidateMeta?.name ?? candidate.candidateName
-          const relativeWidth = maxAverageScore > 0 ? (candidate.averageScore / maxAverageScore) * 100 : 0
-
-          return (
-            <article key={candidate.candidateId} className="rounded-[1.6rem] border border-slate-200 bg-slate-50/80 p-4">
-              <div className="flex items-center gap-4">
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-sm font-black text-slate-500 ring-1 ring-slate-200">
-                  #{index + 1}
-                </div>
-
-                {candidateMeta?.photoUrl ? (
-                  <img src={candidateMeta.photoUrl} alt={displayName} className="h-12 w-12 rounded-full object-cover" />
-                ) : (
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-200 text-xs font-black text-slate-600">
-                    {getCandidateInitials(displayName)}
-                  </div>
-                )}
-
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <p className="truncate font-bold text-slate-900">{displayName}</p>
-                    {candidateMeta?.party ? (
-                      <span
-                        className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em]"
-                        style={{
-                          backgroundColor: `${accentColor}18`,
-                          color: accentColor,
-                        }}
-                      >
-                        {getPartyShortLabel(candidateMeta.party)}
-                      </span>
-                    ) : null}
-                  </div>
-                  <p className="text-xs text-slate-500">
-                    {candidate.scenarioCount} scénarios • {candidate.leaderCount} première{candidate.leaderCount > 1 ? 's' : ''} place{candidate.leaderCount > 1 ? 's' : ''}
-                  </p>
-                </div>
-
-                <p className="text-2xl font-black tracking-tight text-slate-950">{formatScore(candidate.averageScore)}%</p>
-              </div>
-
-              <div className="mt-4 h-3 overflow-hidden rounded-full bg-white ring-1 ring-slate-200">
-                <div
-                  className="h-full rounded-full transition-all duration-700"
-                  style={{
-                    width: `${Math.max(10, relativeWidth)}%`,
-                    background: `linear-gradient(90deg, ${accentColor}, ${accentColor}CC)`,
-                  }}
-                />
-              </div>
-            </article>
-          )
-        })}
-      </div>
-    </section>
-  )
-}
-
 function PollTrendChartSection({
   polls,
   topCandidates,
@@ -1037,7 +895,7 @@ function PollTrendChartSection({
   onTimeframeChange,
 }: {
   polls: VotingIntentPoll[]
-  topCandidates: PollCandidateAggregate[]
+  topCandidates: PollCandidateAverage[]
   candidatesById: Map<string, Candidate>
   activePollster: string | null
   timeframe: PollTimeframe
@@ -1489,7 +1347,12 @@ export default function Polls() {
   const latestStudy = filteredPolls[0] ?? null
   const latestFieldworkEnd = latestStudy?.fieldworkEnd ?? null
   const pollsterCount = useMemo(() => new Set(filteredPolls.map((poll) => poll.pollster)).size, [filteredPolls])
-  const topCandidates = useMemo(() => buildCandidateAverages(filteredPolls, candidatesById), [filteredPolls, candidatesById])
+  const average = useMemo(
+    () => computePollAverage(filteredPolls, (candidateId) => (candidatesById.get(candidateId)?.status ?? 'declared') !== 'not_running'),
+    [filteredPolls, candidatesById],
+  )
+  const topCandidates = average.candidates
+  const qualification = useMemo(() => simulateQualification(topCandidates), [topCandidates])
   const keyTakeaways = useMemo(
     () => buildKeyTakeaways(topCandidates, latestStudy, totalScenarios),
     [latestStudy, topCandidates, totalScenarios],
@@ -1570,9 +1433,9 @@ export default function Polls() {
             icon={<CalendarClock className="h-5 w-5" />}
           />
           <PollSummaryCard
-            label="Favori moyen"
+            label="En tête des moyennes"
             value={meanLeader ? meanLeader.candidateName : 'N/A'}
-            detail={meanLeader ? `${formatScore(meanLeader.averageScore)}% de moyenne simple sur les scénarios.` : 'Aucune moyenne disponible.'}
+            detail={meanLeader ? `${formatScore(meanLeader.averageScore)} % en moyenne pondérée sur ${meanLeader.studyCount} études des 30 derniers jours.` : 'Aucune moyenne disponible.'}
             icon={<Sparkles className="h-5 w-5" />}
             highlight
           />
@@ -1604,7 +1467,7 @@ export default function Polls() {
               onTimeframeChange={setTrendTimeframe}
             />
 
-            <CandidateLeaderboard candidates={topCandidates} candidatesById={candidatesById} />
+            <PollAverageSection average={average} qualification={qualification} candidatesById={candidatesById} />
 
             <SecondRoundSection
               matchups={secondRound.matchups}
@@ -1657,9 +1520,9 @@ export default function Polls() {
                   <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-orange-100 text-orange-600">
                     <BarChart3 className="h-5 w-5" />
                   </div>
-                  <p className="mt-4 font-bold text-slate-900">Moyenne simple, pas modèle prédictif</p>
+                  <p className="mt-4 font-bold text-slate-900">Moyenne pondérée, pas prévision</p>
                   <p className="mt-2 text-sm leading-relaxed text-slate-500">
-                    Le classement moyen agrège les scénarios disponibles pour donner un repère de niveau. Il ne corrige pas les biais de calendrier, d’échantillon ou de mode de recueil.
+                    La moyenne donne plus de poids aux études récentes et aux grands échantillons, avec une seule hypothèse par étude. Elle ne corrige pas les biais propres à chaque institut.
                   </p>
                 </div>
 

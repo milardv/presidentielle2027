@@ -29,13 +29,12 @@ const icons: Record<string, LucideIcon> = {
 
 interface FutureCategoryListProps {
   categories: CategoryProjection[]
-  candidateFirstName: string
   accent: string
   evidence: Partial<Record<PolicyLeverId, LeverEvidence>>
 }
 
-export function FutureCategoryList({ categories, candidateFirstName, accent, evidence }: FutureCategoryListProps) {
-  const [openIds, setOpenIds] = useState<Set<string>>(() => new Set([categories[0]?.category.id ?? '']))
+export function FutureCategoryList({ categories, accent, evidence }: FutureCategoryListProps) {
+  const [openIds, setOpenIds] = useState<Set<string>>(() => new Set(categories.slice(0, 2).map((entry) => entry.category.id)))
 
   const toggle = (id: string) => {
     setOpenIds((current) => {
@@ -50,43 +49,31 @@ export function FutureCategoryList({ categories, candidateFirstName, accent, evi
   }
 
   return (
-    <div className="space-y-3">
+    <div className="future-categories">
       {categories.map((entry) => {
         const Icon = icons[entry.category.icon] ?? Briefcase
         const isOpen = openIds.has(entry.category.id)
         const neutral = entry.projections.length - entry.improving - entry.worsening
 
         return (
-          <section key={entry.category.id} className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white/90 shadow-sm dark:border-slate-800 dark:bg-slate-900/70">
-            <button
-              type="button"
-              onClick={() => toggle(entry.category.id)}
-              aria-expanded={isOpen}
-              className="flex w-full items-center gap-4 px-5 py-4 text-left transition hover:bg-slate-50 dark:hover:bg-slate-800/60 sm:px-6"
-            >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-white" style={{ backgroundColor: accent }}>
-                <Icon className="h-5 w-5" />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-lg font-black tracking-tight text-slate-950 dark:text-white">{entry.category.label}</span>
-                <span className="mt-1 flex flex-wrap gap-1.5 text-[11px] font-bold">
-                  {entry.improving > 0 ? (
-                    <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-emerald-700">{entry.improving} en mieux</span>
-                  ) : null}
-                  {entry.worsening > 0 ? <span className="rounded-full bg-rose-100 px-2 py-0.5 text-rose-700">{entry.worsening} en moins bien</span> : null}
-                  {neutral > 0 ? <span className="rounded-full bg-slate-100 px-2 py-0.5 text-slate-600">{neutral} comme la tendance</span> : null}
-                  <span className="rounded-full bg-slate-100 px-2 py-0.5 text-slate-500">
-                    {entry.projections.length} indicateur{entry.projections.length > 1 ? 's' : ''}
-                  </span>
+          <section key={entry.category.id}>
+            <h2>
+              <button type="button" onClick={() => toggle(entry.category.id)} aria-expanded={isOpen}>
+                <Icon size={20} aria-hidden="true" />
+                <span>{entry.category.label}</span>
+                <span className="future-category-count">
+                  {entry.improving > 0 ? <span className="is-better">▲ {entry.improving} mieux</span> : null}
+                  {entry.worsening > 0 ? <span className="is-worse">▼ {entry.worsening} moins bien</span> : null}
+                  {neutral > 0 ? <span>≈ {neutral} incertain{neutral > 1 ? 's' : ''}</span> : null}
                 </span>
-              </span>
-              <ChevronDown className={`h-5 w-5 shrink-0 text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
-            </button>
+                <ChevronDown size={20} className={isOpen ? 'is-open' : undefined} aria-hidden="true" />
+              </button>
+            </h2>
 
             {isOpen ? (
-              <div className="grid gap-4 border-t border-slate-200 bg-slate-50/60 p-4 dark:border-slate-800 dark:bg-slate-900/40 lg:grid-cols-2 sm:p-5">
+              <div className="future-category-body">
                 {entry.projections.map((projection) => (
-                  <IndicatorCard key={projection.indicator.id} projection={projection} candidateFirstName={candidateFirstName} accent={accent} evidence={evidence} />
+                  <IndicatorCard key={projection.indicator.id} projection={projection} accent={accent} evidence={evidence} />
                 ))}
               </div>
             ) : null}

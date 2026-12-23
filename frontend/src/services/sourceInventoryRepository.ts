@@ -3,7 +3,7 @@ import { INSTITUTIONAL_SOURCES, METHODOLOGY_SOURCES, X_VERIFICATION_SOURCES } fr
 import type { VotingIntentPoll } from '../data/pollTypes'
 import type { SourceInventory, SourceInventoryEntry } from '../data/sourceInventoryTypes'
 import { getCandidatesFromDatabase } from './candidateRepository'
-import { getVotingIntentPollsFromDatabase } from './pollRepository'
+import { getVotingIntentPolls } from './pollRepository'
 
 interface SourceSeed {
   label: string
@@ -165,7 +165,7 @@ function getUniqueDomainCount(sections: SourceInventoryEntry[][]): number {
 export async function getSourceInventory(): Promise<SourceInventory> {
   const [candidates, polls] = await Promise.all([
     getCandidatesFromDatabase(),
-    getVotingIntentPollsFromDatabase(),
+    getVotingIntentPolls(),
   ])
 
   const candidateSourceSeeds = candidates.flatMap((candidate) => collectNestedCandidateSources(candidate))

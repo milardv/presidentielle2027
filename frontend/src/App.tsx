@@ -15,6 +15,8 @@ import { seoPages } from './seo/seoPagesData.js'
 
 const CandidateAnalysis = lazy(() => import('./pages/CandidateAnalysis.tsx'))
 const CandidateFuture = lazy(() => import('./pages/CandidateFuture.tsx'))
+const SideEffects = lazy(() => import('./pages/SideEffects.tsx'))
+const Sponsorships = lazy(() => import('./pages/Sponsorships.tsx'))
 const KnowledgeGame = lazy(() => import('./pages/KnowledgeGame.tsx'))
 const PresidentSimulator = lazy(() => import('./pages/PresidentSimulator.tsx'))
 
@@ -31,6 +33,8 @@ function App() {
           <Route path="/defi" element={<KnowledgeGame />} />
           <Route path="/moi-president" element={<PresidentSimulator />} />
           <Route path="/quiz/resultat/:candidateId" element={<Quiz />} />
+          <Route path="/effets-de-bord" element={<SideEffects />} />
+          <Route path="/parrainages" element={<Sponsorships />} />
           <Route path="/profile" element={<PersonalProfile />} />
           <Route path="/sources" element={<Sources />} />
           {seoPages.map((page) => (

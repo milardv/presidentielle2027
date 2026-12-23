@@ -8,7 +8,6 @@ export interface CandidateProgramme { id: string; name: string; party: string; r
 export const candidateProgrammes: CandidateProgramme[] = [
   { id: 'melenchon', name: 'Jean-Luc Mélenchon', party: 'La France insoumise', reforms: ['retraite-60', 'cotisations', 'isf', 'smic-1600', 'regles-ue', 'hlm-150k', 'encadrement-loyers', 'rsa-jeunes', 'planification'] },
   { id: 'roussel', name: 'Fabien Roussel', party: 'Parti communiste', reforms: ['retraite-60', 'cotisations', 'isf', 'smic-1600', 'plan-sante', 'nucleaire', 'hlm-150k', 'cheque-alimentaire'] },
-  { id: 'tondelier', name: 'Marine Tondelier', party: 'Les Écologistes', reforms: ['zucman', 'isf', 'smic-1600', 'planification', 'hlm-150k', 'encadrement-loyers', 'cheque-alimentaire', 'rsa-jeunes', 'regularisation'] },
   { id: 'glucksmann', name: 'Raphaël Glucksmann', party: 'Place publique', reforms: ['zucman', 'defense-3', 'preference-europeenne', 'reconversion', 'planification', 'logement-d-abord', 'regularisation'] },
   { id: 'attal', name: 'Gabriel Attal', party: 'Renaissance', reforms: ['assurance-chomage', 'rsa-activite', 'prime-activite', 'fraude', 'reconversion', 'defense-3', 'allocation-unique'] },
   { id: 'philippe', name: 'Édouard Philippe', party: 'Horizons', reforms: ['retraite-65', 'economies-40', 'regle-or', 'assurance-chomage', 'niches', 'nucleaire', 'defense-3', 'choc-offre', 'fin-35h'] },

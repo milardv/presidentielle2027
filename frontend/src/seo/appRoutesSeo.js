@@ -52,3 +52,19 @@ export const presidentRouteSeo = {
   description: 'Mettez-vous à la place du président élu en 2027 : choisissez vos réformes parmi les propositions des candidats et voyez évoluer dette, note de la France, chômage, logement, pauvreté et santé trimestre après trimestre.',
   keywords: ['simulateur présidentielle 2027', 'moi président', 'simulateur réformes', 'dette publique simulateur', 'programme présidentielle 2027'],
 }
+
+export const sideEffectsRouteSeo = {
+  path: '/effets-de-bord/',
+  title: 'Effets de bord : ce que les mesures de 2027 changent dix ans après',
+  description:
+    'SMIC, retraites, TVA, impôts, prisons, nucléaire : 14 mesures de la présidentielle 2027 suivies dans le temps, avec leurs gains immédiats, leurs conséquences cachées, qui gagne, qui perd et les sources.',
+  keywords: ['effets programme présidentielle 2027', 'conséquences mesures candidats 2027', 'comparer propositions présidentielle 2027', 'coût mesures programme 2027'],
+}
+
+export const sponsorshipsRouteSeo = {
+  path: '/parrainages/',
+  title: 'Parrainages présidentielle 2027 : qui a ses 500 signatures ?',
+  description:
+    'Promesses de parrainages déclarées par les candidats à la présidentielle 2027, calendrier officiel, règles des 500 signatures et parrainages validés en 2017 et 2022.',
+  keywords: ['parrainages présidentielle 2027', '500 signatures 2027', 'parrainages candidats 2027', 'qui a ses 500 parrainages'],
+}

@@ -2,8 +2,9 @@ import { lisnardResearch } from './davidLisnardResearch20261022.js'
 import { recentCandidates20261021 } from './recentCandidates20261021.js'
 import { recentCandidates20261109 } from './recentCandidates20261109.js'
 import { applyCandidateUpdates20261210 } from './candidateUpdates20261210.js'
+import { applyCandidateUpdates20261223 } from './candidateUpdates20261223.js'
 
-export const CANDIDATE_DATA_LAST_UPDATED = '2026-11-23'
+export const CANDIDATE_DATA_LAST_UPDATED = '2026-12-23'
 export const ELECTION_FIRST_ROUND_DATE = '2027-04-18'
 export const ELECTION_SECOND_ROUND_DATE = '2027-05-02'
 export const ELECTION_DECREE_DATE = '2026-07-01'
@@ -1949,6 +1950,7 @@ export const candidates2027 = [
   ...recentCandidates20261109,
 ]
   .map(applyCandidateUpdates20261210)
+  .map(applyCandidateUpdates20261223)
   .map((candidate) => ({ ...candidate, dataLastUpdated: candidate.dataLastUpdated ?? CANDIDATE_DATA_LAST_UPDATED }))
 
 export const electionCalendar = {

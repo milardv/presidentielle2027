@@ -1,0 +1,1671 @@
+// Faits, citations et interventions publiés entre le 10 et le 23 décembre 2026, chacun avec la page lue.
+const src = (label, url, date) => ({ label, url, date })
+
+export const candidateUpdates20261223 = {
+  'marine-le-pen': {
+    status: 'declared',
+    statusLabel: 'Candidate, pourvoi examiné le 4 mars 2027',
+    summary: 'Candidate du RN, elle maintient sa candidature et son pourvoi après le rejet de ses onze QPC le 16 décembre. L’audience sur le fond est fixée au 4 mars 2027, avec une décision attendue début avril, à quelques jours du premier tour.',
+    biography: [
+      'Le 16 décembre 2026, la Cour de cassation refuse de transmettre au Conseil constitutionnel les onze questions prioritaires de constitutionnalité déposées par Marine Le Pen. Son pourvoi contre l’arrêt d’appel du 7 juillet 2026 sera donc examiné le 4 mars 2027, la décision étant attendue début avril. Le jour même, depuis La Réunion, elle assure sur BFMTV qu’elle fera campagne même sous bracelet électronique, après avoir dit le contraire en février.',
+      'Le 18 décembre, en Alsace, elle dit ne voir pour l’instant aucune raison de retirer son pourvoi, puis tient à Colmar un banquet de Noël devant près de 2 000 participants.',
+    ],
+    timeline: [
+      {
+        date: '2026-12-16',
+        title: 'Rejet des onze QPC',
+        description: 'La Cour de cassation refuse de les transmettre au Conseil constitutionnel ; le pourvoi sera examiné le 4 mars 2027.',
+        source: src('CNews', 'https://www.cnews.fr/france/2026-12-16/proces-du-rn-la-cour-de-cassation-rejette-les-qpc-de-marine-le-pen-1973670', '2026-12-16'),
+      },
+      {
+        date: '2026-12-16',
+        title: 'Campagne possible sous bracelet',
+        description: 'Sur BFMTV, depuis La Réunion, elle se dit prête à faire campagne avec un bracelet électronique, à l’inverse de sa position de février.',
+        source: src('Politique Matin', 'https://www.politiquematin.fr/marine-le-pen-bfmtv-bracelet-electronique-16-decembre-2026', '2026-12-16'),
+      },
+      {
+        date: '2026-12-18',
+        title: 'Pourvoi maintenu',
+        description: 'En Alsace, elle ne voit « aucune raison pour l’instant » de retirer son pourvoi en cassation.',
+        source: src('AFP / Boursorama', 'https://www.boursorama.com/actualite-economique/actualites/marine-le-pen-ne-voit-aucune-raison-pour-l-instant-de-retirer-son-pourvoi-en-cassation-87a55a48ba2b7ae53c2d73d80873c355', '2026-12-18'),
+      },
+      {
+        date: '2026-12-18',
+        title: 'Banquet de Noël à Colmar',
+        description: 'Près de 2 000 participants à son dernier grand rendez-vous avant les fêtes.',
+        source: src('Franceinfo', 'https://www.franceinfo.fr/politique/marine-le-pen/un-acte-de-resistance-a-lfi-a-colmar-marine-le-pen-organise-un-banquet-de-noel-aux-airs-de-canon-francais_8336232.html', '2026-12-19'),
+      },
+    ],
+    interventions: [
+      {
+        id: 'pen-mlp-bfmtv-pourvoi',
+        type: 'video',
+        title: '« Je suis prête à tous les sacrifices pour les Français »',
+        excerpt: 'Elle refuse de renoncer à son pourvoi et se dit prête à faire campagne sous bracelet électronique.',
+        context: 'Entretien à BFMTV depuis Saint-Pierre de La Réunion, le jour du rejet des QPC.',
+        source: src('Marine Le Pen (YouTube)', 'https://www.youtube.com/watch?v=SZJGuH9ES-M', '2026-12-16'),
+      },
+      {
+        id: 'pen-mlp-boulet-au-pied',
+        type: 'quote',
+        title: 'Campagne « même avec un boulet au pied »',
+        excerpt: '« Renoncer à mon pourvoi, ce serait renoncer à défendre mon innocence. »',
+        context: 'Entretien à BFMTV cité par CNews.',
+        source: src('CNews', 'https://www.cnews.fr/france/2026-12-16/proces-du-rn-la-cour-de-cassation-rejette-les-qpc-de-marine-le-pen-1973670', '2026-12-16'),
+      },
+      {
+        id: 'pen-mlp-colmar-banquet',
+        type: 'quote',
+        title: 'Banquet de Noël à Colmar',
+        excerpt: '« Dites-vous que c’est devenu en quelque sorte un acte de résistance à LFI, et un pied de nez, joyeux et pacifique, à ces fatwas imbéciles contre la fête et l’amitié. »',
+        context: 'Discours devant près de 2 000 participants.',
+        source: src('Franceinfo', 'https://www.franceinfo.fr/politique/marine-le-pen/un-acte-de-resistance-a-lfi-a-colmar-marine-le-pen-organise-un-banquet-de-noel-aux-airs-de-canon-francais_8336232.html', '2026-12-19'),
+      },
+      {
+        id: 'pen-mlp-x-gaz',
+        type: 'post',
+        title: 'Sur X, la facture de gaz',
+        excerpt: '« La facture de gaz des Français devient incontrôlable. »',
+        context: 'Message sur X relevé par le direct de franceinfo : elle veut ramener la TVA sur l’énergie de 20 % à 5,5 %.',
+        source: src('Franceinfo (direct)', 'https://www.franceinfo.fr/elections/direct-presidentielle-2027-plusieurs-candidats-sont-en-deplacement-vendredi-de-la-manche-aux-antilles_8324694.html', '2026-12-11'),
+      },
+    ],
+    keyPositions: [
+      {
+        topic: 'Retraites',
+        summary: 'Départ entre 60 et 62 ans selon l’âge d’entrée dans la vie active : 40 annuités pour ceux qui ont commencé avant 20 ans, 42 après 23 ans. Second pilier de capitalisation obligatoire.',
+        source: src('Public Sénat', 'https://www.publicsenat.fr/actualites/politique/presidentielle-2027-que-contient-la-reforme-des-retraites-presentee-par-marine-le-pen', '2026-11-17'),
+      },
+      {
+        topic: 'Finances publiques',
+        summary: '140 Md€ nets d’économies en 2032 par rapport à 2026, équilibre primaire en 18 mois, dette ramenée de 121 % à 112 % du PIB.',
+        source: src('marinelepen.com', 'https://marinelepen.com/actualites/marine-le-pen-presente-un-plan-de-redressement-budgetaire-pour-la-france', '2026-10-06'),
+      },
+      {
+        topic: 'Europe',
+        summary: 'Contribution nette à l’Union européenne limitée à 5 Md€ par an.',
+        source: src('marinelepen.com', 'https://marinelepen.com/actualites/marine-le-pen-presente-un-plan-de-redressement-budgetaire-pour-la-france', '2026-10-06'),
+      },
+    ],
+    sources: [
+      src('Le Club des Juristes', 'https://www.leclubdesjuristes.com/en-bref/presidentielle-2027-la-cour-de-cassation-rejette-les-onze-qpc-de-marine-le-pen-19121/', '2026-12-17'),
+      src('Franceinfo', 'https://www.franceinfo.fr/politique/marine-le-pen/le-calendrier-judiciaire-va-heurter-de-plein-fouet-le-calendrier-electoral-marine-le-pen-toujours-sous-pression-apres-le-rejet-de-sa-qpc_8333628.html', '2026-12-17'),
+      src('Franceinfo', 'https://www.franceinfo.fr/replay-radio/le-decryptage-eco/la-reforme-des-retraites-de-marine-le-pen-decryptee-un-depart-a-60-ans-mais-a-quelles-conditions-et-a-quel-prix_8266760.html', '2026-11-18'),
+      src('Franceinfo', 'https://www.franceinfo.fr/elections/presidentielle/presidentielle-2027-marine-le-pen-promet-140-milliards-d-euros-nets-d-economies-d-ici-a-2032_8224807.html', '2026-10-06'),
+      src('BFMTV (YouTube)', 'https://www.youtube.com/watch?v=37ILLjwlBGQ', '2026-12-16'),
+    ],
+  },
+  'jordan-bardella': {
+    status: 'not_running',
+    statusLabel: 'Non candidat, Premier ministre annoncé',
+    biography: [
+      'Jordan Bardella n’est pas candidat : Marine Le Pen le présente comme son futur Premier ministre. Le parquet de Paris a ouvert une enquête pour faux et usage de faux après sa plainte au sujet d’écrits antisémites qui lui sont attribués et qu’il conteste.',
+    ],
+    timeline: [
+      {
+        date: '2026-12-02',
+        title: 'Enquête pour faux et usage de faux',
+        description: 'Le parquet de Paris ouvre une enquête après sa plainte visant des écrits antisémites qui lui sont attribués.',
+        source: src('Franceinfo', 'https://www.franceinfo.fr/politique/jordan-bardella/ecrits-antisemites-attribues-a-jordan-bardella-le-parquet-de-paris-ouvre-une-enquete-pour-faux-et-usage-de-faux-apres-une-plainte-du-president-du-rn_8310981.html', '2026-12-02'),
+      },
+    ],
+    sources: [
+      src('Franceinfo', 'https://www.franceinfo.fr/politique/jordan-bardella/ecrits-antisemites-attribues-a-jordan-bardella-le-parquet-de-paris-ouvre-une-enquete-pour-faux-et-usage-de-faux-apres-une-plainte-du-president-du-rn_8310981.html', '2026-12-02'),
+      src('marinelepen.com', 'https://marinelepen.com/actualites/marine-le-pen-presente-un-plan-de-redressement-budgetaire-pour-la-france', '2026-10-06'),
+    ],
+  },
+  'david-lisnard': {
+    status: 'declared',
+    statusLabel: 'Candidat déclaré',
+    summary: 'Candidat de Nouvelle Énergie, il dispute la deuxième place à Jean-Luc Mélenchon dans plusieurs sondages. Il a reçu mi-décembre le soutien du Nouveau Centre et de Charles de Courson ; son programme complet n’est pas encore publié.',
+    biography: [
+      'Le 10 décembre 2026, David Lisnard est l’invité de « L’Heure de vérité » sur France 2, devant 2,5 millions de téléspectateurs. Le 13, il réunit à Lyon-Eurexpo 15 000 personnes selon son équipe et veut faire « voler en éclats » le scénario d’un duel Le Pen-Mélenchon.',
+      'Le Nouveau Centre d’Hervé Morin lui apporte son soutien le 15 décembre, suivi le 16 par le député Charles de Courson. Le 19, il s’oppose à François Bayrou sur X. Bruno Le Maire, qui renonce à se présenter, défend certaines de ses positions sans le rallier.',
+    ],
+    timeline: [
+      {
+        date: '2026-12-10',
+        title: '« L’Heure de vérité » sur France 2',
+        description: '2,5 millions de téléspectateurs et 14,1 % de part d’audience.',
+        source: src('L’Info au Quotidien', 'https://linfoauquotidien.com/politique/presidentielle-2027-david-lisnard-signe-un-record-daudience-sur-france-2/', '2026-12-11'),
+      },
+      {
+        date: '2026-12-13',
+        title: 'Premier grand meeting à Lyon',
+        description: '15 000 personnes revendiquées à Eurexpo ; fin des 35 heures, contrat de travail unique et baisse de la CSG.',
+        source: src('LCP', 'https://lcp.fr/actualites/a-lyon-david-lisnard-fait-le-plein-et-veut-faire-voler-en-eclats-le-scenario-d-un-duel', '2026-12-13'),
+      },
+      {
+        date: '2026-12-15',
+        title: 'Soutien du Nouveau Centre',
+        description: 'Le comité exécutif du parti d’Hervé Morin le soutient « à une très large majorité ».',
+        source: src('Le Nouveau Centre', 'https://www.lenouveaucentre.fr/actualites/', '2026-12-16'),
+      },
+      {
+        date: '2026-12-16',
+        title: 'Ralliement de Charles de Courson',
+        description: 'Le député de la Marne annonce son soutien sur LCI.',
+        source: src('Entrevue', 'https://entrevue.fr/en/presidentielle-2027/charles-de-courson-rallie-david-lisnard-pour-battre-marine-le-pen/', '2026-12-17'),
+      },
+      {
+        date: '2026-12-19',
+        title: 'Passe d’armes avec François Bayrou',
+        description: 'Il attaque l’ancien Premier ministre sur X ; celui-ci l’accuse d’ouvrir la porte à une entente avec l’extrême droite.',
+        source: src('Franceinfo', 'https://www.franceinfo.fr/elections/attaque-par-david-lisnard-francois-bayrou-accuse-le-candidat-nouvelle-energie-de-vouloir-donner-le-pouvoir-a-l-argent_8336820.html', '2026-12-19'),
+      },
+    ],
+    interventions: [
+      {
+        id: 'lisnard-meeting-lyon',
+        type: 'video',
+        title: 'Le premier grand meeting à Lyon',
+        excerpt: 'Extraits du discours : violences politiques, code du travail, dette.',
+        context: 'Meeting à Lyon-Eurexpo, vidéo de franceinfo.',
+        source: src('Franceinfo (YouTube)', 'https://www.youtube.com/watch?v=Bz6UB4q_vZk', '2026-12-13'),
+      },
+      {
+        id: 'lisnard-meeting-lyon-integral',
+        type: 'video',
+        title: 'Meeting de David Lisnard à Lyon',
+        excerpt: 'Le discours de Lyon publié sur sa chaîne.',
+        context: 'Meeting du 13 décembre.',
+        source: src('David Lisnard (YouTube)', 'https://www.youtube.com/watch?v=AyUk1aeKjAg', '2026-12-14'),
+      },
+      {
+        id: 'lisnard-35-heures',
+        type: 'quote',
+        title: 'Fin des 35 heures',
+        excerpt: '« Nous sortirons du carcan rigide des 35 heures qui brident la création de richesses. Nous instaurerons un contrat de travail unique »',
+        context: 'Meeting de Lyon.',
+        source: src('Franceinfo', 'https://www.franceinfo.fr/elections/immigration-fonctionnaires-retraite-en-meeting-david-lisnard-durcit-le-ton_8328036.html', '2026-12-13'),
+      },
+      {
+        id: 'lisnard-heure-verite',
+        type: 'quote',
+        title: 'Une « superpuissance éducative et culturelle »',
+        excerpt: '« Moi, je veux que la France devienne une superpuissance éducative et culturelle. »',
+        context: '« L’Heure de vérité », France 2, citation publiée par son mouvement.',
+        source: src('Nouvelle Énergie', 'https://www.unenouvelleenergie.fr/lheure-de-verite-sortir-des-impasses-retrouver-la-maitrise-de-notre-destin/', '2026-12-11'),
+      },
+      {
+        id: 'lisnard-rtl-secu',
+        type: 'quote',
+        title: 'Assurance maladie : une contribution selon ses moyens',
+        excerpt: '« La finalité, c’est d’avoir une couverture universelle. C’est une contribution selon ses moyens. »',
+        context: 'Entretien à RTL, citation publiée par son mouvement.',
+        source: src('Nouvelle Énergie', 'https://unenouvelleenergie.fr/sur-rtl-david-lisnard-precise-son-projet-liberer-le-travail-sauver-notre-modele-social-et-restaurer-lautorite', '2026-12-18'),
+      },
+      {
+        id: 'lisnard-x-bayrou',
+        type: 'post',
+        title: 'Sur X, à François Bayrou',
+        excerpt: '« Il faut partir maintenant. »',
+        context: 'Message sur X cité par franceinfo.',
+        source: src('Franceinfo', 'https://www.franceinfo.fr/elections/attaque-par-david-lisnard-francois-bayrou-accuse-le-candidat-nouvelle-energie-de-vouloir-donner-le-pouvoir-a-l-argent_8336820.html', '2026-12-19'),
+      },
+    ],
+    keyPositions: [
+      {
+        topic: 'Travail',
+        summary: 'Fin des 35 heures, contrat de travail unique et baisse de la CSG des actifs de 9,2 % à 6,2 %.',
+        source: src('CNews', 'https://www.cnews.fr/france/2026-12-13/35-heures-dans-le-viseur-baisse-de-la-csg-immigration-ce-quil-faut-retenir-du', '2026-12-13'),
+      },
+      {
+        topic: 'Finances publiques',
+        summary: '80 Md€ d’économies dès la première année, au moins 200 Md€ par an à la fin du quinquennat.',
+        source: src('Nouvelle Énergie', 'https://www.unenouvelleenergie.fr/questions/quelles-economies-david-lisnard-propose-t-il-et-ou-exactement/', '2026-08-03'),
+      },
+      {
+        topic: 'Santé',
+        summary: 'Fin de la double gestion entre Sécurité sociale et complémentaires, avec un guichet unique au choix des assurés.',
+        source: src('LCP', 'https://lcp.fr/actualites/presidentielle-2027-retraites-immigration-sante-que-propose-david-lisnard-446793', '2026-12-14'),
+      },
+      {
+        topic: 'Immigration',
+        summary: 'Moins de 100 000 entrées par an, étudiants compris, regroupement familial révisé et droit d’asile recentré.',
+        source: src('Nouvelle Énergie', 'https://www.unenouvelleenergie.fr/lheure-de-verite-sortir-des-impasses-retrouver-la-maitrise-de-notre-destin/', '2026-12-11'),
+      },
+    ],
+    sources: [
+      src('Franceinfo', 'https://www.franceinfo.fr/elections/bruno-le-maire-renonce-a-la-presidentielle-et-defend-les-positions-de-david-lisnard_8339750.html', '2026-12-22'),
+      src('L’Essentiel de l’Éco', 'https://lessentieldeleco.fr/10070-lisnard-comme-un-doute/', '2026-12-09'),
+      src('LCP', 'https://lcp.fr/actualites/presidentielle-2027-retraites-immigration-sante-que-propose-david-lisnard-446793', '2026-12-14'),
+    ],
+  },
+  'bruno-retailleau': {
+    status: 'declared',
+    statusLabel: 'Candidat LR, choix évoqué en février',
+    summary: 'Candidat LR sous les 5 % dans les derniers sondages, il reste en campagne et fixe à février le moment de choisir. Son entourage évoque un ralliement à David Lisnard, qui n’est pas annoncé.',
+    biography: [
+      'À la peine dans les sondages, Bruno Retailleau poursuit sa campagne en décembre 2026 en Normandie, en Provence, en Lorraine et en Alsace. Selon l’AFP, son entourage voit dans un ralliement à David Lisnard « une porte de sortie inespérée ».',
+      'Le 18 décembre, il juge qu’il faudra un seul candidat, sans doute en février ; le 22, il confirme : « Évidemment, que je reste candidat. »',
+    ],
+    timeline: [
+      {
+        date: '2026-12-04',
+        title: 'Saisine du Conseil constitutionnel',
+        description: 'Il conteste le calendrier et demande un scrutin les 11 et 25 avril.',
+        source: src('Franceinfo', 'https://www.franceinfo.fr/elections/bruno-retailleau-saisit-le-conseil-constitutionnel-sur-les-dates-de-la-presidentielle_8315901.html', '2026-12-05'),
+      },
+      {
+        date: '2026-12-16',
+        title: 'L’hypothèse Lisnard',
+        description: 'L’AFP rapporte que son entourage évoque un ralliement ; il répond : « Je continue ma campagne ».',
+        source: src('AFP / Boursorama', 'https://www.boursorama.com/actualite-economique/actualites/presidentielle-lisnard-une-porte-de-sortie-inesperee-pour-retailleau-ea1e80177408772a71cf9a54b089a651', '2026-12-16'),
+      },
+      {
+        date: '2026-12-18',
+        title: 'Un seul candidat en février',
+        description: 'Sur ICI Provence, il refuse de donner une date mais appelle au rassemblement.',
+        source: src('ICI Provence', 'https://www.ici.fr/emissions/l-invite-d-ici-matin-ici-provence/presidentielle-2027-bruno-retailleau-est-invite-sur-ici-provence-1929133', '2026-12-18'),
+      },
+      {
+        date: '2026-12-22',
+        title: '« Je reste candidat »',
+        description: 'Sur ICI Lorraine, il promet près de deux mois de salaire net en plus contre 30 minutes de travail par jour.',
+        source: src('ICI Lorraine', 'https://www.ici.fr/emissions/l-invite-d-ici-matin-ici-lorraine-meurthe-et-moselle-et-vosges/bruno-retailleau-30-minutes-de-travail-de-plus-par-jour-c-est-2-mois-nets-de-plus-sur-la-fiche-de-paie-1417870', '2026-12-22'),
+      },
+    ],
+    interventions: [
+      {
+        id: 'retailleau-reste-candidat',
+        type: 'quote',
+        title: '« Évidemment, que je reste candidat »',
+        excerpt: '« Évidemment, que je reste candidat. J’ai beaucoup d’interviews prévues en janvier. Parce que tout peut s’inverser. Mais en février il faudra choisir, oui »',
+        context: 'Entretien à ICI Lorraine.',
+        source: src('ICI Lorraine', 'https://www.ici.fr/emissions/l-invite-d-ici-matin-ici-lorraine-meurthe-et-moselle-et-vosges/bruno-retailleau-30-minutes-de-travail-de-plus-par-jour-c-est-2-mois-nets-de-plus-sur-la-fiche-de-paie-1417870', '2026-12-22'),
+      },
+      {
+        id: 'retailleau-seul-candidat',
+        type: 'quote',
+        title: 'Un seul candidat « au mois de février »',
+        excerpt: '« Il faudra le moment venu, sans doute au mois de février, un seul candidat. »',
+        context: 'Entretien à ICI Provence.',
+        source: src('ICI Provence', 'https://www.ici.fr/emissions/l-invite-d-ici-matin-ici-provence/presidentielle-2027-bruno-retailleau-est-invite-sur-ici-provence-1929133', '2026-12-18'),
+      },
+      {
+        id: 'retailleau-policier-prison',
+        type: 'quote',
+        title: 'Violences contre les forces de l’ordre',
+        excerpt: '« Quelqu’un qui touche un policier ou un gendarme, c’est la case prison. »',
+        context: 'Entretien à ICI Provence.',
+        source: src('ICI Provence', 'https://www.ici.fr/emissions/l-invite-d-ici-matin-ici-provence/presidentielle-2027-bruno-retailleau-est-invite-sur-ici-provence-1929133', '2026-12-18'),
+      },
+    ],
+    keyPositions: [
+      {
+        topic: 'Travail',
+        summary: '30 minutes de travail de plus par jour contre près de deux mois de salaire net, financés par une baisse de charges et un plafond des aides sociales à 70 % du SMIC.',
+        source: src('ICI Lorraine', 'https://www.ici.fr/emissions/l-invite-d-ici-matin-ici-lorraine-meurthe-et-moselle-et-vosges/bruno-retailleau-30-minutes-de-travail-de-plus-par-jour-c-est-2-mois-nets-de-plus-sur-la-fiche-de-paie-1417870', '2026-12-22'),
+      },
+      {
+        topic: 'Retraites',
+        summary: 'Âge minimal de 63 ans avec une décote de 7 % par an, taux plein automatique à 65 ans, capitalisation pour les jeunes.',
+        source: src('LCP', 'https://lcp.fr/actualites/retraites-bruno-retailleau-veut-un-age-minimal-de-depart-a-63-ans-et-un-taux-plein-a-65', '2026-09-23'),
+      },
+      {
+        topic: 'Finances publiques',
+        summary: '197 Md€ d’économies en 2032, dont 146 pour le déficit et 51 rendus ; déficit à 2,2 % en 2032.',
+        source: src('avecretailleau.fr', 'https://www.avecretailleau.fr/projet/mesure/la-trajectoire-financiere-du-projet-197-md-dont-146-md-pour', '2026-10-14'),
+      },
+    ],
+    sources: [
+      src('Franceinfo', 'https://www.franceinfo.fr/politique/bruno-retailleau/nous-ne-serons-pas-la-droite-la-plus-bete-du-monde-dit-othman-nasrou-secretaire-general-des-republicains_8327565.html', '2026-12-13'),
+      src('Franceinfo (direct)', 'https://www.franceinfo.fr/elections/direct-presidentielle-2027-plusieurs-candidats-sont-en-deplacement-vendredi-de-la-manche-aux-antilles_8324694.html', '2026-12-11'),
+      src('Franceinfo (direct)', 'https://www.franceinfo.fr/elections/direct-presidentielle-2027-amine-kessaci-quitte-le-parti-des-ecologistes-apres-l-accord-avec-la-france-insoumise_8339774.html', '2026-12-22'),
+    ],
+  },
+  'gabriel-attal': {
+    status: 'declared',
+    statusLabel: 'Candidat déclaré, primaire abandonnée',
+    summary: 'Candidat Renaissance, il a pris acte le 14 décembre que la primaire de la droite et du centre n’aura pas lieu et maintient sa candidature. Le 18, il dit pouvoir soutenir un candidat mieux placé au projet proche du sien.',
+    biography: [
+      'Le 14 décembre 2026, dans Le Figaro, Gabriel Attal prend acte que la primaire de la droite et du centre n’aura pas lieu, en rejette la responsabilité sur Édouard Philippe et maintient sa candidature.',
+      'Le 18 décembre, depuis Kyiv, il défend sur BFMTV l’usage des avoirs russes immobilisés pour l’Ukraine et un nouveau livre blanc de la défense en 2027. Il ajoute qu’il pourrait soutenir un candidat mieux placé portant un projet proche du sien.',
+    ],
+    timeline: [
+      {
+        date: '2026-12-14',
+        title: 'Fin de la primaire',
+        description: 'Il prend acte qu’elle n’aura pas lieu et continue sa campagne.',
+        source: src('LCP', 'https://lcp.fr/actualites/presidentielle-gabriel-attal-prend-acte-que-la-primaire-n-aura-pas-lieu-et-maintient-sa', '2026-12-14'),
+      },
+      {
+        date: '2026-12-18',
+        title: 'Déplacement à Kyiv',
+        description: 'Sur BFMTV, il propose de mobiliser les avoirs russes et de rédiger un livre blanc de la défense en 2027.',
+        source: src('Politique Matin', 'https://www.politiquematin.fr/gabriel-attal-bfmtv-ukraine-aide-livre-blanc-defense-18-decembre-2026', '2026-12-18'),
+      },
+      {
+        date: '2026-12-18',
+        title: 'Opération de Noël',
+        description: 'Son équipe annonce des vidéos quotidiennes et un courrier à trois millions de boîtes aux lettres.',
+        source: src('LCP', 'https://lcp.fr/actualites/attal-philippe-glucksmann-melenchon-comment-ils-veulent-faire-parler-d-eux-aux-repas-de', '2026-12-18'),
+      },
+    ],
+    interventions: [
+      {
+        id: 'attal-franceinfo-8h30',
+        type: 'video',
+        title: '« Changer un modèle qui sacrifie l’avenir au présent »',
+        excerpt: 'Entretien matinal de franceinfo publié sur sa chaîne.',
+        context: 'Avant l’abandon de la primaire.',
+        source: src('Gabriel Attal (YouTube)', 'https://www.youtube.com/watch?v=Us7wCMMqvP4', '2026-12-09'),
+      },
+      {
+        id: 'attal-egos-primaire',
+        type: 'quote',
+        title: '« Les egos ont tué la primaire »',
+        excerpt: '« Les egos ont tué la primaire. »',
+        context: 'Entretien au Figaro cité par LCP.',
+        source: src('LCP', 'https://lcp.fr/actualites/presidentielle-gabriel-attal-prend-acte-que-la-primaire-n-aura-pas-lieu-et-maintient-sa', '2026-12-14'),
+      },
+      {
+        id: 'attal-liberte-totale',
+        type: 'quote',
+        title: 'Candidature maintenue',
+        excerpt: '« Face au refus des autres, je garde donc ma liberté totale et je continue ma campagne avec un objectif : gagner cette élection. »',
+        context: 'Entretien au Figaro cité par LCP.',
+        source: src('LCP', 'https://lcp.fr/actualites/presidentielle-gabriel-attal-prend-acte-que-la-primaire-n-aura-pas-lieu-et-maintient-sa', '2026-12-14'),
+      },
+    ],
+    keyPositions: [
+      {
+        topic: 'Salaires',
+        summary: 'Suppression de la CSG sur les 3 000 premiers euros bruts, jusqu’à 270 € nets de plus par mois dès l’été 2027.',
+        source: src('attalpresident.fr', 'https://attalpresident.fr/programme/mesures/droit-au-brut', '2026-12-02'),
+      },
+      {
+        topic: 'Retraites',
+        summary: 'Suppression de l’âge légal ; seule compte la durée de cotisation, avec décote et surcote.',
+        source: src('attalpresident.fr', 'https://attalpresident.fr/programme/mesures/retraite-duree-cotisation', '2026-08-27'),
+      },
+      {
+        topic: 'Ukraine et défense',
+        summary: 'Avoirs russes immobilisés mobilisés pour l’Ukraine, livre blanc de la défense en 2027.',
+        source: src('Politique Matin', 'https://www.politiquematin.fr/gabriel-attal-bfmtv-ukraine-aide-livre-blanc-defense-18-decembre-2026', '2026-12-18'),
+      },
+      {
+        topic: 'Finances publiques',
+        summary: '150 Md€ d’économies sur le quinquennat, déficit sous 3 % avant 2032, zéro déficit en 2037.',
+        source: src('attalpresident.fr', 'https://attalpresident.fr/actualites/gabriel-attal-lettre-aux-francais-plan-finances-publiques', '2026-10-15'),
+      },
+    ],
+    sources: [
+      src('CNews', 'https://www.cnews.fr/france/2026-12-14/presidentielle-2027-gabriel-attal-acte-que-la-primaire-naura-pas-lieu-et', '2026-12-14'),
+      src('Public Sénat', 'https://www.publicsenat.fr/actualites/politique/debat-entre-les-candidats-de-la-droite-et-du-centre-vers-un-ticket-lisnard-retailleau', '2026-12-07'),
+    ],
+  },
+  'edouard-philippe': {
+    status: 'declared',
+    statusLabel: 'Candidat déclaré',
+    summary: 'Candidat Horizons, crédité de 6 à 8 % par Toluna Harris Interactive le 21 décembre, il refuse de considérer la campagne comme jouée et mise sur janvier et février.',
+    biography: [
+      'Distancé dans les sondages, Édouard Philippe publie « Le Pari de la vérité » (JC Lattès) et enchaîne les réunions publiques, à Pessac puis à Colmar. Dans La Tribune, le 19 décembre, il se donne trois mois pour démontrer sa capacité à rompre.',
+      'Le 21 décembre à Colmar, devant environ 150 personnes, il affirme que des sondages décevants ne signifient pas que la campagne est jouée.',
+    ],
+    timeline: [
+      {
+        date: '2026-12-16',
+        title: 'Réunion publique à Pessac',
+        description: 'Franceinfo décrit un candidat qui joue la carte du sérieux et de la mesure.',
+        source: src('Franceinfo', 'https://www.franceinfo.fr/elections/reportage-un-discours-tres-difficile-a-transformer-en-vote-en-gironde-edouard-philippe-joue-la-carte-du-candidat-serieux-et-mesure_8333145.html', '2026-12-17'),
+      },
+      {
+        date: '2026-12-19',
+        title: 'Entretien à La Tribune',
+        description: 'Il se donne trois mois pour démontrer sa capacité à rompre.',
+        source: src('La Tribune, relayée par Headtopics', 'https://fr.headtopics.com/news/edouard-philippe-j-ai-trois-mois-pour-demontrer-ma-90889819', '2026-12-19'),
+      },
+      {
+        date: '2026-12-21',
+        title: 'Réunion à Colmar',
+        description: 'Il refuse de considérer que « c’est plié ».',
+        source: src('AFP / Orange Actu', 'https://actu.orange.fr/politique/presidentielle-des-sondages-decevants-ne-veulent-pas-dire-que-quot-c-est-plie-quot-estime-edouard-philippe-CNT000002uilMV.html', '2026-12-21'),
+      },
+    ],
+    interventions: [
+      {
+        id: 'philippe-rtl-livre',
+        type: 'video',
+        title: '« J’ai passé l’âge d’avoir peur d’être moi-même »',
+        excerpt: 'Entretien à RTL publié sur sa chaîne, à l’occasion de la sortie de son livre.',
+        context: 'Sortie du « Pari de la vérité ».',
+        source: src('Édouard Philippe (YouTube)', 'https://www.youtube.com/watch?v=ohLNd-wR4h0', '2026-12-08'),
+      },
+      {
+        id: 'philippe-colmar-urnes',
+        type: 'quote',
+        title: '« Ce qui compte […] c’est les urnes »',
+        excerpt: '« Ce qui compte, ce n’est pas les instituts de sondage, c’est les urnes »',
+        context: 'Déplacement à Colmar, dépêche AFP.',
+        source: src('AFP / Orange Actu', 'https://actu.orange.fr/politique/presidentielle-des-sondages-decevants-ne-veulent-pas-dire-que-quot-c-est-plie-quot-estime-edouard-philippe-CNT000002uilMV.html', '2026-12-21'),
+      },
+      {
+        id: 'philippe-tribune-rompre',
+        type: 'quote',
+        title: 'Trois mois pour convaincre',
+        excerpt: '« J’ai trois mois pour démontrer ma capacité à rompre »',
+        context: 'Entretien à La Tribune, lu via un agrégateur.',
+        source: src('La Tribune, relayée par Headtopics', 'https://fr.headtopics.com/news/edouard-philippe-j-ai-trois-mois-pour-demontrer-ma-90889819', '2026-12-19'),
+      },
+      {
+        id: 'philippe-pessac-legalite',
+        type: 'quote',
+        title: 'Présomption de légalité',
+        excerpt: '« Il est 20h38 et je vous parle de présomption de légalité en cas d’accord entre le préfet et le maire. Franchement, ça fait pas rêver »',
+        context: 'Réunion publique à Pessac.',
+        source: src('Franceinfo', 'https://www.franceinfo.fr/elections/reportage-un-discours-tres-difficile-a-transformer-en-vote-en-gironde-edouard-philippe-joue-la-carte-du-candidat-serieux-et-mesure_8333145.html', '2026-12-17'),
+      },
+    ],
+    keyPositions: [
+      {
+        topic: 'Retraites',
+        summary: '65 ans et 45 ans de cotisation en moins de dix ans ; un Français sur trois pourrait partir avant 65 ans.',
+        source: src('edouardphilippe.fr', 'https://www.edouardphilippe.fr/programme/retraites', '2026-12-23'),
+      },
+      {
+        topic: 'Finances publiques',
+        summary: 'Déficit sous 2,5 % en fin de quinquennat, près de 150 Md€ d’économies et règle d’or par référendum.',
+        source: src('edouardphilippe.fr', 'https://www.edouardphilippe.fr/programme/comptes-publics', '2026-12-23'),
+      },
+      {
+        topic: 'Entreprises',
+        summary: '50 Md€ d’impôts de production en moins contre 50 Md€ d’aides en moins.',
+        source: src('edouardphilippe.fr', 'https://www.edouardphilippe.fr/programme/entreprises', '2026-12-23'),
+      },
+    ],
+    sources: [
+      src('Franceinfo', 'https://www.franceinfo.fr/elections/on-a-merde-sur-la-com-la-campagne-presidentielle-d-edouard-philippe-dans-le-creux-de-la-vague_8334696.html', '2026-12-20'),
+      src('Édouard Philippe (YouTube)', 'https://www.youtube.com/watch?v=ohLNd-wR4h0', '2026-12-08'),
+      src('Public Sénat', 'https://www.publicsenat.fr/actualites/politique/debat-entre-les-candidats-de-la-droite-et-du-centre-vers-un-ticket-lisnard-retailleau', '2026-12-07'),
+    ],
+  },
+  'eric-zemmour': {
+    status: 'declared',
+    statusLabel: 'Candidat, parrainages à compléter',
+    biography: [
+      'En décembre 2026, Éric Zemmour maintient sa candidature. Sarah Knafo dément tout rapprochement avec David Lisnard et lui réaffirme sa loyauté. Il aurait entre 300 et 350 signatures sur les 500 nécessaires, selon Valeurs actuelles.',
+    ],
+    timeline: [
+      {
+        date: '2026-12-19',
+        title: 'Sarah Knafo dément un rapprochement avec Lisnard',
+        description: 'Elle réaffirme sa loyauté à Éric Zemmour, qui aurait entre 300 et 350 signatures selon Valeurs actuelles.',
+        source: src('CNews', 'https://www.cnews.fr/france/2026-12-20/je-serai-toujours-loyale-eric-zemmour-sarah-knafo-dement-un-rapprochement-avec', '2026-12-20'),
+      },
+    ],
+    interventions: [
+      {
+        id: 'zemmour-lcp-grand-oral',
+        type: 'video',
+        title: 'Sur LCP, Zemmour vise David Lisnard',
+        excerpt: 'Il présente David Lisnard comme le candidat du bloc central, selon le titre de la vidéo publiée sur sa chaîne.',
+        context: 'Grand oral de l’Association de la presse présidentielle.',
+        source: src('Éric Zemmour (YouTube)', 'https://www.youtube.com/watch?v=pWnSVuHdxpo', '2026-12-07'),
+      },
+    ],
+    keyPositions: [
+      {
+        topic: 'Finances publiques',
+        summary: 'Le plan de Sarah Knafo affiche 280 Md€ de dépenses en moins, dont 140 pour baisser les impôts et 140 pour le déficit.',
+        source: src('budget2027.fr (plan de Sarah Knafo)', 'https://budget2027.fr', '2026-12-23'),
+      },
+      {
+        topic: 'Retraites',
+        summary: 'Âge légal à 64 ans puis 65 ans à partir de 2032, sortie de la répartition en vingt à trente ans.',
+        source: src('Repère 2027', 'https://repere2027.fr/programmes/eric-zemmour/', '2026-12-22'),
+      },
+    ],
+    sources: [
+      src('CNews', 'https://www.cnews.fr/france/2026-12-20/je-serai-toujours-loyale-eric-zemmour-sarah-knafo-dement-un-rapprochement-avec', '2026-12-20'),
+    ],
+  },
+  'dominique-de-villepin': {
+    status: 'declared',
+    statusLabel: 'Candidat déclaré',
+    biography: [
+      'En décembre 2026, Dominique de Villepin poursuit sa campagne ; le 13, il juge sur franceinfo que la France est « aujourd’hui déclassée ».',
+    ],
+    timeline: [
+      {
+        date: '2026-12-13',
+        title: 'Entretien à franceinfo',
+        description: 'Il estime que la France est « aujourd’hui déclassée ».',
+        source: src('Franceinfo (YouTube)', 'https://www.youtube.com/watch?v=O1q4G73IuRY', '2026-12-13'),
+      },
+    ],
+    interventions: [
+      {
+        id: 'villepin-france-declassee',
+        type: 'video',
+        title: '« La France est aujourd’hui déclassée »',
+        excerpt: '« La France est aujourd’hui déclassée, pas à la hauteur de ce qu’elle devrait être »',
+        context: 'Entretien vidéo de franceinfo ; citation tirée du titre.',
+        source: src('Franceinfo (YouTube)', 'https://www.youtube.com/watch?v=O1q4G73IuRY', '2026-12-13'),
+      },
+      {
+        id: 'villepin-en-vrai',
+        type: 'video',
+        title: '« Et si on l’aimait encore ? »',
+        excerpt: 'Long entretien au podcast En vrai.',
+        context: 'Publié le 16 décembre, enregistré début décembre.',
+        source: src('En vrai (YouTube)', 'https://www.youtube.com/watch?v=3nZUU9cmaW8', '2026-12-16'),
+      },
+    ],
+    keyPositions: [
+      {
+        topic: 'Fiscalité',
+        summary: 'Passer de plus de 400 taxes à neuf impôts.',
+        source: src('La France humaniste', 'https://lafrancehumaniste.fr/programme/reussir-a-nouveau/', '2026-12-23'),
+      },
+      {
+        topic: 'Retraites',
+        summary: 'Pas de réforme imposée : un référendum en avril 2028, dans un système à trois étages obligatoires.',
+        source: src('LCP', 'https://lcp.fr/actualites/presidentielle-2027-que-retenir-des-258-propositions-du-programme-de-dominique-de', '2026-11-20'),
+      },
+    ],
+    sources: [
+      src('LCP', 'https://lcp.fr/actualites/presidentielle-2027-que-retenir-des-258-propositions-du-programme-de-dominique-de', '2026-11-20'),
+      src('La France humaniste', 'https://lafrancehumaniste.fr/programme/reussir-a-nouveau/', '2026-12-23'),
+    ],
+  },
+  'xavier-bertrand': {
+    status: 'intent',
+    statusLabel: 'Annonce repoussée à janvier 2027',
+    summary: 'Il promet d’être candidat depuis août 2026 mais n’a pas officialisé : l’annonce est repoussée à janvier 2027. Son programme 2027 n’est pas publié.',
+    biography: [
+      'Xavier Bertrand a dit fin août 2026 qu’il serait candidat, sans déclaration officielle. En décembre, il juge que ce serait une erreur d’être « le candidat de plus » et repousse son annonce à janvier 2027.',
+    ],
+    timeline: [
+      {
+        date: '2026-12-10',
+        title: 'Lancement de campagne sans déclaration',
+        description: 'Dans L’Opinion, il dit vouloir lancer sa campagne plutôt que déclarer sa candidature.',
+        source: src('L’Opinion, relayée par Nous France', 'https://www.nousfrance.fr/2026/12/presidentielle-pourquoi-xavier-bertrand-lance-sa-campagne-malgre-lembouteillage-lopinion/', '2026-12-10'),
+      },
+      {
+        date: '2026-12-16',
+        title: 'Annonce repoussée à janvier',
+        description: 'RTL explique ce report par la montée de David Lisnard.',
+        source: src('RTL, relayé par Headtopics', 'https://fr.headtopics.com/news/decembre-c-est-le-mois-de-david-lisnard-pourquoi-90780102', '2026-12-16'),
+      },
+    ],
+    interventions: [
+      {
+        id: 'bertrand-opinion-campagne',
+        type: 'quote',
+        title: 'Lancer sa campagne',
+        excerpt: '« Mon sujet n’est pas de déclarer ma candidature mais de lancer ma campagne. »',
+        context: 'L’Opinion, article repris par son mouvement.',
+        source: src('L’Opinion, relayée par Nous France', 'https://www.nousfrance.fr/2026/12/presidentielle-pourquoi-xavier-bertrand-lance-sa-campagne-malgre-lembouteillage-lopinion/', '2026-12-10'),
+      },
+      {
+        id: 'bertrand-sante',
+        type: 'quote',
+        title: 'La santé, priorité nationale',
+        excerpt: '« On ne redressera pas la France en renonçant à soigner les Français »',
+        context: 'Texte publié par son mouvement.',
+        source: src('Nous France', 'https://www.nousfrance.fr/2026/12/xavier-bertrand-sante-priorite-nationale/', '2026-12-10'),
+      },
+      {
+        id: 'bertrand-lfi-rn',
+        type: 'quote',
+        title: 'Ni RN ni LFI',
+        excerpt: '« Aujourd’hui, je combats Jean-Luc Mélenchon comme je combats Marine Le Pen. »',
+        context: 'Texte publié par son mouvement.',
+        source: src('Nous France', 'https://www.nousfrance.fr/2026/12/xavier-bertrand-rn-lfi-electeurs/', '2026-12-15'),
+      },
+    ],
+    keyPositions: [
+      {
+        topic: 'Santé',
+        summary: 'Réinvestir dans le système de santé chaque euro économisé par une meilleure organisation.',
+        source: src('Nous France', 'https://www.nousfrance.fr/2026/12/xavier-bertrand-sante-priorite-nationale/', '2026-12-10'),
+      },
+    ],
+    sources: [
+      src('La Voix du Nord, relayée par Nous France', 'https://www.nousfrance.fr/2026/12/etre-le-candidat-de-plus-aujourdhui-ce-serait-une-erreur-pourquoi-xavier-bertrand-attend-son-heure-pour-se-declarer-a-la-presidentielle-la-voix-du-nord/', '2026-12-07'),
+      src('MonVote2027', 'https://monvote2027.fr/candidat/bertrand', '2026-12-23'),
+    ],
+  },
+  'marine-tondelier': {
+    status: 'not_running',
+    statusLabel: 'Retirée le 13 décembre 2026 — soutien de Jean-Luc Mélenchon',
+    summary: 'La secrétaire nationale des Écologistes a retiré sa candidature le 13 décembre 2026, après l’approbation par 67 % des votants de l’accord de coalition avec La France insoumise. Elle fait désormais campagne pour Jean-Luc Mélenchon.',
+    biography: [
+      'Le 13 décembre 2026, les adhérents des Écologistes approuvent à 67 % l’accord de coalition avec La France insoumise, avec 75 % de participation. Marine Tondelier retire sa candidature et soutient Jean-Luc Mélenchon. L’accord réserve 95 circonscriptions aux Écologistes et prévoit un Premier ministre insoumis et des ministres écologistes.',
+      'Le 15 décembre, elle prend la parole à Lille dans son premier meeting commun avec LFI, devant plus de 1 200 personnes dont 600 en salle selon France 3. L’accord divise son parti : 33 % des votants l’ont rejeté et Yannick Jadot parle de « reddition ».',
+    ],
+    timeline: [
+      {
+        date: '2026-12-13',
+        title: 'Retrait et soutien à Jean-Luc Mélenchon',
+        description: '67 % des votants approuvent l’accord avec LFI (33 % contre, 75 % de participation). Elle retire sa candidature.',
+        source: src('Public Sénat', 'https://www.publicsenat.fr/actualites/politique/presidentielle-67-des-adherents-ecologistes-approuvent-la-coalition-avec-lfi-et-jean-luc-melenchon', '2026-12-13'),
+      },
+      {
+        date: '2026-12-15',
+        title: 'Premier meeting commun avec LFI à Lille',
+        description: 'Plus de 1 200 personnes, dont 600 en salle, selon France 3.',
+        source: src('France 3 Hauts-de-France', 'https://france3-regions.franceinfo.fr/hauts-de-france/nord-0/lille/face-au-risque-de-l-extreme-droite-on-ne-transige-pas-les-ecologistes-entrent-en-campagne-aux-cotes-de-lfi-3467366.html', '2026-12-16'),
+      },
+    ],
+    interventions: [
+      {
+        id: 'tondelier-retrait',
+        type: 'quote',
+        title: 'Le retrait',
+        excerpt: '« Nous avons des lignes rouges et elles demeurent »',
+        context: 'Conférence de presse après le vote des adhérents ; elle affirme aussi que l’accord « n’est pas une fusion ».',
+        source: src('Public Sénat', 'https://www.publicsenat.fr/actualites/politique/presidentielle-67-des-adherents-ecologistes-approuvent-la-coalition-avec-lfi-et-jean-luc-melenchon', '2026-12-13'),
+      },
+      {
+        id: 'tondelier-lille',
+        type: 'quote',
+        title: 'Meeting de Lille',
+        excerpt: '« Je ne renonce pas à mes convictions, je ne renonce pas au travail que j’ai engagé, je ne renonce pas aux engagements écologistes que j’ai pris. »',
+        context: 'Premier meeting commun avec La France insoumise.',
+        source: src('France 3 Hauts-de-France', 'https://france3-regions.franceinfo.fr/hauts-de-france/nord-0/lille/face-au-risque-de-l-extreme-droite-on-ne-transige-pas-les-ecologistes-entrent-en-campagne-aux-cotes-de-lfi-3467366.html', '2026-12-16'),
+      },
+      {
+        id: 'tondelier-post-lille',
+        type: 'post',
+        title: 'Message sur X après Lille',
+        excerpt: '« Salle comble pour mon premier meeting avec LFI à Lille, alors on a pris la parole sur le trottoir »',
+        context: 'Message X cité par France 3 (début du message).',
+        source: src('France 3 Hauts-de-France', 'https://france3-regions.franceinfo.fr/hauts-de-france/nord-0/lille/face-au-risque-de-l-extreme-droite-on-ne-transige-pas-les-ecologistes-entrent-en-campagne-aux-cotes-de-lfi-3467366.html', '2026-12-16'),
+      },
+    ],
+    keyPositions: [
+      {
+        topic: 'Accord avec LFI',
+        summary: 'Programme commun en 11 points : 100 % renouvelable en 2060, sortie des énergies fossiles en 2050, Smic à 1 700 € net, retraite à 60 ans en ambition, sortie graduelle de l’Otan après un vote de l’Assemblée, poursuite du soutien financier et militaire à l’Ukraine.',
+        source: src('LCP', 'https://lcp.fr/actualites/presidentielle-legislatives-ukraine-6e-republique-ce-que-contient-l-accord-entre-les', '2026-12-01'),
+      },
+    ],
+    sources: [
+      src('Public Sénat', 'https://www.publicsenat.fr/actualites/politique/presidentielle-67-des-adherents-ecologistes-approuvent-la-coalition-avec-lfi-et-jean-luc-melenchon', '2026-12-13'),
+      src('France 3 Hauts-de-France', 'https://france3-regions.franceinfo.fr/hauts-de-france/nord-0/lille/face-au-risque-de-l-extreme-droite-on-ne-transige-pas-les-ecologistes-entrent-en-campagne-aux-cotes-de-lfi-3467366.html', '2026-12-16'),
+      src('LCP', 'https://lcp.fr/actualites/presidentielle-legislatives-ukraine-6e-republique-ce-que-contient-l-accord-entre-les', '2026-12-01'),
+      src('LCP', 'https://lcp.fr/actualites/heritages-et-droits-de-succession-que-proposent-les-candidats-a-l-election', '2026-08-27'),
+      src('Le HuffPost via Yahoo', 'https://fr.yahoo.com/news/pr%C3%A9sidentielle-2027-marine-tondelier-rejoint-090954122.html', '2026-12-13'),
+      src('franceinfo', 'https://www.franceinfo.fr/elections/direct-presidentielle-le-ministre-de-l-interieur-recoit-mardi-les-formations-politiques-pour-une-nouvelle-consultation-sur-les-dates-du-scrutin_8329734.html', '2026-12-16'),
+    ],
+  },
+  'bernard-cazeneuve': {
+    status: 'not_running',
+    statusLabel: 'Ne se présente pas — soutient Raphaël Glucksmann (18 décembre 2026)',
+    summary: 'L’ancien Premier ministre ne brigue pas l’Élysée : il a officialisé le 18 décembre 2026 son soutien à Raphaël Glucksmann, en l’appelant à rassembler au-delà de la gauche.',
+    biography: [
+      'Le 18 décembre 2026, Bernard Cazeneuve officialise son soutien à Raphaël Glucksmann et appelle à un large rassemblement. Il précise ne pas se rallier à une ligne nouvelle, mais à celle qu’il dit défendre depuis 2022.',
+    ],
+    timeline: [
+      {
+        date: '2026-12-18',
+        title: 'Soutien officiel à Raphaël Glucksmann',
+        description: 'Il se place « en soutien, en aide » du candidat et ne se présente donc pas.',
+        source: src('franceinfo', 'https://www.franceinfo.fr/elections/presidentielle/bernard-cazeneuve-apporte-son-soutien-a-la-candidature-de-raphael-glucksmann-pour-la-presidentielle_8335101.html', '2026-12-18'),
+      },
+    ],
+    interventions: [
+      {
+        id: 'cazeneuve-aider',
+        type: 'quote',
+        title: 'Soutien à Raphaël Glucksmann',
+        excerpt: '« Je suis là pour aider, pour vous aider. »',
+        context: 'Annonce commune avec Raphaël Glucksmann.',
+        source: src('franceinfo', 'https://www.franceinfo.fr/elections/presidentielle/bernard-cazeneuve-apporte-son-soutien-a-la-candidature-de-raphael-glucksmann-pour-la-presidentielle_8335101.html', '2026-12-18'),
+      },
+      {
+        id: 'cazeneuve-ligne',
+        type: 'quote',
+        title: 'Pas un ralliement, selon lui',
+        excerpt: '« Je ne vais pas me rallier à une ligne que je défends depuis 2022 »',
+        context: 'Il revendique la continuité de sa position.',
+        source: src('Public Sénat', 'https://www.publicsenat.fr/actualites/politique/presidentielle-2027-je-suis-la-pour-vous-aider-bernard-cazeneuve-pousse-raphael-glucksmann-au-rassemblement-au-dela-de-la-gauche', '2026-12-18'),
+      },
+    ],
+    sources: [
+      src('franceinfo', 'https://www.franceinfo.fr/elections/presidentielle/bernard-cazeneuve-apporte-son-soutien-a-la-candidature-de-raphael-glucksmann-pour-la-presidentielle_8335101.html', '2026-12-18'),
+      src('Public Sénat', 'https://www.publicsenat.fr/actualites/politique/presidentielle-2027-je-suis-la-pour-vous-aider-bernard-cazeneuve-pousse-raphael-glucksmann-au-rassemblement-au-dela-de-la-gauche', '2026-12-18'),
+      src('LCP', 'https://lcp.fr/actualites/presidentielle-2027-bernard-cazeneuve-officialise-son-soutien-a-la-candidature-de', '2026-12-18'),
+      src('my-angers.info', 'https://my-angers.info/12/19/bernard-cazeneuve-renonce-a-la-presidentielle-de-2027-et-choisit-raphael-glucksmann/205226', '2026-12-19'),
+    ],
+  },
+  'segolene-royal': {
+    status: 'not_running',
+    statusLabel: 'Éliminée à la primaire — 7,62 %',
+    biography: [
+      'Aucune prise de position nouvelle trouvée entre le 10 et le 23 décembre 2026. Fin novembre, elle n’excluait pas de soutenir Jean-Luc Mélenchon, alors que les candidats à la primaire s’étaient engagés à soutenir le vainqueur.',
+    ],
+    timeline: [
+      {
+        date: '2026-11-27',
+        title: 'N’exclut pas de soutenir Jean-Luc Mélenchon',
+        description: 'Interrogée sur BFMTV, elle juge que la porte n’est pas fermée et critique l’entourage de Raphaël Glucksmann.',
+        source: src('BFMTV via Yahoo', 'https://fr.news.yahoo.com/porte-nest-fermee-segolene-royal-195440761.html', '2026-11-27'),
+      },
+    ],
+    interventions: [
+      {
+        id: 'royal-porte',
+        type: 'quote',
+        title: 'Un soutien à Jean-Luc Mélenchon ?',
+        excerpt: '« On en décidera collectivement. La porte n’est pas fermée bien sûr. »',
+        context: 'Sur BFMTV.',
+        source: src('BFMTV via Yahoo', 'https://fr.news.yahoo.com/porte-nest-fermee-segolene-royal-195440761.html', '2026-11-27'),
+      },
+    ],
+    sources: [
+      src('BFMTV via Yahoo', 'https://fr.news.yahoo.com/porte-nest-fermee-segolene-royal-195440761.html', '2026-11-27'),
+      src('6Médias / L’Express via Orange', 'https://actu.orange.fr/politique/primaire-sociale-democrate-raphael-glucksmann-sort-large-vainqueur-du-scrutin-magic-CNT000002sCYlO.html', '2026-10-11'),
+    ],
+  },
+  'francois-hollande': {
+    status: 'intent',
+    statusLabel: 'Pas candidat à ce jour — décision fin janvier 2027',
+    summary: 'L’ancien président dit ne pas être candidat « aujourd’hui » et annonce sa décision pour la fin janvier 2027. Il soutiendra Raphaël Glucksmann si celui-ci réussit un large rassemblement.',
+    biography: [
+      'Le 16 décembre 2026 sur BFMTV, François Hollande déclare ne pas être candidat à ce jour et fixe sa décision à la fin janvier 2027. Il conditionne son soutien à Raphaël Glucksmann à un rassemblement large et estime qu’il faudra sans doute dépasser 20 % pour atteindre le second tour.',
+    ],
+    timeline: [
+      {
+        date: '2026-12-16',
+        title: 'Ses conditions pour soutenir Glucksmann',
+        description: 'Sur BFMTV, il renvoie sa décision à la fin janvier et demande un rassemblement large.',
+        source: src('LCP', 'https://lcp.fr/actualites/il-faut-qu-il-y-ait-un-rassemblement-large-francois-hollande-fixe-ses-conditions-pour', '2026-12-17'),
+      },
+    ],
+    interventions: [
+      {
+        id: 'hollande-pas-candidat',
+        type: 'quote',
+        title: 'Pas candidat à ce jour',
+        excerpt: '« Aujourd’hui, je ne suis pas candidat à l’élection présidentielle »',
+        context: 'Sur BFMTV, cité par LCP.',
+        source: src('LCP', 'https://lcp.fr/actualites/il-faut-qu-il-y-ait-un-rassemblement-large-francois-hollande-fixe-ses-conditions-pour', '2026-12-17'),
+      },
+      {
+        id: 'hollande-soutien',
+        type: 'quote',
+        title: 'Condition posée à Raphaël Glucksmann',
+        excerpt: '« S’il opère ce rassemblement, il doit avoir mon soutien »',
+        context: 'Sur BFMTV, cité par LCP.',
+        source: src('LCP', 'https://lcp.fr/actualites/il-faut-qu-il-y-ait-un-rassemblement-large-francois-hollande-fixe-ses-conditions-pour', '2026-12-17'),
+      },
+    ],
+    sources: [
+      src('LCP', 'https://lcp.fr/actualites/il-faut-qu-il-y-ait-un-rassemblement-large-francois-hollande-fixe-ses-conditions-pour', '2026-12-17'),
+    ],
+  },
+  'raphael-glucksmann': {
+    status: 'declared',
+    statusLabel: 'Déclaré',
+    summary: 'Vainqueur de la primaire sociale-démocrate, il a reçu en décembre les soutiens de Bernard Cazeneuve et d’Amine Kessaci. Son programme complet est attendu fin janvier 2027.',
+    biography: [
+      'Entre le 17 et le 22 décembre 2026, Raphaël Glucksmann se rend chez ArcelorMittal à Florange, puis reçoit les soutiens de Bernard Cazeneuve et du militant marseillais Amine Kessaci, qui quitte Les Écologistes, dont il était l’un des porte-parole.',
+      'Franceinfo relève que ces ralliements n’ont pas fait bouger les sondages à ce stade. Un meeting est prévu à Toulouse le 31 janvier 2027, et la publication du programme à la même période.',
+    ],
+    timeline: [
+      {
+        date: '2026-12-17',
+        title: 'Visite d’ArcelorMittal à Florange',
+        description: 'Il veut porter l’industrie de 10 à 12 % du PIB et défend des mesures protectionnistes.',
+        source: src('AFP via L’essentiel', 'https://www.lessentiel.lu/fr/story/francegrand-est-glucksmann-en-visite-chez-arcelormittal-a-deux-pas-du-luxembourg-103687377', '2026-12-17'),
+      },
+      {
+        date: '2026-12-18',
+        title: 'Soutien de Bernard Cazeneuve',
+        description: 'L’ancien Premier ministre officialise son appui et appelle à un large rassemblement.',
+        source: src('LCP', 'https://lcp.fr/actualites/presidentielle-2027-bernard-cazeneuve-officialise-son-soutien-a-la-candidature-de', '2026-12-18'),
+      },
+      {
+        date: '2026-12-22',
+        title: 'Ralliement d’Amine Kessaci à Marseille',
+        description: 'L’élu et militant anti-narcotrafic quitte Les Écologistes, dont il était l’un des porte-parole, et rejoint la campagne.',
+        source: src('LCP', 'https://lcp.fr/actualites/a-ses-cotes-a-marseille-amine-kessaci-annonce-son-ralliement-a-la-candidature-de-raphael', '2026-12-22'),
+      },
+    ],
+    interventions: [
+      {
+        id: 'glucksmann-narcotrafic',
+        type: 'video',
+        title: 'À Marseille avec Amine Kessaci',
+        excerpt: '« On ira traquer les narcotrafiquants où qu’ils soient, en bas des immeubles ou à Dubaï. »',
+        context: 'Vidéo publiée par franceinfo.',
+        source: src('franceinfo', 'https://www.franceinfo.fr/elections/video-le-militant-marseillais-anti-narcotrafic-amine-kessaci-apporte-son-soutien-a-raphael-glucksmann-et-quitte-les-ecologistes_8340191.html', '2026-12-22'),
+      },
+      {
+        id: 'glucksmann-gagner',
+        type: 'quote',
+        title: 'Après le soutien de Bernard Cazeneuve',
+        excerpt: '« Mon but n’est pas d’être premier à gauche, de me placer pour la suite, mon but est de gagner l’élection présidentielle »',
+        context: 'Citation rapportée par LCP.',
+        source: src('LCP', 'https://lcp.fr/actualites/presidentielle-2027-bernard-cazeneuve-officialise-son-soutien-a-la-candidature-de', '2026-12-18'),
+      },
+    ],
+    keyPositions: [
+      {
+        topic: 'Retraites',
+        summary: 'Retour de l’âge légal à 62 ans, abrogation de la réforme de 2023 et départs différenciés selon la pénibilité ; contribution des retraités aisés, sans seuil ni chiffrage.',
+        source: src('LCP', 'https://lcp.fr/actualites/faut-il-faire-payer-davantage-les-retraites-les-plus-aises-ce-qu-en-pensent-les', '2026-12-20'),
+      },
+      {
+        topic: 'Industrie',
+        summary: 'Porter l’industrie de 10 à 12 % du PIB, avec des mesures protectionnistes.',
+        source: src('AFP via L’essentiel', 'https://www.lessentiel.lu/fr/story/francegrand-est-glucksmann-en-visite-chez-arcelormittal-a-deux-pas-du-luxembourg-103687377', '2026-12-17'),
+      },
+      {
+        topic: 'Écologie',
+        summary: '200 Md€ publics sur le quinquennat, dont une contribution exceptionnelle de 50 Md€ des hauts patrimoines.',
+        source: src('glucks2027.fr (copie archivée)', 'http://web.archive.org/web/20261220014347/https://glucks2027.fr/revolution-ecologique/200-milliards/', '2026-12-20'),
+      },
+    ],
+    sources: [
+      src('AFP via L’essentiel', 'https://www.lessentiel.lu/fr/story/francegrand-est-glucksmann-en-visite-chez-arcelormittal-a-deux-pas-du-luxembourg-103687377', '2026-12-17'),
+      src('LCP', 'https://lcp.fr/actualites/presidentielle-2027-bernard-cazeneuve-officialise-son-soutien-a-la-candidature-de', '2026-12-18'),
+      src('LCP', 'https://lcp.fr/actualites/a-ses-cotes-a-marseille-amine-kessaci-annonce-son-ralliement-a-la-candidature-de-raphael', '2026-12-22'),
+      src('franceinfo', 'https://www.franceinfo.fr/elections/video-le-militant-marseillais-anti-narcotrafic-amine-kessaci-apporte-son-soutien-a-raphael-glucksmann-et-quitte-les-ecologistes_8340191.html', '2026-12-22'),
+      src('LCP', 'https://lcp.fr/actualites/faut-il-faire-payer-davantage-les-retraites-les-plus-aises-ce-qu-en-pensent-les', '2026-12-20'),
+      src('glucks2027.fr (copie archivée)', 'http://web.archive.org/web/20261220014347/https://glucks2027.fr/revolution-ecologique/200-milliards/', '2026-12-20'),
+      src('Cercle de l’Épargne', 'https://www.cercledesepargnants.com/article/rapha%C3%ABl-glucksmann-pr%C3%B4ne-un-retour-de-la-retraite-%C3%A0-62-ans', '2026-10-07'),
+      src('Place publique, L’Acte I', 'https://place-publique.eu/pages/6mRSwq5tuSrSi68Cw1IADX/l-acte-i', '2026-12-23'),
+      src('franceinfo, Le vrai du faux', 'https://www.franceinfo.fr/replay-radio/le-vrai-du-faux/augmenter-les-salaires-en-taxant-les-plus-gros-heritages-la-proposition-de-raphael-glucksmann-est-elle-realiste_8076284.html', '2026-08-25'),
+      src('Professeurs des écoles', 'https://www.professeurs-des-ecoles.com/2026/08/30/enseignants-glucksmann-promet-10-pour-tous-puis-jusqua-25-en-milieu-de-carriere/', '2026-08-30'),
+      src('Public Sénat', 'https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann', '2026-08-24'),
+      src('Livret Révolution écologique, glucks2027.fr (copie archivée)', 'http://web.archive.org/web/20261220015601/https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf', '2026-12-23'),
+    ],
+  },
+  'jean-luc-melenchon': {
+    status: 'declared',
+    statusLabel: 'Déclaré',
+    summary: 'Le candidat insoumis a obtenu le soutien officiel des Écologistes le 13 décembre 2026. Il défend une VIe République, le Smic à 1 700 € net et le retour à la retraite à 60 ans.',
+    biography: [
+      'Le 13 décembre 2026, Jean-Luc Mélenchon obtient le soutien des Écologistes, dont 67 % des votants approuvent l’accord. Il est alors aux Antilles : meeting au Robert, en Martinique, devant environ 3 000 personnes selon LFI, puis étape en Guadeloupe consacrée à l’eau et à la vie chère.',
+      'Le 21 décembre, il détaille dans Le Grand Continent sa méthode pour convoquer une Constituante. Le 22, le directeur général de Reporters sans frontières l’accuse d’avoir « déclaré la guerre aux médias », ce qui relance le débat sur ses rapports avec la presse.',
+    ],
+    timeline: [
+      {
+        date: '2026-12-13',
+        title: 'Soutien des Écologistes',
+        description: 'L’accord de coalition est approuvé par 67 % des votants ; Marine Tondelier se retire.',
+        source: src('Public Sénat', 'https://www.publicsenat.fr/actualites/politique/presidentielle-67-des-adherents-ecologistes-approuvent-la-coalition-avec-lfi-et-jean-luc-melenchon', '2026-12-13'),
+      },
+      {
+        date: '2026-12-13',
+        title: 'Meeting au Robert, en Martinique',
+        description: 'Environ 3 000 personnes selon LFI ; il promet de s’attaquer à la vie chère et une prise en charge à 100 % par la Sécurité sociale.',
+        source: src('RCI Martinique', 'https://rci.fm/martinique/infos/Politique/Au-Robert-devant-3000-personnes-Jean-Luc-Melenchon-promet-de-sattaquer-pour-de-bon', '2026-12-14'),
+      },
+      {
+        date: '2026-12-16',
+        title: 'Propositions pour la Guadeloupe',
+        description: 'Réseau d’eau (2 Md€ de travaux estimés), annulation des dettes d’eau des particuliers, maintien de l’octroi de mer.',
+        source: src('Guadeloupe la 1ère', 'https://la1ere.franceinfo.fr/guadeloupe/presidentielle-2027-eau-vie-chere-trafic-d-armes-les-propositions-de-jean-luc-melenchon-pour-la-guadeloupe-1768217.html', '2026-12-17'),
+      },
+      {
+        date: '2026-12-21',
+        title: 'Entretien au Grand Continent',
+        description: 'Il veut convoquer l’Assemblée constituante par un référendum fondé sur l’article 11.',
+        source: src('Le Grand Continent', 'https://legrandcontinent.eu/fr/2026/12/21/comment-jean-luc-melenchon-veut-presider-la-france-entretien-exclusif/', '2026-12-21'),
+      },
+      {
+        date: '2026-12-22',
+        title: 'Mis en cause par RSF',
+        description: 'Thibaut Bruttin recense plus de 40 attaques contre des médias en deux mois sur X.',
+        source: src('AFP via Boursorama', 'https://www.boursorama.com/actualite-economique/actualites/selon-le-directeur-general-de-rsf-melenchon-a-declare-la-guerre-aux-medias-37ee6a362b48dae6797de74628075dfa', '2026-12-22'),
+      },
+    ],
+    interventions: [
+      {
+        id: 'melenchon-robert',
+        type: 'video',
+        title: 'Meeting au Robert, en Martinique',
+        excerpt: '« Nous avons décidé que nous ferons le 100 % Sécurité sociale, c’est-à-dire les lunettes, les dents, tout à la Sécu. »',
+        context: 'Vidéo du meeting sur sa chaîne ; citation rapportée par RCI Martinique.',
+        source: src('YouTube, chaîne Jean-Luc Mélenchon', 'https://www.youtube.com/watch?v=xx7gmi4k5tg', '2026-12-14'),
+      },
+      {
+        id: 'melenchon-lisnard',
+        type: 'video',
+        title: 'Réponse à David Lisnard',
+        context: 'Extrait du meeting du Robert, publié par BFMTV le 14 décembre.',
+        source: src('YouTube, BFMTV', 'https://www.youtube.com/shorts/f7OD5o109i8', '2026-12-14'),
+        excerpt: 'Réponse à David Lisnard',
+      },
+      {
+        id: 'melenchon-constituante',
+        type: 'quote',
+        title: 'Convoquer une Constituante',
+        excerpt: '« Nous utiliserons l’article 11 de la Constitution pour convoquer l’Assemblée constituante par un référendum portant sur ladite convocation. »',
+        context: 'Entretien au Grand Continent.',
+        source: src('Le Grand Continent', 'https://legrandcontinent.eu/fr/2026/12/21/comment-jean-luc-melenchon-veut-presider-la-france-entretien-exclusif/', '2026-12-21'),
+      },
+      {
+        id: 'melenchon-police',
+        type: 'quote',
+        title: 'Sur la police',
+        excerpt: '« La loi est impuissante sans la force qui la protège. Et la force est illégitime sans la loi qui autorise et organise son emploi. »',
+        context: 'Il estime aussi que la police « doit être profondément rééduquée et réorganisée de la cave au grenier ».',
+        source: src('LCP', 'https://lcp.fr/actualites/etat-de-droit-jean-luc-melenchon-estime-que-la-police-doit-etre-profondement-reeduquee', '2026-12-22'),
+      },
+    ],
+    keyPositions: [
+      {
+        topic: 'Institutions',
+        summary: 'Référendum par l’article 11 pour convoquer une Assemblée constituante.',
+        source: src('Le Grand Continent', 'https://legrandcontinent.eu/fr/2026/12/21/comment-jean-luc-melenchon-veut-presider-la-france-entretien-exclusif/', '2026-12-21'),
+      },
+      {
+        topic: 'Outre-mer',
+        summary: 'Rénovation du réseau d’eau guadeloupéen (2 Md€ estimés) financée par l’épargne, annulation des dettes d’eau des particuliers.',
+        source: src('Guadeloupe la 1ère', 'https://la1ere.franceinfo.fr/guadeloupe/presidentielle-2027-eau-vie-chere-trafic-d-armes-les-propositions-de-jean-luc-melenchon-pour-la-guadeloupe-1768217.html', '2026-12-17'),
+      },
+      {
+        topic: 'Fiscalité',
+        summary: 'Impôt sur le revenu à 14 tranches, taxe de 2 % sur les très grandes fortunes, héritage plafonné à 12 M€.',
+        source: src('Programme de Jean-Luc Mélenchon', 'https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2', '2026-12-23'),
+      },
+    ],
+    sources: [
+      src('Public Sénat', 'https://www.publicsenat.fr/actualites/politique/presidentielle-67-des-adherents-ecologistes-approuvent-la-coalition-avec-lfi-et-jean-luc-melenchon', '2026-12-13'),
+      src('RCI Martinique', 'https://rci.fm/martinique/infos/Politique/Au-Robert-devant-3000-personnes-Jean-Luc-Melenchon-promet-de-sattaquer-pour-de-bon', '2026-12-14'),
+      src('Guadeloupe la 1ère', 'https://la1ere.franceinfo.fr/guadeloupe/presidentielle-2027-eau-vie-chere-trafic-d-armes-les-propositions-de-jean-luc-melenchon-pour-la-guadeloupe-1768217.html', '2026-12-17'),
+      src('Le Grand Continent', 'https://legrandcontinent.eu/fr/2026/12/21/comment-jean-luc-melenchon-veut-presider-la-france-entretien-exclusif/', '2026-12-21'),
+      src('AFP via Boursorama', 'https://www.boursorama.com/actualite-economique/actualites/selon-le-directeur-general-de-rsf-melenchon-a-declare-la-guerre-aux-medias-37ee6a362b48dae6797de74628075dfa', '2026-12-22'),
+      src('YouTube, chaîne Jean-Luc Mélenchon', 'https://www.youtube.com/watch?v=xx7gmi4k5tg', '2026-12-14'),
+      src('YouTube, BFMTV', 'https://www.youtube.com/shorts/f7OD5o109i8', '2026-12-14'),
+      src('LCP', 'https://lcp.fr/actualites/etat-de-droit-jean-luc-melenchon-estime-que-la-police-doit-etre-profondement-reeduquee', '2026-12-22'),
+      src('Programme de Jean-Luc Mélenchon', 'https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2', '2026-12-23'),
+      src('Programme de Jean-Luc Mélenchon', 'https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1', '2026-12-23'),
+      src('LCP', 'https://lcp.fr/actualites/contre-budget-lfi-propose-1064-milliards-d-euros-de-recettes-supplementaires-et-817', '2026-10-14'),
+      src('Programme de Jean-Luc Mélenchon', 'https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2', '2026-12-23'),
+      src('Programme de Jean-Luc Mélenchon', 'https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4', '2026-12-23'),
+      src('Programme de Jean-Luc Mélenchon', 'https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre3', '2026-12-23'),
+      src('Programme de Jean-Luc Mélenchon', 'https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre2', '2026-12-23'),
+      src('Programme de Jean-Luc Mélenchon', 'https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre1', '2026-12-23'),
+      src('Programme de Jean-Luc Mélenchon', 'https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre1', '2026-12-23'),
+      src('Programme de Jean-Luc Mélenchon', 'https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre2', '2026-12-23'),
+      src('AFP via Orange', 'https://actu.orange.fr/politique/presidentielle-la-campagne-de-jean-luc-melenchon-en-trois-citations-CNT000002uisbc.html', '2026-12-22'),
+      src('Public Sénat', 'https://www.publicsenat.fr/actualites/politique/presidentielle-2027-jean-luc-melenchon-table-sur-106-milliards-de-recettes-supplementaires-et-82-milliards-de-depenses-nouvelles-pour-2027', '2026-10-14'),
+    ],
+  },
+  'fabien-roussel': {
+    status: 'declared',
+    statusLabel: 'Déclaré',
+    biography: [
+      'Après le ralliement des Écologistes à Jean-Luc Mélenchon, Fabien Roussel confirme sa candidature. En déplacement en Isère à la mi-décembre 2026, il défend la production industrielle et assure que ses électeurs ne se reporteraient pas sur le candidat insoumis.',
+    ],
+    timeline: [
+      {
+        date: '2026-12-15',
+        title: 'Déplacement industriel en Isère',
+        description: 'Rencontres avec la direction du CEA et des élus CGT de Trixell ; il vise une industrie à 15 % du PIB.',
+        source: src('ICI Isère', 'https://www.ici.fr/auvergne-rhone-alpes/isere-38/grenoble/fabien-roussel-en-isere-je-m-en-fous-des-sondages-mon-combat-je-ne-le-deleguerai-a-personne-3467137?at_locale=29', '2026-12-15'),
+      },
+    ],
+    interventions: [
+      {
+        id: 'roussel-sondages',
+        type: 'quote',
+        title: 'Il écarte tout retrait',
+        excerpt: '« Je m’en fous des sondages, mon combat je ne le délèguerai à personne »',
+        context: 'Au micro d’ICI Isère.',
+        source: src('ICI Isère', 'https://www.ici.fr/auvergne-rhone-alpes/isere-38/grenoble/fabien-roussel-en-isere-je-m-en-fous-des-sondages-mon-combat-je-ne-le-deleguerai-a-personne-3467137?at_locale=29', '2026-12-15'),
+      },
+      {
+        id: 'roussel-richesses',
+        type: 'quote',
+        title: 'Produire avant de redistribuer',
+        excerpt: '« Je suis l’un des rares à gauche à dire qu’il faut produire plus de richesses avant de les redistribuer »',
+        context: 'Au micro d’ICI Isère.',
+        source: src('ICI Isère', 'https://www.ici.fr/auvergne-rhone-alpes/isere-38/grenoble/fabien-roussel-en-isere-je-m-en-fous-des-sondages-mon-combat-je-ne-le-deleguerai-a-personne-3467137?at_locale=29', '2026-12-15'),
+      },
+    ],
+    keyPositions: [
+      {
+        topic: 'Industrie',
+        summary: 'Porter l’industrie à 15 % du PIB, soit 2 millions d’emplois selon lui.',
+        source: src('ICI Isère', 'https://www.ici.fr/auvergne-rhone-alpes/isere-38/grenoble/fabien-roussel-en-isere-je-m-en-fous-des-sondages-mon-combat-je-ne-le-deleguerai-a-personne-3467137?at_locale=29', '2026-12-15'),
+      },
+      {
+        topic: 'Énergie',
+        summary: '20 EPR2 et 12 petits réacteurs, nationalisation de TotalEnergies, baisse de 30 % des prix du gaz et de l’électricité.',
+        source: src('Programme de Fabien Roussel', 'https://www.fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions', '2026-11-30'),
+      },
+    ],
+    sources: [
+      src('ICI Isère', 'https://www.ici.fr/auvergne-rhone-alpes/isere-38/grenoble/fabien-roussel-en-isere-je-m-en-fous-des-sondages-mon-combat-je-ne-le-deleguerai-a-personne-3467137?at_locale=29', '2026-12-15'),
+      src('Programme de Fabien Roussel', 'https://www.fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions', '2026-11-30'),
+      src('CNews', 'https://www.cnews.fr/france/2026-12-15/presidentielle-2027-ambiguite-jeu-de-dupes-resignation-cette-gauche-qui-rallie', '2026-12-15'),
+    ],
+  },
+  'delphine-batho': {
+    status: 'declared',
+    statusLabel: 'Déclarée',
+    summary: 'Présidente de Génération Écologie, elle se présente comme la seule candidate écologiste depuis le retrait de Marine Tondelier et appelle les opposants à l’accord avec LFI à la rejoindre.',
+    biography: [
+      'Le 13 décembre 2026, après le retrait de Marine Tondelier, Delphine Batho annonce que sa candidature « change de nature » et l’ouvre à tous les écologistes. Le 14, elle qualifie sur BFMTV l’accord avec LFI d’« accord révoltant ».',
+    ],
+    timeline: [
+      {
+        date: '2026-12-13',
+        title: 'Appel au rassemblement des écologistes',
+        description: 'Elle présente sa candidature comme la seule candidature écologiste.',
+        source: src('delphinebatho.fr', 'https://www.delphinebatho.fr/nous-allons-relever-le-drapeau-de-lecologie-en-france/', '2026-12-13'),
+      },
+      {
+        date: '2026-12-14',
+        title: 'Critique de l’accord LFI-Écologistes',
+        description: 'Sur BFMTV, elle parle d’« un accord révoltant ».',
+        source: src('BFMTV via Yahoo', 'https://fr.news.yahoo.com/pr%C3%A9sidentielle-2027-candidate-delphine-batho-100554024.html', '2026-12-14'),
+      },
+    ],
+    interventions: [
+      {
+        id: 'batho-bfmtv',
+        type: 'video',
+        title: 'Face à Apolline de Malherbe sur BFMTV',
+        excerpt: '« Je défends une écologie qui parle d’écologie et qui veut améliorer la vie quotidienne. »',
+        context: 'Vidéo de l’entretien ; citation publiée sur son site.',
+        source: src('YouTube, chaîne Delphine Batho (BFMTV)', 'https://www.youtube.com/watch?v=8xtbn2WlIq8', '2026-12-14'),
+      },
+      {
+        id: 'batho-lci',
+        type: 'video',
+        title: 'Appel au rassemblement sur LCI',
+        context: 'Elle y appelle les écologistes à rejoindre sa candidature.',
+        source: src('YouTube, chaîne Delphine Batho (LCI)', 'https://www.youtube.com/watch?v=pgEI3bpI5JM', '2026-12-13'),
+        excerpt: 'Appel au rassemblement sur LCI',
+      },
+    ],
+    keyPositions: [
+      {
+        topic: 'Pesticides',
+        summary: 'Sortie en cinq ans ; retrait immédiat des autorisations des produits cancérigènes, mutagènes, reprotoxiques et perturbateurs endocriniens.',
+        source: src('delphinebatho.fr, La pleine santé', 'https://www.delphinebatho.fr/priorites/la-pleine-sante/', '2026-12-23'),
+      },
+      {
+        topic: 'Sécurité civile',
+        summary: 'Ministère régalien dédié et loi de programmation pour les pompiers.',
+        source: src('delphinebatho.fr, Sécurité climatique', 'https://www.delphinebatho.fr/priorites/la-securite-climatique-et-la-paix/', '2026-12-23'),
+      },
+    ],
+    sources: [
+      src('delphinebatho.fr', 'https://www.delphinebatho.fr/nous-allons-relever-le-drapeau-de-lecologie-en-france/', '2026-12-13'),
+      src('BFMTV via Yahoo', 'https://fr.news.yahoo.com/pr%C3%A9sidentielle-2027-candidate-delphine-batho-100554024.html', '2026-12-14'),
+      src('YouTube, chaîne Delphine Batho (BFMTV)', 'https://www.youtube.com/watch?v=8xtbn2WlIq8', '2026-12-14'),
+      src('YouTube, chaîne Delphine Batho (LCI)', 'https://www.youtube.com/watch?v=pgEI3bpI5JM', '2026-12-13'),
+      src('delphinebatho.fr, La pleine santé', 'https://www.delphinebatho.fr/priorites/la-pleine-sante/', '2026-12-23'),
+      src('delphinebatho.fr, Sécurité climatique', 'https://www.delphinebatho.fr/priorites/la-securite-climatique-et-la-paix/', '2026-12-23'),
+      src('delphinebatho.fr, République terrestre', 'https://www.delphinebatho.fr/priorites/la-republique-terrestre/', '2026-12-23'),
+    ],
+  },
+  'nathalie-arthaud': {
+    status: 'declared',
+    statusLabel: 'Déclarée',
+    biography: [
+      'En décembre 2026, Nathalie Arthaud poursuit ses réunions publiques, notamment à Grenoble le 8. Elle revendique une candidature « pour le camp des travailleurs » et dit ne pas se présenter avec un programme électoral classique.',
+    ],
+    timeline: [
+      {
+        date: '2026-12-08',
+        title: 'Réunion à Grenoble',
+        description: 'Elle défend 400 € d’augmentation, l’indexation des salaires et un minimum vital de 2 200 € net.',
+        source: src('Travailleur alpin', 'https://travailleur-alpin.fr/2026/12/11/presidentielle-nathalie-arthaud-lo-encore-candidate-pour-le-camp-des-travailleurs/', '2026-12-11'),
+      },
+    ],
+    interventions: [
+      {
+        id: 'arthaud-programme',
+        type: 'quote',
+        title: 'Pas de programme électoral classique',
+        excerpt: '« À la différence de tous les autres candidats, je ne vais pas dans cette élection avec un programme »',
+        context: 'Propos rapportés par le Travailleur alpin.',
+        source: src('Travailleur alpin', 'https://travailleur-alpin.fr/2026/12/11/presidentielle-nathalie-arthaud-lo-encore-candidate-pour-le-camp-des-travailleurs/', '2026-12-11'),
+      },
+    ],
+    keyPositions: [
+      {
+        topic: 'Salaires',
+        summary: 'Minimum de 2 200 € net par mois, 400 € d’augmentation et indexation sur les prix.',
+        source: src('Travailleur alpin', 'https://travailleur-alpin.fr/2026/12/11/presidentielle-nathalie-arthaud-lo-encore-candidate-pour-le-camp-des-travailleurs/', '2026-12-11'),
+      },
+    ],
+    sources: [
+      src('Travailleur alpin', 'https://travailleur-alpin.fr/2026/12/11/presidentielle-nathalie-arthaud-lo-encore-candidate-pour-le-camp-des-travailleurs/', '2026-12-11'),
+    ],
+  },
+  'francois-ruffin': {
+    status: 'not_running',
+    statusLabel: 'Retiré le 21 novembre 2026',
+    sources: [
+      src('LCP', 'https://lcp.fr/actualites/francois-ruffin-se-retire-de-la-presidentielle-2027-sans-soutenir-aucun-des-candidats-de', '2026-11-21'),
+    ],
+  },
+  'olivier-faure': {
+    status: 'not_running',
+    statusLabel: 'Éliminé à la primaire — 14,46 %',
+    sources: [
+      src('6Médias / L’Express via Orange', 'https://actu.orange.fr/politique/primaire-sociale-democrate-raphael-glucksmann-sort-large-vainqueur-du-scrutin-magic-CNT000002sCYlO.html', '2026-10-11'),
+    ],
+  },
+  'nicolas-dupont-aignan': {
+    status: 'declared',
+    statusLabel: 'Candidat déclaré',
+    summary: 'Le président de Debout la France poursuit sa campagne souverainiste, avec le référendum d’initiative citoyenne comme première mesure. Il reconnaît ne pas avoir encore réuni ses 500 promesses de parrainage.',
+    biography: [
+      'Le 15 décembre 2026, Nicolas Dupont-Aignan présente le référendum d’initiative citoyenne comme sa première mesure et propose un fonds public de capitalisation pour les retraites. Le 18 décembre, il défend un doublement du budget de la Justice. Le 21 décembre, sur Sud Radio, il indique ne pas disposer encore des 500 parrainages et fait état de discussions avec Florian Philippot, sans accord à ce stade.',
+    ],
+    timeline: [
+      {
+        date: '2026-12-01',
+        title: 'Refus d’une primaire à droite',
+        description: 'Sur TF1, il rejette l’idée d’une primaire de la droite.',
+        source: src('Politique Matin (TF1)', 'https://www.politiquematin.fr/nicolas-dupont-aignan-tf1-rejette-primaire-droite-1er-decembre-2026', '2026-12-01'),
+      },
+      {
+        date: '2026-12-15',
+        title: 'Le RIC en première mesure',
+        description: 'Il fait du référendum d’initiative citoyenne la première mesure de son projet.',
+        source: src('Politique Matin (CNews/Europe 1)', 'https://www.politiquematin.fr/nicolas-dupont-aignan-cnews-europe-1-ric-15-decembre-2026', '2026-12-15'),
+      },
+      {
+        date: '2026-12-21',
+        title: 'Parrainages : seuil pas encore atteint',
+        description: 'Sur Sud Radio, il dit ne pas avoir encore ses 500 parrainages et discuter avec Florian Philippot, sans accord.',
+        source: src('Sud Radio', 'https://www.sudradio.fr/linvite-politique/nicolas-dupont-aignan-il-y-a-une-espece-de-machine-incroyable-autour-de-david-lisnard-comme-il-y-a-eu-pour-macron', '2026-12-21'),
+      },
+    ],
+    interventions: [
+      {
+        id: 'aignan-nda-retraites-cnews',
+        type: 'quote',
+        title: 'Retraites : un fonds de capitalisation',
+        excerpt: '« pas changer l’âge de départ »',
+        context: 'Il propose un fonds public de capitalisation inspiré de la Norvège, doté de 10 000 € par nouveau-né.',
+        source: src('CNews', 'https://www.cnews.fr/france/2026-12-15/retraites-nicolas-dupont-aignan-ne-veut-pas-changer-lage-de-depart-et-propose-un', '2026-12-15'),
+      },
+      {
+        id: 'aignan-nda-justice-bfmtv',
+        type: 'video',
+        title: 'Doubler le budget de la Justice',
+        excerpt: '« Je propose un doublement du budget du ministère de la Justice »',
+        context: 'Extrait vidéo de BFMTV.',
+        source: src('BFMTV', 'https://www.bfmtv.com/politique/elections/presidentielle/video-presidentielle-je-propose-un-doublement-du-budget-du-ministere-de-la-justice-declare-nicolas-dupont-aignan-candidat-debout-la-france-a-l-election-presidentielle_VN-202612180907.html', '2026-12-18'),
+      },
+      {
+        id: 'aignan-nda-parrainages-sudradio',
+        type: 'quote',
+        title: 'Parrainages : le seuil n’est pas atteint',
+        excerpt: '« On avance bien, mais je ne les ai pas encore. »',
+        context: 'Réponse sur l’état de sa collecte de parrainages.',
+        source: src('Sud Radio', 'https://www.sudradio.fr/linvite-politique/nicolas-dupont-aignan-il-y-a-une-espece-de-machine-incroyable-autour-de-david-lisnard-comme-il-y-a-eu-pour-macron', '2026-12-21'),
+      },
+      {
+        id: 'aignan-nda-x-parrainages',
+        type: 'post',
+        title: 'La dispersion des souverainistes',
+        excerpt: '« Je suis aujourd’hui le seul candidat souverainiste gaulliste qui peut avoir les 500 parrainages nécessaires, même si rien n’est encore acquis. La dispersion des souverainistes serait une faute. »',
+        context: 'Message sur les autres candidatures souverainistes. Message lu par l’intermédiaire du site Le Petit Élyséen.',
+        source: src('Message X relevé par Le Petit Élyséen', 'https://lepetitelyseen.fr/candidat/nicolas-dupont-aignan', '2026-12-21'),
+      },
+      {
+        id: 'aignan-nda-x-peages',
+        type: 'post',
+        title: 'Suppression des péages',
+        excerpt: '« Les sociétés d’autoroutes se sont assez gavées… je supprimerai les péages en France ! »',
+        context: 'Message sur les autoroutes. Message lu par l’intermédiaire du site Le Petit Élyséen.',
+        source: src('Message X relevé par Le Petit Élyséen', 'https://lepetitelyseen.fr/candidat/nicolas-dupont-aignan', '2026-12-21'),
+      },
+    ],
+    keyPositions: [
+      {
+        topic: 'Retraites',
+        summary: 'Maintien de l’âge légal à son niveau actuel (62 ans et 9 mois selon son projet) et capital de 10 000 € par nouveau-né, bloqué jusqu’à la retraite.',
+        source: src('Debout la France, projet économie et finances', 'https://www.debout-la-france.fr/projet/economie-travail/', '2026-12-15'),
+      },
+      {
+        topic: 'Europe',
+        summary: 'Sortie de l’Union européenne ; économie revendiquée de 15 Md€ de contribution nette.',
+        source: src('Debout la France, projet économie et finances', 'https://www.debout-la-france.fr/projet/economie-travail/', '2026-12-15'),
+      },
+      {
+        topic: 'Pouvoir d’achat',
+        summary: 'SMIC à 1 600 € net par baisse des cotisations salariales, TVA à zéro sur 50 produits de première nécessité.',
+        source: src('Debout la France, projet économie et finances', 'https://www.debout-la-france.fr/projet/economie-travail/', '2026-12-15'),
+      },
+      {
+        topic: 'Énergie',
+        summary: 'Prix de l’électricité divisé par deux dès la première année, carburants −40 centimes, gaz −20 %.',
+        source: src('Debout la France, projet économie et finances', 'https://www.debout-la-france.fr/projet/economie-travail/', '2026-12-15'),
+      },
+    ],
+    sources: [
+      src('Debout la France, projet économie et finances', 'https://www.debout-la-france.fr/projet/economie-travail/', '2026-12-15'),
+      src('Debout la France, projet justice', 'https://www.debout-la-france.fr/projet/justice/', '2026-12-15'),
+      src('CNews', 'https://www.cnews.fr/france/2026-12-15/retraites-nicolas-dupont-aignan-ne-veut-pas-changer-lage-de-depart-et-propose-un', '2026-12-15'),
+      src('Sud Radio', 'https://www.sudradio.fr/linvite-politique/nicolas-dupont-aignan-il-y-a-une-espece-de-machine-incroyable-autour-de-david-lisnard-comme-il-y-a-eu-pour-macron', '2026-12-21'),
+      src('Politique Matin (TF1)', 'https://www.politiquematin.fr/nicolas-dupont-aignan-tf1-rejette-primaire-droite-1er-decembre-2026', '2026-12-01'),
+      src('Politique Matin (CNews/Europe 1)', 'https://www.politiquematin.fr/nicolas-dupont-aignan-cnews-europe-1-ric-15-decembre-2026', '2026-12-15'),
+      src('BFMTV', 'https://www.bfmtv.com/politique/elections/presidentielle/video-presidentielle-je-propose-un-doublement-du-budget-du-ministere-de-la-justice-declare-nicolas-dupont-aignan-candidat-debout-la-france-a-l-election-presidentielle_VN-202612180907.html', '2026-12-18'),
+    ],
+  },
+  'florian-philippot': {
+    status: 'declared',
+    statusLabel: 'Candidat déclaré',
+    summary: 'Le président des Patriotes fait campagne pour le Frexit et contre le financement de l’Ukraine. Aucun décompte public de ses promesses de parrainage n’a été trouvé.',
+    biography: [
+      'Florian Philippot appelle à un rassemblement pour la paix le 12 décembre 2026 au Champ-de-Mars, à Paris. Le 21 décembre, Nicolas Dupont-Aignan indique discuter avec lui, sans accord entre les deux candidats.',
+    ],
+    timeline: [
+      {
+        date: '2026-12-12',
+        title: 'Appel à un rassemblement au Champ-de-Mars',
+        description: 'Il appelle à manifester pour la paix, contre l’armement et le financement de l’Ukraine.',
+        source: src('Le Petit Élyséen', 'https://lepetitelyseen.fr/candidat/florian-philippot', '2026-12-11'),
+      },
+    ],
+    interventions: [
+      {
+        id: 'philippot-x-medicaments',
+        type: 'post',
+        title: 'Déremboursements et aide à l’Ukraine',
+        excerpt: '« « Vague de déremboursements de médicaments » le 1er janvier prochain ! La même semaine Zelensky est venu à Paris chercher 3 milliards supplémentaires !… Arrêtons cette scandaleuse folie ! »',
+        context: 'Message sur les dépenses publiques. Message lu par l’intermédiaire du site Le Petit Élyséen.',
+        source: src('Message X relevé par Le Petit Élyséen', 'https://lepetitelyseen.fr/candidat/florian-philippot', '2026-12-19'),
+      },
+      {
+        id: 'philippot-x-rn-ue',
+        type: 'post',
+        title: 'Le RN et l’Union européenne',
+        excerpt: '« L’UE ne se reforme pas à 3, mais à 27 à l’unanimité »',
+        context: 'Critique de l’idée d’une alliance France-Italie-Espagne. Message lu par l’intermédiaire du site Le Petit Élyséen.',
+        source: src('Message X relevé par Le Petit Élyséen', 'https://lepetitelyseen.fr/candidat/florian-philippot', '2026-12-07'),
+      },
+    ],
+    keyPositions: [
+      {
+        topic: 'Europe',
+        summary: 'Sortie de l’Union européenne et retour au franc.',
+        source: src('Les Patriotes, Projet pour la France 2026 (PDF)', 'https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf', '2026-12-23'),
+      },
+      {
+        topic: 'Énergie',
+        summary: 'Sortie du marché européen de l’électricité ; prix divisé par trois, selon le projet.',
+        source: src('Les Patriotes, Projet pour la France 2026 (PDF)', 'https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf', '2026-12-23'),
+      },
+      {
+        topic: 'Retraites',
+        summary: 'Baisser l’âge de départ si les Français le désirent ; aucun âge n’est fixé dans les passages lus.',
+        source: src('Les Patriotes, Projet pour la France 2026 (PDF)', 'https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf', '2026-12-23'),
+      },
+    ],
+    sources: [
+      src('Les Patriotes, Projet pour la France 2026 (PDF)', 'https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf', '2026-12-23'),
+      src('franceinfo, portraits des candidats déclarés', 'https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html', '2026-12-15'),
+    ],
+  },
+  'francois-asselineau': {
+    status: 'declared',
+    statusLabel: 'Candidat déclaré',
+    summary: 'Le président de l’UPR défend la sortie de l’Union européenne, de l’euro et de l’OTAN. Son programme présidentiel 2027 n’est pas encore publié : le site de l’UPR l’annonce en cours d’élaboration.',
+    biography: [
+      'Le 12 décembre 2026, sur RCF, François Asselineau propose un référendum sur la mention de la tradition chrétienne de la France et réaffirme vouloir quitter l’euro.',
+    ],
+    timeline: [
+      {
+        date: '2026-12-12',
+        title: 'Référendum sur la tradition chrétienne',
+        description: 'Sur RCF, il propose un référendum sur la mention de la tradition chrétienne et défend la sortie de l’euro.',
+        source: src('Politique Matin (RCF)', 'https://www.politiquematin.fr/francois-asselineau-rcf-referendum-tradition-chretienne-12-decembre-2026', '2026-12-12'),
+      },
+    ],
+    interventions: [
+      {
+        id: 'asselineau-x-grand-oral',
+        type: 'post',
+        title: 'Critique d’un grand oral sur la liberté d’informer',
+        excerpt: '« les 8 sont tous contre le Frexit et en faveur de l’UE (100%) »',
+        context: 'Message sur les candidats invités à ce grand oral. Message lu par l’intermédiaire du site Le Petit Élyséen.',
+        source: src('Message X relevé par Le Petit Élyséen', 'https://lepetitelyseen.fr/candidat/francois-asselineau', '2026-12-06'),
+      },
+    ],
+    keyPositions: [
+      {
+        topic: 'Europe',
+        summary: 'Sortie de l’UE par l’article 50, de l’euro et de l’OTAN.',
+        source: src('Votons 2027, programme de François Asselineau (site tiers)', 'https://votons-2027.fr/candidats/asselineau/programme', '2026-12-23'),
+      },
+    ],
+    sources: [
+      src('UPR, notre programme', 'https://upr.fr/notre-programme', '2026-12-23'),
+      src('Votons 2027, programme de François Asselineau (site tiers)', 'https://votons-2027.fr/candidats/asselineau/programme', '2026-12-23'),
+      src('Politique Matin (RCF)', 'https://www.politiquematin.fr/francois-asselineau-rcf-referendum-tradition-chretienne-12-decembre-2026', '2026-12-12'),
+      src('franceinfo, portraits des candidats déclarés', 'https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html', '2026-12-15'),
+    ],
+  },
+  'natacha-polony': {
+    status: 'declared',
+    statusLabel: 'Candidate déclarée',
+    summary: 'Natacha Polony a tenu son premier meeting le 12 décembre 2026 à Paris et revendique 324 promesses de parrainage. Elle promet jusqu’à 250 € nets de plus par mois en transférant des cotisations vers la CSG.',
+    biography: [
+      'Le 12 décembre 2026, Natacha Polony tient son premier meeting à l’Espace Charenton, à Paris, devant 1 500 personnes selon TF1 Info. Elle propose ensuite de remplacer le baccalauréat par des certifications par matière, puis défend un service territorial pour les médecins. Le 20 décembre, elle revendique 324 promesses de parrainage.',
+    ],
+    timeline: [
+      {
+        date: '2026-12-12',
+        title: 'Premier meeting à Paris',
+        description: 'Premier meeting de campagne à l’Espace Charenton (12e arrondissement).',
+        source: src('TF1 Info', 'https://www.tf1info.fr/politique/videos/video-l-arrivee-de-natacha-polony-a-son-premier-meeting-dans-le-12e-arrondissement-de-paris-96066-2481556.html', '2026-12-12'),
+      },
+      {
+        date: '2026-12-16',
+        title: 'Remplacer le bac par des certifications',
+        description: 'Elle propose de supprimer le baccalauréat au profit de certifications dans chaque matière.',
+        source: src('BFMTV', 'https://www.bfmtv.com/politique/elections/presidentielle/video-natacha-polony-candidate-a-l-election-presidentielle-veut-supprimer-le-bac-pour-le-remplacer-par-des-certifications-dans-chaque-matiere_VN-202612160908.html', '2026-12-16'),
+      },
+      {
+        date: '2026-12-17',
+        title: 'Service territorial des médecins',
+        description: 'Sur franceinfo, elle défend un service obligatoire contre les déserts médicaux.',
+        source: src('Politique Matin (franceinfo)', 'https://www.politiquematin.fr/natacha-polony-franceinfo-deserts-medicaux-service-obligatoire-17-decembre-2026', '2026-12-17'),
+      },
+      {
+        date: '2026-12-20',
+        title: '324 promesses revendiquées',
+        description: 'Elle déclare avoir obtenu 324 promesses de parrainage ; il ne s’agit pas de parrainages validés.',
+        source: src('BFMTV', 'https://www.bfmtv.com/politique/elections/presidentielle/natacha-polony-dit-avoir-obtenu-324-parrainages-en-vue-du-premier-tour-de-la-presidentielle_AV-202612210597.html', '2026-12-21'),
+      },
+    ],
+    interventions: [
+      {
+        id: 'polony-meeting-paris',
+        type: 'video',
+        title: 'Discours du premier meeting',
+        context: 'Vidéo du meeting de Paris.',
+        source: src('YouTube, discours du premier meeting', 'https://www.youtube.com/watch?v=Th1qBzG5r9s', '2026-12-12'),
+        excerpt: 'Discours du premier meeting',
+      },
+      {
+        id: 'polony-bac-bfmtv',
+        type: 'video',
+        title: 'Supprimer le bac au profit de certifications',
+        context: 'Extrait vidéo de BFMTV.',
+        source: src('BFMTV', 'https://www.bfmtv.com/politique/elections/presidentielle/video-natacha-polony-candidate-a-l-election-presidentielle-veut-supprimer-le-bac-pour-le-remplacer-par-des-certifications-dans-chaque-matiere_VN-202612160908.html', '2026-12-16'),
+        excerpt: 'Supprimer le bac au profit de certifications',
+      },
+      {
+        id: 'polony-gaulliste-franceinfo',
+        type: 'quote',
+        title: 'Un projet qu’elle dit gaulliste',
+        excerpt: '« Je défends un projet qui porte la justice sociale et l’ordre républicain, et au-dessus de ça, l’indépendance de la nation par la production : c’est un projet gaulliste »',
+        context: 'Interview sur franceinfo.',
+        source: src('franceinfo', 'https://www.franceinfo.fr/politique/natacha-polony/natacha-polony-defend-un-projet-gaulliste-et-l-independance-de-la-nation-par-la-production-declare-t-elle-dans-une-interview-sur-franceinfo_8334180.html', '2026-12-17'),
+      },
+      {
+        id: 'polony-324-parrainages',
+        type: 'quote',
+        title: '324 parrainages revendiqués',
+        excerpt: '« 324 parrainages aujourd’hui »',
+        context: 'Décompte revendiqué par la candidate.',
+        source: src('BFMTV', 'https://www.bfmtv.com/politique/elections/presidentielle/natacha-polony-dit-avoir-obtenu-324-parrainages-en-vue-du-premier-tour-de-la-presidentielle_AV-202612210597.html', '2026-12-21'),
+      },
+    ],
+    keyPositions: [
+      {
+        topic: 'Pouvoir d’achat',
+        summary: 'Jusqu’à 250 € nets de plus par mois pour les salaires jusqu’à 4 500 € brut, par transfert de cotisations vers une CSG élargie.',
+        source: src('Site de campagne de Natacha Polony', 'https://www.npolony.fr/', '2026-12-23'),
+      },
+      {
+        topic: 'Industrie',
+        summary: 'Fonds souverain d’au moins 400 Md€ d’épargne et un million d’emplois industriels directs d’ici 2040.',
+        source: src('Site de campagne de Natacha Polony', 'https://www.npolony.fr/', '2026-12-23'),
+      },
+      {
+        topic: 'Santé',
+        summary: '20 000 médecins mobilisés par un service territorial de 3 ans et 4 000 places de formation de plus par an.',
+        source: src('Site de campagne de Natacha Polony', 'https://www.npolony.fr/', '2026-12-23'),
+      },
+      {
+        topic: 'Institutions',
+        summary: 'Référendum d’initiative citoyenne, avec des seuils de 500 000 à 1 million de signatures.',
+        source: src('Site de campagne de Natacha Polony', 'https://www.npolony.fr/', '2026-12-23'),
+      },
+    ],
+    sources: [
+      src('Site de campagne de Natacha Polony', 'https://www.npolony.fr/', '2026-12-23'),
+      src('Capital', 'https://www.capital.fr/votre-carriere/250-euros-d-augmentation-jusqu-a-4-500-euros-de-salaire-natacha-polony-explique-comment-elle-financerait-sa-promesse-1532829', '2026-12-21'),
+      src('BFMTV', 'https://www.bfmtv.com/politique/elections/presidentielle/natacha-polony-dit-avoir-obtenu-324-parrainages-en-vue-du-premier-tour-de-la-presidentielle_AV-202612210597.html', '2026-12-21'),
+      src('BFMTV', 'https://www.bfmtv.com/politique/elections/presidentielle/video-natacha-polony-candidate-a-l-election-presidentielle-veut-supprimer-le-bac-pour-le-remplacer-par-des-certifications-dans-chaque-matiere_VN-202612160908.html', '2026-12-16'),
+      src('franceinfo', 'https://www.franceinfo.fr/politique/natacha-polony/natacha-polony-defend-un-projet-gaulliste-et-l-independance-de-la-nation-par-la-production-declare-t-elle-dans-une-interview-sur-franceinfo_8334180.html', '2026-12-17'),
+      src('TF1 Info', 'https://www.tf1info.fr/politique/videos/video-l-arrivee-de-natacha-polony-a-son-premier-meeting-dans-le-12e-arrondissement-de-paris-96066-2481556.html', '2026-12-12'),
+      src('YouTube, discours du premier meeting', 'https://www.youtube.com/watch?v=Th1qBzG5r9s', '2026-12-12'),
+      src('Politique Matin (franceinfo)', 'https://www.politiquematin.fr/natacha-polony-franceinfo-deserts-medicaux-service-obligatoire-17-decembre-2026', '2026-12-17'),
+    ],
+  },
+  'olivier-becht': {
+    status: 'declared',
+    statusLabel: 'Candidat déclaré',
+    summary: 'Le député du Haut-Rhin poursuit un tour de France en minibus et revendique 200 à 250 promesses de parrainage. Il plaide pour une candidature unique du centre, sans annoncer de désistement ni d’accord.',
+    biography: [
+      'En décembre 2026, Olivier Becht poursuit son tour de France des départements ; il est notamment dans l’Hérault le 18 décembre. Le 22 décembre, sur franceinfo, il revendique 200 à 250 promesses de parrainage et appelle à une candidature unique allant de Raphaël Glucksmann à David Lisnard.',
+    ],
+    timeline: [
+      {
+        date: '2026-12-18',
+        title: 'Étape dans l’Hérault',
+        description: 'Il présente son « Projet France » dans le Biterrois.',
+        source: src('Hérault Tribune', 'https://echo-des-tribunes.com/herault-tribune/articles/presidentielle-2027-au-milieu-des-vignes-biterroises-olivier-becht-defend-son-projet-france', '2026-12-18'),
+      },
+      {
+        date: '2026-12-22',
+        title: '200 à 250 promesses revendiquées',
+        description: 'Sur franceinfo, il donne cette fourchette et plaide pour une candidature unique de Glucksmann à Lisnard.',
+        source: src('Politique Matin (franceinfo)', 'https://www.politiquematin.fr/olivier-becht-franceinfo-200-250-parrainages-candidat-centre-22-decembre-2026', '2026-12-22'),
+      },
+    ],
+    interventions: [
+      {
+        id: 'becht-herault-centriste',
+        type: 'quote',
+        title: 'Sa définition du centriste',
+        excerpt: '« Un centriste est quelqu’un qui a le cœur à gauche et le portefeuille à droite. »',
+        context: 'Déplacement dans le Biterrois.',
+        source: src('Hérault Tribune', 'https://echo-des-tribunes.com/herault-tribune/articles/presidentielle-2027-au-milieu-des-vignes-biterroises-olivier-becht-defend-son-projet-france', '2026-12-18'),
+      },
+    ],
+    keyPositions: [
+      {
+        topic: 'Économie',
+        summary: 'Supprimer la moitié des normes en 2 ans, sans hausse ni baisse du taux des impôts.',
+        source: src('Votons 2027, programme d’Olivier Becht (d’après becht2027.fr)', 'https://votons-2027.fr/candidats/becht/programme', '2026-12-12'),
+      },
+      {
+        topic: 'Travail',
+        summary: 'CDI universel portable d’une entreprise à l’autre et bouclier travail laissant au salarié 60 % de toute augmentation en net.',
+        source: src('Votons 2027, programme d’Olivier Becht (d’après becht2027.fr)', 'https://votons-2027.fr/candidats/becht/programme', '2026-12-12'),
+      },
+      {
+        topic: 'Retraites',
+        summary: 'Aucune retraite sous 1 200 € par mois pour une carrière complète.',
+        source: src('Votons 2027, programme d’Olivier Becht (d’après becht2027.fr)', 'https://votons-2027.fr/candidats/becht/programme', '2026-12-12'),
+      },
+      {
+        topic: 'Climat',
+        summary: 'Neutralité carbone dès 2045 et plan national de 30 Md€.',
+        source: src('Votons 2027, programme d’Olivier Becht (d’après becht2027.fr)', 'https://votons-2027.fr/candidats/becht/programme', '2026-12-12'),
+      },
+    ],
+    sources: [
+      src('Votons 2027, programme d’Olivier Becht (d’après becht2027.fr)', 'https://votons-2027.fr/candidats/becht/programme', '2026-12-12'),
+      src('Politique Matin (franceinfo)', 'https://www.politiquematin.fr/olivier-becht-franceinfo-200-250-parrainages-candidat-centre-22-decembre-2026', '2026-12-22'),
+      src('Hérault Tribune', 'https://echo-des-tribunes.com/herault-tribune/articles/presidentielle-2027-au-milieu-des-vignes-biterroises-olivier-becht-defend-son-projet-france', '2026-12-18'),
+      src('Touch’Actu', 'https://touch-actu.fr/actualites/portraits-politiques-173241-olivier-becht-candidat-a-la-presidentielle-une-campagne-en-minibus-et-200-parrainages-a-transformer', '2026-12-16'),
+    ],
+  },
+  'gilles-platret': {
+    status: 'declared',
+    statusLabel: 'Candidat déclaré',
+    summary: 'Le maire de Chalon-sur-Saône, candidat depuis le 8 octobre 2026, propose l’abolition des 35 heures et le retour aux 39 heures. Aucun décompte public de ses promesses de parrainage n’a été trouvé.',
+    keyPositions: [
+      {
+        topic: 'Travail',
+        summary: 'Abolition des 35 heures et retour à 39 heures hebdomadaires.',
+        source: src('CNews (avec le communiqué du candidat)', 'https://www.cnews.fr/france/2026-10-10/presidentielle-2027-le-maire-de-chalon-sur-saone-gilles-platret-annonce-sa', '2026-10-10'),
+      },
+      {
+        topic: 'Finances publiques',
+        summary: 'Ramener la dette sous 100 % du PIB.',
+        source: src('CNews (avec le communiqué du candidat)', 'https://www.cnews.fr/france/2026-10-10/presidentielle-2027-le-maire-de-chalon-sur-saone-gilles-platret-annonce-sa', '2026-10-10'),
+      },
+      {
+        topic: 'Assimilation',
+        summary: 'Loi d’assimilation portant notamment interdiction du voile dans l’espace public.',
+        source: src('CNews (avec le communiqué du candidat)', 'https://www.cnews.fr/france/2026-10-10/presidentielle-2027-le-maire-de-chalon-sur-saone-gilles-platret-annonce-sa', '2026-10-10'),
+      },
+      {
+        topic: 'Institutions',
+        summary: 'Scrutin uninominal à un seul tour.',
+        source: src('Info Bresse', 'https://infobresse.fr/presidentielles-2027-gilles-platret-lance-sa-candidature-aux-presidentielles/', '2026-10-09'),
+      },
+    ],
+    sources: [
+      src('CNews (avec le communiqué du candidat)', 'https://www.cnews.fr/france/2026-10-10/presidentielle-2027-le-maire-de-chalon-sur-saone-gilles-platret-annonce-sa', '2026-10-10'),
+      src('Lyon Capitale', 'https://www.lyoncapitale.fr/politique/gilles-platret-nouveau-candidat-a-lelection-presidentielle-de-2027', '2026-10-09'),
+      src('Info Bresse', 'https://infobresse.fr/presidentielles-2027-gilles-platret-lance-sa-candidature-aux-presidentielles/', '2026-10-09'),
+      src('franceinfo, portraits des candidats déclarés', 'https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html', '2026-12-15'),
+    ],
+  },
+  'teddy-riner': {
+    status: 'declared',
+    statusLabel: 'Candidat déclaré',
+    summary: 'Le judoka maintient sa candidature après le départ de cinq membres de son équipe et promet d’aller « jusqu’au bout ». Son programme détaillé n’est pas encore présenté ; il revendiquait une centaine de promesses de parrainage fin novembre.',
+    biography: [
+      'Après une quinzaine de jours de discrétion et le départ de cinq membres clés de son équipe, Teddy Riner réapparaît sur les réseaux sociaux le 10 décembre 2026 et affirme qu’il ira « jusqu’au bout de cette campagne ». Il se rend à Épernay le 12 décembre puis à Toulouse le 16 décembre, et annonce un déplacement en Guadeloupe en janvier.',
+    ],
+    timeline: [
+      {
+        date: '2026-12-11',
+        title: 'Il se dit candidat « jusqu’au bout »',
+        description: 'Sud Radio rapporte le départ de cinq membres de l’équipe et sa volonté de poursuivre.',
+        source: src('Sud Radio', 'https://www.sudradio.fr/sud-radio/presidentielle-2027-apres-le-brouillon-teddy-riner-entre-dans-lacte-2-de-sa-candidature', '2026-12-11'),
+      },
+      {
+        date: '2026-12-12',
+        title: 'Déplacement à Épernay',
+        description: 'Il va à la rencontre des habitants sur un marché de la Marne.',
+        source: src('France 3 Grand Est', 'https://france3-regions.franceinfo.fr/grand-est/marne/epernay/presidentielle-2027-teddy-riner-en-campagne-sur-un-marche-de-la-marne-je-viens-ecouter-echanger-3465413.html', '2026-12-12'),
+      },
+      {
+        date: '2026-12-16',
+        title: 'Déplacement à Toulouse',
+        description: 'Visite consacrée à la défense de l’industrie française.',
+        source: src('BFMTV', 'https://www.bfmtv.com/politique/elections/presidentielle/video-discret-depuis-plusieurs-semaines-teddy-riner-etait-a-toulouse-ce-mercredi-pour-defendre-l-industrie-francaise_VN-202612160408.html', '2026-12-16'),
+      },
+    ],
+    interventions: [
+      {
+        id: 'riner-x-paix',
+        type: 'post',
+        title: 'Réaction aux propos du président russe',
+        excerpt: '« À l’écoute des propos tenus aujourd’hui par le président russe, ma priorité en tant que candidat à l’élection présidentielle est de protéger la paix et de favoriser toutes les voies de l’apaisement. »',
+        context: 'Message également cité par Sud Radio le 11 décembre. Message lu par l’intermédiaire du site Le Petit Élyséen.',
+        source: src('Message X relevé par Le Petit Élyséen', 'https://lepetitelyseen.fr/candidat/teddy-riner', '2026-12-10'),
+      },
+      {
+        id: 'riner-ukraine-sudradio',
+        type: 'quote',
+        title: 'Ukraine : la voie diplomatique',
+        excerpt: '« continuer d’accompagner l’Ukraine en mettant toute la force de sa diplomatie au service d’une résolution pacifique. Vers une paix juste et durable pour tous »',
+        context: 'Message du candidat cité par Sud Radio, après ses propos de fin novembre sur l’Ukraine.',
+        source: src('Sud Radio', 'https://www.sudradio.fr/sud-radio/presidentielle-2027-apres-le-brouillon-teddy-riner-entre-dans-lacte-2-de-sa-candidature', '2026-12-11'),
+      },
+      {
+        id: 'riner-epernay',
+        type: 'quote',
+        title: 'Sur un marché d’Épernay',
+        excerpt: '« je viens écouter, je viens échanger, et puis c’est important de venir sur les territoires »',
+        context: 'Déplacement dans la Marne.',
+        source: src('France 3 Grand Est', 'https://france3-regions.franceinfo.fr/grand-est/marne/epernay/presidentielle-2027-teddy-riner-en-campagne-sur-un-marche-de-la-marne-je-viens-ecouter-echanger-3465413.html', '2026-12-12'),
+      },
+      {
+        id: 'riner-toulouse-bfmtv',
+        type: 'video',
+        title: 'À Toulouse pour l’industrie française',
+        context: 'Extrait vidéo de BFMTV.',
+        source: src('BFMTV', 'https://www.bfmtv.com/politique/elections/presidentielle/video-discret-depuis-plusieurs-semaines-teddy-riner-etait-a-toulouse-ce-mercredi-pour-defendre-l-industrie-francaise_VN-202612160408.html', '2026-12-16'),
+        excerpt: 'À Toulouse pour l’industrie française',
+      },
+      {
+        id: 'riner-pause-entrevue',
+        type: 'quote',
+        title: 'Reprise de la campagne',
+        excerpt: '« J’avais besoin d’une pause pour travailler les grandes lignes de mon programme »',
+        context: 'Propos repris par Entrevue d’après Ouest-France.',
+        source: src('Entrevue', 'https://entrevue.fr/politique/presidentielle-2027/ma-determination-est-intacte-teddy-riner-reprend-sa-campagne/', '2026-12-22'),
+      },
+    ],
+    keyPositions: [
+      {
+        topic: 'Économie',
+        summary: 'Allègement des charges, réduction de la dépense publique et dose de capitalisation, sans chiffres publiés.',
+        source: src('LCP', 'https://lcp.fr/actualites/presidentielle-2027-apres-un-debut-de-campagne-difficile-teddy-riner-s-explique-et-mise', '2026-11-25'),
+      },
+      {
+        topic: 'Ukraine',
+        summary: 'Consulter les Français sur l’aide à l’Ukraine.',
+        source: src('Politique Matin (France 2)', 'https://www.politiquematin.fr/teddy-riner-france-2-20-heures-aide-ukraine-29-novembre-2026', '2026-11-29'),
+      },
+    ],
+    sources: [
+      src('LCP', 'https://lcp.fr/actualites/le-judoka-teddy-riner-annonce-sa-candidature-a-l-election-presidentielle-de-2027-444920', '2026-11-09'),
+      src('LCP', 'https://lcp.fr/actualites/presidentielle-2027-apres-un-debut-de-campagne-difficile-teddy-riner-s-explique-et-mise', '2026-11-25'),
+      src('Politique Matin (France 2)', 'https://www.politiquematin.fr/teddy-riner-france-2-20-heures-aide-ukraine-29-novembre-2026', '2026-11-29'),
+      src('Sud Radio', 'https://www.sudradio.fr/sud-radio/presidentielle-2027-apres-le-brouillon-teddy-riner-entre-dans-lacte-2-de-sa-candidature', '2026-12-11'),
+      src('France 3 Grand Est', 'https://france3-regions.franceinfo.fr/grand-est/marne/epernay/presidentielle-2027-teddy-riner-en-campagne-sur-un-marche-de-la-marne-je-viens-ecouter-echanger-3465413.html', '2026-12-12'),
+      src('BFMTV', 'https://www.bfmtv.com/politique/elections/presidentielle/video-discret-depuis-plusieurs-semaines-teddy-riner-etait-a-toulouse-ce-mercredi-pour-defendre-l-industrie-francaise_VN-202612160408.html', '2026-12-16'),
+      src('Entrevue', 'https://entrevue.fr/politique/presidentielle-2027/ma-determination-est-intacte-teddy-riner-reprend-sa-campagne/', '2026-12-22'),
+      src('Site de campagne de Teddy Riner', 'https://www.riner2027.fr/', '2026-12-23'),
+      src('franceinfo, portraits des candidats déclarés', 'https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html', '2026-12-15'),
+    ],
+  },
+  'gerald-darmanin': {
+    status: 'not_running',
+    statusLabel: 'Non candidat, soutien d’Édouard Philippe',
+    biography: [
+      'Le 20 décembre 2026, Gérald Darmanin fait campagne dans le Nord avec Édouard Philippe, qu’il soutient.',
+    ],
+    timeline: [
+      {
+        date: '2026-11-27',
+        title: 'Quartiers de haute sécurité',
+        description: 'Sur CNews, il évoque les quartiers de Valence et d’Aix pour le premier semestre 2027.',
+        source: src('Politique Matin (CNews)', 'https://www.politiquematin.fr/gerald-darmanin-cnews-prisons-haute-securite-valence-aix-27-novembre-2026', '2026-11-27'),
+      },
+      {
+        date: '2026-12-20',
+        title: 'Campagne avec Édouard Philippe dans le Nord',
+        description: 'Déplacement commun à Douai, Lezennes et Templeuve-en-Pévèle.',
+        source: src('Le Petit Élyséen', 'https://lepetitelyseen.fr/candidat/gerald-darmanin', '2026-12-20'),
+      },
+    ],
+    interventions: [
+      {
+        id: 'darmanin-philippe-x-darmanin-nord',
+        type: 'post',
+        title: 'Déplacement commun dans le Nord',
+        excerpt: '« Une belle journée de campagne à Douai, Lezennes et Templeuve-en-Pévèle avec mon ami Gérald Darmanin et Christian Poiret »',
+        context: 'Message d’Édouard Philippe, et non de Gérald Darmanin. Message lu par l’intermédiaire du site Le Petit Élyséen.',
+        source: src('Message X relevé par Le Petit Élyséen', 'https://lepetitelyseen.fr/candidat/gerald-darmanin', '2026-12-20'),
+      },
+    ],
+    sources: [
+      src('franceinfo', 'https://www.franceinfo.fr/elections/presidentielle/presidentielle-2027-gerald-darmanin-rallie-le-camp-edouard-philippe_8151761.html', '2026-08-18'),
+      src('Politique Matin (CNews)', 'https://www.politiquematin.fr/gerald-darmanin-cnews-prisons-haute-securite-valence-aix-27-novembre-2026', '2026-11-27'),
+      src('Le Petit Élyséen', 'https://lepetitelyseen.fr/candidat/gerald-darmanin', '2026-12-20'),
+    ],
+  },
+}

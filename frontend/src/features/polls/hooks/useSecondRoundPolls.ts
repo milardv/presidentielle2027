@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { SecondRoundMatchup, SecondRoundPoll } from '../../../data/secondRoundPollTypes'
-import { getSecondRoundPollsFromDatabase, groupSecondRoundPolls } from '../../../services/secondRoundPollRepository'
+import { getSecondRoundPolls, groupSecondRoundPolls } from '../../../services/secondRoundPollRepository'
 
 interface UseSecondRoundPollsResult {
   matchups: SecondRoundMatchup[]
@@ -16,7 +16,7 @@ export function useSecondRoundPolls(): UseSecondRoundPollsResult {
   useEffect(() => {
     let active = true
 
-    getSecondRoundPollsFromDatabase()
+    getSecondRoundPolls()
       .then((dbPolls) => {
         if (active) {
           setPolls(dbPolls)

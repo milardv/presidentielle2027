@@ -1,10 +1,10 @@
-import type { Candidate, CandidateSource } from '../data/candidateTypes'
+import type { Candidate, CandidateIntervention, CandidateSource } from '../data/candidateTypes'
 import { knownCandidates2027 } from '../data/candidates'
 
 const staticCandidatesById = new Map(knownCandidates2027.map((candidate) => [candidate.id, candidate]))
 
-function isStaticNewer(staticCandidate: Candidate, dbCandidate: Candidate): boolean {
-  return (staticCandidate.dataLastUpdated ?? '') > (dbCandidate.dataLastUpdated ?? '')
+function isStaticCurrent(staticCandidate: Candidate, dbCandidate: Candidate): boolean {
+  return (staticCandidate.dataLastUpdated ?? '') >= (dbCandidate.dataLastUpdated ?? '')
 }
 
 function mergeSources(primary: CandidateSource[], secondary: CandidateSource[]): CandidateSource[] {
@@ -12,11 +12,19 @@ function mergeSources(primary: CandidateSource[], secondary: CandidateSource[]):
   return [...primary, ...secondary.filter((source) => !seen.has(source.url))]
 }
 
+// Curated interventions first replace their stored copy, then everything is sorted by date.
+function mergeInterventions(primary: CandidateIntervention[] = [], secondary: CandidateIntervention[] = []): CandidateIntervention[] {
+  const keys = new Set(primary.flatMap((entry) => [entry.id, `${entry.type}:${entry.source.url}`]))
+  return [...primary, ...secondary.filter((entry) => !keys.has(entry.id) && !keys.has(`${entry.type}:${entry.source.url}`))].sort((first, second) =>
+    second.source.date.localeCompare(first.source.date),
+  )
+}
+
 // Firestore holds the enrichments (interventions, network, parcours...), the static
-// module holds the editorial core. The most recently updated side wins on the core.
+// module holds the editorial core. The static side wins on the core unless Firestore is more recent.
 export function mergeCandidateWithStatic(dbCandidate: Candidate): Candidate {
   const staticCandidate = staticCandidatesById.get(dbCandidate.id)
-  if (!staticCandidate || !isStaticNewer(staticCandidate, dbCandidate)) {
+  if (!staticCandidate || !isStaticCurrent(staticCandidate, dbCandidate)) {
     return dbCandidate
   }
 
@@ -34,6 +42,8 @@ export function mergeCandidateWithStatic(dbCandidate: Candidate): Candidate {
     biography: staticCandidate.biography,
     keyPositions: staticCandidate.keyPositions,
     timeline: staticCandidate.timeline,
+    interventions: mergeInterventions(staticCandidate.interventions, dbCandidate.interventions),
+    parentBackground: staticCandidate.parentBackground ?? dbCandidate.parentBackground,
     sources: mergeSources(staticCandidate.sources, dbCandidate.sources),
     photoUrl: staticCandidate.photoUrl || dbCandidate.photoUrl,
     photoCredit: staticCandidate.photoCredit ?? dbCandidate.photoCredit,

@@ -1,315 +1,181 @@
 import { candidateStances } from './quizData.js'
 
 // Editorial levers per candidate, read from programmes and public commitments.
-// Each lever carries the declaration it rests on and, when the fiche documents it, the topic of the
-// sourced key position backing it (see candidateLeverEvidence.js). `topics` does the same for quiz levers.
-// fiscalImpulse in points of GDP per year (positive = larger deficit), retirementAge in years vs 64,
-// smicHike in real %, other levers on the scales described in futureIndicators.policyLevers.
+// Each lever carries the measure it rests on and its proof: `measure` is the beginning of a sourced measure of
+// candidateProgrammeMeasures, `topic` a sourced key position of the fiche, `source` a direct link.
+// fiscalImpulse is the net cost of the whole programme in points of GDP (positive = larger deficit), taken from
+// Trajectoires France when available; `fiscalSigma` is its uncertainty. Withdrawn candidates have no projection.
 export const candidatePolicyLeverDetails = {
   'marine-le-pen': {
-    notes: 'Retour à 62 ans avec carrières longues, TVA à 5,5 % sur l’énergie, hausse des budgets régaliens et hospitaliers, financés en partie par des économies revendiquées sur l’immigration et la fraude dont le rendement est incertain.',
+    notes: 'Le RN annonce 140 Md€ d’économies nettes en 2032. Trajectoires France en retient environ 40, car une partie des économies n’est pas détaillée ; l’Institut de l’Entreprise en compte 7,5 en 2031.',
+    fiscalSigma: 0.8,
+    evaluation: { netBalance: -1.3, debt: 135.4, deficit: 6.2, url: 'https://trajectoiresfrance.com/programmes/rn/' },
     levers: {
-      fiscalImpulse: { value: 1.2, statement: 'TVA à 5,5 % sur l’énergie, hausse des budgets régaliens et hospitaliers, financés par des économies revendiquées sur l’immigration et la fraude au rendement incertain.' },
-      retirementAge: { value: -2, statement: 'Retour à 62 ans avec dispositif carrières longues (départ à 60 ans pour ceux qui ont commencé tôt).' },
+      fiscalImpulse: { value: -1.3, statement: '31 mesures simulées par Trajectoires France, dont 26 chiffrées : le déficit baisserait de 1,3 point de PIB environ.', measure: 'Effet ' },
+      retirementAge: { value: -2, statement: 'Départ entre 60 et 62 ans selon l’âge d’entrée dans la vie active.', measure: 'Cinq paliers de départ' },
       smicHike: { value: 0 },
       taxWealth: { value: 0 },
       educationInvestment: { value: 0 },
-      healthInvestment: { value: 1, statement: 'Hausse annoncée du budget hospitalier et revalorisation des soignants.' },
-      prisonBuilding: { value: 2, statement: 'Programme massif de places de prison et exécution des peines.' },
+      healthInvestment: { value: 1, statement: 'Plan de soutien à l’hôpital de 20 Md€, repris par un comparateur qui cite aussi des textes plus anciens du RN.', source: { label: 'Votons-2027, programme de Marine Le Pen', url: 'https://votons-2027.fr/candidats/le-pen/programme/sante', date: '2026-12-22' } },
+      prisonBuilding: { value: 2, statement: '85 000 places visées, soit environ 20 000 de plus ; l’objectif figurait déjà dans son programme de 2022.', source: { label: 'Votons-2027, programme de Marine Le Pen', url: 'https://votons-2027.fr/candidats/le-pen/programme/securite', date: '2026-12-22' } },
     },
   },
   'edouard-philippe': {
-    notes: 'Programme présenté le 18 novembre 2026 : déficit « significativement » sous 3 %, règle d’or, retraite à 65 ans pour 45 annuités avec capitalisation, fin des 35 heures, statut de fonctionnaire restreint, hausse de 20 % du salaire des enseignants. Aucun chiffrage global publié.',
+    notes: 'Il vise un déficit sous 2,5 % du PIB avec près de 150 Md€ d’économies. Seules 4 mesures sur 31 sont assez précises pour être chiffrées par Trajectoires France : l’effet calculé est donc presque nul.',
+    fiscalSigma: 1.5,
+    evaluation: { netBalance: -0.1, debt: 141.4, deficit: 7.6, url: 'https://trajectoiresfrance.com/programmes/horizons/' },
     levers: {
-      fiscalImpulse: { value: -1, statement: 'Déficit ramené « significativement sous la barre des 3 % », règle d’or constitutionnelle et réduction « massive » de la dépense : consolidation estimée à environ 1 point de PIB par an.', topic: 'Programme du 18 novembre : retraites et comptes publics' },
-      retirementAge: { value: 1, statement: 'Âge légal porté à 65 ans pour 45 annuités, avec un régime par capitalisation.', topic: 'Programme du 18 novembre : retraites et comptes publics' },
+      fiscalImpulse: { value: -0.1, statement: '31 mesures lues par Trajectoires France, 4 chiffrées : effet presque nul sur le déficit à ce stade.', measure: 'Effet ' },
+      retirementAge: { value: 1, statement: 'Âge légal porté à 65 ans en moins de dix ans, avec 45 ans de cotisation.', measure: 'Report de l’âge' },
       smicHike: { value: 0 },
       taxWealth: { value: 0 },
-      educationInvestment: { value: 1, statement: 'École « première priorité » : hausse de 20 % du salaire des enseignants, autonomie accrue des établissements.', topic: 'Programme du 18 novembre : État, école, immigration' },
-      healthInvestment: { value: 0 },
-      prisonBuilding: { value: 1, statement: 'Poursuite du plan de 15 000 places de prison.' },
+      educationInvestment: { value: 1, statement: 'Salaire des enseignants relevé de 20 % en moyenne sur le quinquennat.', measure: 'Hausse moyenne du salaire' },
+      healthInvestment: { value: 1, statement: '14 000 médecins formés par an, 20 000 assistants médicaux et 10 000 infirmiers en pratique avancée.', measure: 'Formation de médecins' },
+      prisonBuilding: { value: 3, statement: '30 000 places pour les peines courtes.', measure: 'Places de prison pour' },
     },
   },
   'bruno-retailleau': {
-    notes: 'Baisse de la dépense publique et des impôts de production, maintien de la réforme des retraites, programme pénitentiaire massif et durcissement pénal.',
+    notes: 'Il annonce 197 Md€ d’économies en 2032, dont 146 pour réduire le déficit. Trajectoires France en retient l’essentiel : c’est la baisse du déficit la plus forte parmi les programmes simulés.',
+    fiscalSigma: 1,
+    evaluation: { netBalance: -4.5, debt: 130.9, deficit: 3.8, url: 'https://trajectoiresfrance.com/programmes/lr/' },
     levers: {
-      fiscalImpulse: { value: -0.7, statement: 'Baisse de la dépense publique et des impôts de production, avec un effort net de consolidation.', topic: 'Ligne politique' },
-      retirementAge: { value: 0 },
+      fiscalImpulse: { value: -4.5, statement: '25 mesures simulées par Trajectoires France, dont 19 chiffrées : baisse du déficit d’environ 4,5 points de PIB avant effets sur l’activité.', measure: 'Effet ' },
+      retirementAge: { value: 0.5, statement: 'Départ possible dès 63 ans avec une décote de 7 % par an, taux plein à 65 ans : valeur intermédiaire retenue.', measure: 'Âge minimal de 63 ans' },
       smicHike: { value: 0 },
       taxWealth: { value: 0 },
       educationInvestment: { value: 0 },
       healthInvestment: { value: 0 },
-      prisonBuilding: { value: 2, statement: 'Programme pénitentiaire massif et durcissement pénal.', topic: 'Ligne politique' },
+      prisonBuilding: { value: 0 },
     },
-    topics: { justiceRepressive: 'Ligne politique', immigrationRestriction: 'Ligne politique' },
   },
   'gabriel-attal': {
-    notes: 'Continuité budgétaire du bloc central avec consolidation progressive, maintien de la réforme de 2023, effort ciblé sur l’école.',
+    notes: 'Il annonce 150 Md€ d’économies sur le quinquennat, finance une baisse de la CSG et remplace l’âge légal par la durée de cotisation. L’effet de cette réforme sur l’âge de départ n’est pas chiffré.',
+    fiscalSigma: 1,
+    evaluation: { netBalance: -1.2, debt: 136.3, deficit: 6.4, url: 'https://trajectoiresfrance.com/programmes/renaissance/' },
     levers: {
-      fiscalImpulse: { value: -0.5, statement: 'Continuité budgétaire du bloc central avec consolidation progressive.' },
-      retirementAge: { value: 0 },
+      fiscalImpulse: { value: -1.2, statement: '20 mesures lues par Trajectoires France, dont 6 chiffrées : le déficit baisserait de 1,2 point de PIB environ.', measure: 'Effet ' },
+      retirementAge: { value: 0, statement: 'Âge légal supprimé au profit de la durée de cotisation : aucun âge à comparer aux 64 ans, levier laissé neutre.', measure: 'Suppression de l’âge légal' },
       smicHike: { value: 0 },
       taxWealth: { value: 0 },
-      educationInvestment: { value: 1, statement: 'Effort ciblé sur l’école (effectifs, revalorisation).' },
+      educationInvestment: { value: 1, statement: '200 € nets de plus par mois pour les enseignants dès la rentrée 2027, 500 € en milieu de carrière.', measure: 'Revalorisation des enseignants' },
       healthInvestment: { value: 0 },
-      prisonBuilding: { value: 1, statement: 'Poursuite du plan de 15 000 places.' },
+      prisonBuilding: { value: 0 },
     },
   },
   'jean-luc-melenchon': {
-    notes: 'Retraite à 60 ans, SMIC à 1 600 € net, planification écologique et embauches massives dans les services publics, financés par le retour de l’ISF et une hausse de la fiscalité du capital ; solde net fortement déficitaire selon les chiffrages indépendants.',
+    notes: 'Le contre-budget de LFI pour 2027 affiche 106,4 Md€ de recettes et 81,7 Md€ de dépenses nouvelles. Trajectoires France calcule un coût net, car les retraites à 60 ans et les services publics montent en charge ensuite. Le chiffrage complet est annoncé pour début 2027.',
+    fiscalSigma: 1.5,
+    evaluation: { netBalance: 1.9, debt: 141.9, deficit: 8.3, url: 'https://trajectoiresfrance.com/programmes/lfi/' },
     levers: {
-      fiscalImpulse: { value: 2.5, statement: 'Planification écologique, embauches massives dans les services publics et hausse des dépenses sociales ; solde net fortement déficitaire selon les chiffrages indépendants.', topic: 'Préparation programmatique' },
-      retirementAge: { value: -4, statement: 'Retraite à 60 ans.', topic: 'Préparation programmatique' },
-      smicHike: { value: 14, statement: 'SMIC porté à 1 600 € net.', topic: 'Préparation programmatique' },
-      taxWealth: { value: 2, statement: 'Retour de l’ISF et hausse de la fiscalité du capital.', topic: 'Préparation programmatique' },
-      educationInvestment: { value: 2, statement: 'Recrutements massifs d’enseignants et revalorisation.', topic: 'Préparation programmatique' },
-      healthInvestment: { value: 2, statement: 'Plan d’embauches à l’hôpital et fin de la tarification à l’activité.', topic: 'Préparation programmatique' },
+      fiscalImpulse: { value: 1.9, statement: 'Coût net calculé par Trajectoires France : le déficit augmenterait de 1,9 point de PIB environ avant effets sur l’activité.', source: { label: 'Trajectoires France, programme de La France insoumise', url: 'https://trajectoiresfrance.com/programmes/lfi/', date: '2026-12-07' } },
+      retirementAge: { value: -4, statement: 'Retour à 62 ans, puis 60 ans avec 40 annuités.', measure: 'Abroger les 64 ans' },
+      smicHike: { value: 13, statement: 'SMIC à 1 700 € net, contre 1 501,94 € aujourd’hui : +13 %.', measure: 'Smic à 1 700' },
+      taxWealth: { value: 2, statement: 'ISF, taxe de 2 % sur les très grandes fortunes, héritage maximal de 12 M€.', measure: 'Impôt sur le revenu à 14 tranches' },
+      educationInvestment: { value: 2, statement: 'Moins de 19 élèves par classe en moyenne, cantine gratuite, recrutements.', measure: 'Moins de 19 élèves' },
+      healthInvestment: { value: 2, statement: 'Recrutements à l’hôpital, fin de la tarification à l’activité, régulation de l’installation.', measure: 'Fin de la tarification' },
       prisonBuilding: { value: 0 },
     },
   },
   'raphael-glucksmann': {
-    notes: 'Investissement dans la réindustrialisation et la défense européenne, taxe Zucman, retour partiel sur la réforme des retraites.',
+    notes: 'Programme complet attendu fin janvier 2027. Trajectoires France simule les mesures déjà publiées, dont le plan écologique de 200 Md€ sur cinq ans, financé pour un quart par une contribution des hauts patrimoines.',
+    fiscalSigma: 1.5,
+    evaluation: { netBalance: 2.4, debt: 140.5, deficit: 8.6, url: 'https://trajectoiresfrance.com/programmes/place-publique/' },
     levers: {
-      fiscalImpulse: { value: 0.8, statement: 'Investissement dans la réindustrialisation et la défense européenne.', topic: 'Plateforme économique' },
-      retirementAge: { value: -1, statement: 'Retour partiel sur la réforme des retraites.' },
-      smicHike: { value: 3, statement: 'Hausse modérée du SMIC et des bas salaires.', topic: 'Plateforme économique' },
-      taxWealth: { value: 2, statement: 'Taxe Zucman sur les très hauts patrimoines.', topic: 'Plateforme économique' },
-      educationInvestment: { value: 1, statement: 'Effort sur l’école et la formation.' },
-      healthInvestment: { value: 1, statement: 'Renforcement de l’hôpital public.' },
+      fiscalImpulse: { value: 2.4, statement: 'Coût net calculé par Trajectoires France : le déficit augmenterait de 2,4 points de PIB environ avant effets sur l’activité.', source: { label: 'Trajectoires France, programme de Place publique', url: 'https://trajectoiresfrance.com/programmes/place-publique/', date: '2026-12-07' } },
+      retirementAge: { value: -2, statement: 'Abrogation de la réforme de 2023 et retour à 62 ans.', measure: 'Abroger la réforme de 2023' },
+      smicHike: { value: 6.5, statement: 'SMIC à 1 600 € net dans les deux ans, contre 1 501,94 € aujourd’hui : +6,5 %.', measure: 'Smic à 1 600' },
+      taxWealth: { value: 1, statement: 'Successions au-delà de 1,8 M€ plus taxées et contribution exceptionnelle des hauts patrimoines.', measure: 'Taxer davantage' },
+      educationInvestment: { value: 1.5, statement: 'Salaires relevés de 10 %, jusqu’à 25 % en milieu de carrière, classes allégées en primaire.', measure: 'Augmenter tous les enseignants' },
+      healthInvestment: { value: 0 },
       prisonBuilding: { value: 0 },
     },
   },
   'eric-zemmour': {
-    notes: 'Baisses d’impôts financées par des coupes dans les dépenses sociales et liées à l’immigration, programme pénitentiaire, maintien de l’âge de départ.',
+    notes: 'Son plan de 280 Md€ de baisse de dépenses, présenté après la simulation de Trajectoires France, n’y figure pas. Si toutes ces économies étaient réalisées, le déficit baisserait beaucoup plus que ce qui est affiché ici.',
+    fiscalSigma: 2,
+    evaluation: { netBalance: -0.6, debt: 141.9, deficit: 7.4, url: 'https://trajectoiresfrance.com/programmes/reconquete/', note: 'Simulation antérieure au plan de 280 Md€.' },
     levers: {
-      fiscalImpulse: { value: -0.3, statement: 'Baisses d’impôts financées par des coupes dans les dépenses sociales et liées à l’immigration.' },
-      retirementAge: { value: 0 },
-      smicHike: { value: 0 },
-      taxWealth: { value: 0 },
-      educationInvestment: { value: 0 },
-      healthInvestment: { value: -1, statement: 'Coupes assumées dans certaines dépenses de santé (AME notamment).' },
-      prisonBuilding: { value: 2, statement: 'Programme pénitentiaire massif.' },
-    },
-  },
-  'xavier-bertrand': {
-    notes: 'Droite sociale : baisse ciblée des charges, fermeté pénale et construction de prisons, sans remise en cause de la réforme des retraites.',
-    levers: {
-      fiscalImpulse: { value: -0.3, statement: 'Baisse ciblée des charges sur le travail.' },
+      fiscalImpulse: { value: -0.6, statement: '23 mesures simulées par Trajectoires France avant le plan à 280 Md€ : baisse du déficit de 0,6 point de PIB environ.', measure: 'Effet ' },
       retirementAge: { value: 0 },
       smicHike: { value: 0 },
       taxWealth: { value: 0 },
       educationInvestment: { value: 0 },
       healthInvestment: { value: 0 },
-      prisonBuilding: { value: 2, statement: 'Construction de prisons et fermeté pénale.' },
+      prisonBuilding: { value: 4, statement: '100 000 places annoncées en 24 mois. Le modèle en plafonne le nombre à 40 000, dont 16 000 livrées en 2032.', measure: 'Construction de places de prison' },
+    },
+  },
+  'xavier-bertrand': {
+    notes: 'Pas encore de programme pour 2027. Seul un effort modéré de redressement est supposé, d’après ses positions connues.',
+    fiscalSigma: 1.2,
+    levers: {
+      fiscalImpulse: { value: -0.3, statement: 'Aucun chiffrage d’ensemble : estimation de la rédaction, très incertaine.' },
+      retirementAge: { value: 0 },
+      smicHike: { value: 0 },
+      taxWealth: { value: 0 },
+      educationInvestment: { value: 0 },
+      healthInvestment: { value: 0 },
+      prisonBuilding: { value: 0 },
     },
   },
   'david-lisnard': {
-    notes: 'Réduction forte de la dépense publique et du nombre de fonctionnaires, décentralisation, allongement de l’activité, programme pénitentiaire.',
+    notes: 'Il annonce 200 Md€ d’économies par an en fin de mandat, sans liste publiée. Trajectoires France applique à tous la même règle : une économie non détaillée compte pour 20 %. Les baisses d’impôts, elles, sont précises : le déficit simulé augmente donc. Si les 200 Md€ étaient réalisés, le résultat s’inverserait.',
+    fiscalSigma: 2.8,
+    evaluation: { netBalance: 3.8, debt: 145.9, deficit: 10.3, url: 'https://trajectoiresfrance.com/programmes/nouvelle-energie/', note: 'Simulation antérieure au meeting de Lyon.' },
     levers: {
-      fiscalImpulse: { value: -1.2, statement: 'Réduction forte de la dépense publique et du nombre de fonctionnaires.' },
-      retirementAge: { value: 1, statement: 'Âge légal porté à 65 ans, annoncé sur BFMTV le 22 novembre 2026, avec un étage obligatoire de capitalisation.', topic: 'Retraites : 65 ans' },
+      fiscalImpulse: { value: 3.8, statement: '17 mesures lues par Trajectoires France, dont 4 chiffrées, avant le meeting de Lyon : le déficit augmenterait de 3,8 points de PIB, faute d’économies détaillées.', measure: 'Effet ' },
+      retirementAge: { value: 0.5, statement: '65 ans annoncés en novembre, puis liberté de choix selon la durée cotisée le 14 décembre : valeur intermédiaire retenue.', topic: 'Retraites : 65 ans' },
       smicHike: { value: 0 },
       taxWealth: { value: 0 },
-      educationInvestment: { value: -1, statement: 'Baisse des effectifs publics touchant aussi l’Éducation nationale.' },
-      healthInvestment: { value: -1, statement: 'Réduction des dépenses publiques incluant le périmètre de la santé.' },
-      prisonBuilding: { value: 2, statement: 'Programme pénitentiaire massif.' },
+      educationInvestment: { value: 0 },
+      healthInvestment: { value: 0 },
+      prisonBuilding: { value: 2, statement: '20 000 places supplémentaires.', measure: 'Places de prison supplémentaires' },
     },
   },
   'fabien-roussel': {
-    notes: 'Retraite à 60 ans, SMIC à 1 600 € net, nationalisations dans l’énergie, hausse des salaires publics, financés par la fiscalité du capital.',
+    notes: 'Programme publié le 30 novembre, sans chiffrage global. L’estimation tient compte des retraites à 60 ans, des soins remboursés à 100 % et des recrutements, en partie financés par des hausses d’impôts.',
+    fiscalSigma: 1.8,
     levers: {
-      fiscalImpulse: { value: 2, statement: 'Hausse des salaires publics, nationalisations dans l’énergie et services publics renforcés.', topic: 'Gauche du travail' },
-      retirementAge: { value: -4, statement: 'Retraite à 60 ans.', topic: 'Gauche du travail' },
-      smicHike: { value: 14, statement: 'SMIC porté à 1 600 € net.', topic: 'Gauche du travail' },
+      fiscalImpulse: { value: 3, statement: 'Aucun chiffrage d’ensemble : estimation de la rédaction, très incertaine.' },
+      retirementAge: { value: -4, statement: 'Retraite à 60 ans à taux plein.', measure: 'Retraite à 60 ans' },
+      smicHike: { value: 16, statement: 'SMIC à 2 200 € brut, contre 1 897,35 € aujourd’hui : +16 %.', measure: 'Smic à 2 200' },
       taxWealth: { value: 2, statement: 'Fiscalité du capital renforcée pour financer le programme.', topic: 'Gauche du travail' },
-      educationInvestment: { value: 2, statement: 'Recrutements dans l’Éducation nationale.' },
-      healthInvestment: { value: 2, statement: 'Plan hôpital et embauches de soignants.' },
+      educationInvestment: { value: 2, statement: '90 000 enseignants recrutés, 300 000 places dans le supérieur.', measure: 'Recrutement d’enseignants' },
+      healthInvestment: { value: 2, statement: '100 000 recrutements et soins remboursés à 100 % par la Sécurité sociale.', measure: 'Recrutements et prise en charge' },
       prisonBuilding: { value: 0 },
-    },
-    topics: { nuclearRelaunch: 'Gauche du travail', ecologyIntensity: 'Gauche du travail' },
-  },
-  'marine-tondelier': {
-    notes: 'Investissement climatique massif, abrogation de la réforme des retraites, ISF climatique, hausse du SMIC.',
-    levers: {
-      fiscalImpulse: { value: 1.5, statement: 'Investissement climatique massif.' },
-      retirementAge: { value: -2, statement: 'Abrogation de la réforme des retraites, retour à 62 ans.' },
-      smicHike: { value: 10, statement: 'Hausse du SMIC.' },
-      taxWealth: { value: 2, statement: 'ISF climatique.' },
-      educationInvestment: { value: 2, statement: 'Effort sur l’école.' },
-      healthInvestment: { value: 2, statement: 'Effort sur l’hôpital et la prévention.' },
-      prisonBuilding: { value: 0 },
-    },
-  },
-  'francois-ruffin': {
-    notes: 'Candidature retirée le 21 novembre 2026 ; projection conservée pour mémoire. Retraite à 60 ans pour les métiers pénibles, SMIC à 1 600 € net, protectionnisme et services publics de proximité.',
-    levers: {
-      fiscalImpulse: { value: 2, statement: 'Services publics de proximité et protectionnisme.', topic: 'Candidature populaire' },
-      retirementAge: { value: -4, statement: 'Retraite à 60 ans pour les métiers pénibles.' },
-      smicHike: { value: 14, statement: 'SMIC à 1 600 € net.', topic: 'Candidature populaire' },
-      taxWealth: { value: 2, statement: 'Hausse de la fiscalité du patrimoine.' },
-      educationInvestment: { value: 1, statement: 'Effort sur l’école.' },
-      healthInvestment: { value: 2, statement: 'Services publics de santé de proximité.' },
-      prisonBuilding: { value: 0 },
-    },
-  },
-  'olivier-faure': {
-    notes: 'Abrogation de la réforme des retraites, taxe Zucman, plan école et hôpital.',
-    levers: {
-      fiscalImpulse: { value: 1.2, statement: 'Plan école et hôpital.' },
-      retirementAge: { value: -2, statement: 'Abrogation de la réforme des retraites, retour à 62 ans.' },
-      smicHike: { value: 5, statement: 'Hausse du SMIC.' },
-      taxWealth: { value: 2, statement: 'Taxe Zucman.' },
-      educationInvestment: { value: 2, statement: 'Plan école.' },
-      healthInvestment: { value: 2, statement: 'Plan hôpital.' },
-      prisonBuilding: { value: 0 },
-    },
-  },
-  'segolene-royal': {
-    notes: 'Retour à 62 ans, écologie et démocratie participative, fiscalité du patrimoine renforcée de façon ciblée.',
-    levers: {
-      fiscalImpulse: { value: 0.8, statement: 'Écologie et services publics.', topic: 'Écologie et démocratie participative' },
-      retirementAge: { value: -2, statement: 'Retour à 62 ans.' },
-      smicHike: { value: 5, statement: 'Hausse du SMIC.' },
-      taxWealth: { value: 1, statement: 'Fiscalité du patrimoine renforcée de façon ciblée.' },
-      educationInvestment: { value: 1, statement: 'Effort sur l’école.' },
-      healthInvestment: { value: 1, statement: 'Effort sur la santé.' },
-      prisonBuilding: { value: 0 },
-    },
-    topics: { ecologyIntensity: 'Écologie et démocratie participative', institutionsReform: 'Écologie et démocratie participative' },
-  },
-  'jerome-guedj': {
-    notes: 'Protection sociale et grand âge, abrogation de la réforme des retraites, taxe Zucman.',
-    levers: {
-      fiscalImpulse: { value: 1, statement: 'Protection sociale et grand âge.' },
-      retirementAge: { value: -2, statement: 'Abrogation de la réforme des retraites.' },
-      smicHike: { value: 5, statement: 'Hausse du SMIC.' },
-      taxWealth: { value: 2, statement: 'Taxe Zucman.' },
-      educationInvestment: { value: 1, statement: 'Effort sur l’école.' },
-      healthInvestment: { value: 2, statement: 'Grand âge et hôpital.' },
-      prisonBuilding: { value: 0 },
-    },
-  },
-  'emmanuel-maurel': {
-    notes: 'Souverainisme de gauche : réindustrialisation publique, retraite à 60 ans, hausse du SMIC, désobéissance aux règles budgétaires européennes.',
-    levers: {
-      fiscalImpulse: { value: 1.5, statement: 'Réindustrialisation publique et désobéissance aux règles budgétaires européennes.', topic: 'Souverainisme de gauche' },
-      retirementAge: { value: -4, statement: 'Retraite à 60 ans.' },
-      smicHike: { value: 10, statement: 'Hausse du SMIC.' },
-      taxWealth: { value: 2, statement: 'Fiscalité du capital renforcée.' },
-      educationInvestment: { value: 1, statement: 'Effort sur l’école.' },
-      healthInvestment: { value: 2, statement: 'Effort sur l’hôpital.' },
-      prisonBuilding: { value: 0 },
-    },
-    topics: { europeExit: 'Souverainisme de gauche' },
-  },
-  'bernard-cazeneuve': {
-    notes: 'Social-démocratie de gouvernement : sérieux budgétaire, autorité de l’État, effort mesuré sur l’école et la santé.',
-    levers: {
-      fiscalImpulse: { value: 0, statement: 'Sérieux budgétaire : mesures nouvelles financées.', topic: 'Social-démocratie d’ordre' },
-      retirementAge: { value: 0 },
-      smicHike: { value: 0 },
-      taxWealth: { value: 1, statement: 'Contribution ciblée des plus aisés.' },
-      educationInvestment: { value: 1, statement: 'Effort mesuré sur l’école.' },
-      healthInvestment: { value: 1, statement: 'Effort mesuré sur la santé.' },
-      prisonBuilding: { value: 1, statement: 'Autorité de l’État et poursuite du plan de places de prison.', topic: 'Social-démocratie d’ordre' },
-    },
-    topics: { justiceRepressive: 'Social-démocratie d’ordre' },
-  },
-  'karim-bouamrane': {
-    notes: 'Égalité territoriale, sécurité du quotidien et investissement dans les quartiers, financés par une fiscalité ciblée.',
-    levers: {
-      fiscalImpulse: { value: 0.5, statement: 'Investissement dans les quartiers et l’égalité territoriale.' },
-      retirementAge: { value: -1, statement: 'Retour partiel sur la réforme des retraites.' },
-      smicHike: { value: 3, statement: 'Hausse modérée du SMIC.' },
-      taxWealth: { value: 1, statement: 'Fiscalité ciblée sur les plus aisés.' },
-      educationInvestment: { value: 1, statement: 'Effort sur l’école dans les quartiers.' },
-      healthInvestment: { value: 1, statement: 'Effort sur la santé de proximité.' },
-      prisonBuilding: { value: 1, statement: 'Sécurité du quotidien, poursuite du plan de places.' },
     },
   },
   'delphine-batho': {
-    notes: 'Écologie de rupture : sortie du nucléaire, sobriété, fiscalité écologique et patrimoniale.',
+    notes: 'Ses priorités sont publiées presque sans chiffrage. Aucune position trouvée sur l’âge de la retraite ou le SMIC : ces leviers restent neutres.',
+    fiscalSigma: 1.2,
     levers: {
-      fiscalImpulse: { value: 1, statement: 'Sobriété et investissement dans la transition.', topic: 'Écologie de gouvernement' },
-      retirementAge: { value: -2, statement: 'Retour à 62 ans.' },
-      smicHike: { value: 5, statement: 'Hausse du SMIC.' },
-      taxWealth: { value: 2, statement: 'Fiscalité écologique et patrimoniale.', topic: 'Écologie de gouvernement' },
-      educationInvestment: { value: 1, statement: 'Effort sur l’école.' },
-      healthInvestment: { value: 1, statement: 'Effort sur la santé environnementale.' },
+      fiscalImpulse: { value: 0.5, statement: 'Aucun chiffrage d’ensemble : estimation de la rédaction, très incertaine.' },
+      retirementAge: { value: 0 },
+      smicHike: { value: 0 },
+      taxWealth: { value: 1, statement: 'Fiscalité écologique et patrimoniale.', topic: 'Écologie de gouvernement' },
+      educationInvestment: { value: 0 },
+      healthInvestment: { value: 1, statement: 'Régulation de l’installation des médecins et création de centres de santé.', measure: 'Réguler l’installation' },
       prisonBuilding: { value: 0 },
     },
-    topics: { ecologyIntensity: 'Écologie de gouvernement', nuclearRelaunch: 'Écologie de gouvernement' },
   },
   'nathalie-arthaud': {
-    notes: 'Programme de rupture : interdiction des licenciements, SMIC à 2 000 €, expropriation des banques ; hors du cadre des chiffrages classiques.',
+    notes: 'Elle présente des revendications et non un programme de gouvernement : la projection donne seulement un ordre de grandeur. Aucun âge de retraite trouvé.',
+    fiscalSigma: 2.5,
     levers: {
-      fiscalImpulse: { value: 3, statement: 'Interdiction des licenciements, hausse générale des salaires, expropriation des banques ; hors du cadre des chiffrages classiques.', topic: 'Programme social radical' },
-      retirementAge: { value: -4, statement: 'Retraite à 60 ans.', topic: 'Programme social radical' },
-      smicHike: { value: 25, statement: 'SMIC à 2 000 €.', topic: 'Programme social radical' },
-      taxWealth: { value: 2, statement: 'Prise sur les profits et le capital.', topic: 'Programme social radical' },
-      educationInvestment: { value: 1, statement: 'Embauches dans les services publics.' },
-      healthInvestment: { value: 2, statement: 'Embauches massives à l’hôpital.' },
+      fiscalImpulse: { value: 4, statement: 'Aucun chiffrage d’ensemble : estimation de la rédaction, très incertaine.' },
+      retirementAge: { value: 0 },
+      smicHike: { value: 46, statement: 'Salaire minimum de 2 200 € net, contre 1 501,94 € aujourd’hui : +46 %.', measure: 'Salaire minimum, augmentation' },
+      taxWealth: { value: 2, statement: 'Hausses de salaires prises sur les profits et le capital.', topic: 'Programme social radical' },
+      educationInvestment: { value: 0 },
+      healthInvestment: { value: 0 },
       prisonBuilding: { value: 0 },
     },
   },
   'nicolas-dupont-aignan': {
-    notes: 'Souverainisme : sortie des traités européens contraignants, retour à 62 ans, baisse des impôts et fermeté pénale.',
+    notes: 'Son parti affiche 140 Md€ d’économies et de recettes, 90 Md€ de dépenses et de baisses d’impôts. Une partie des économies repose sur la sortie de l’Union européenne et la lutte contre la fraude, au rendement incertain.',
+    fiscalSigma: 1.8,
     levers: {
-      fiscalImpulse: { value: 0.8, statement: 'Baisse des impôts et sortie des traités contraignants.', topic: 'Souverainisme gaulliste' },
-      retirementAge: { value: -2, statement: 'Retour à 62 ans.' },
-      smicHike: { value: 0 },
-      taxWealth: { value: 0 },
-      educationInvestment: { value: 0 },
-      healthInvestment: { value: 1, statement: 'Effort sur l’hôpital.' },
-      prisonBuilding: { value: 2, statement: 'Fermeté pénale et construction de prisons.' },
-    },
-    topics: { europeExit: 'Souverainisme gaulliste', institutionsReform: 'Souverainisme gaulliste' },
-  },
-  'florian-philippot': {
-    notes: 'Frexit et sortie de l’euro, retour à 62 ans, baisse de la TVA sur l’énergie.',
-    levers: {
-      fiscalImpulse: { value: 1, statement: 'Baisse de la TVA sur l’énergie, hors cadre budgétaire européen.', topic: 'Frexit' },
-      retirementAge: { value: -2, statement: 'Retour à 62 ans.' },
-      smicHike: { value: 0 },
-      taxWealth: { value: 0 },
-      educationInvestment: { value: 0 },
-      healthInvestment: { value: 1, statement: 'Effort sur l’hôpital.' },
-      prisonBuilding: { value: 1, statement: 'Poursuite du plan de places.' },
-    },
-    topics: { europeExit: 'Frexit' },
-  },
-  'francois-asselineau': {
-    notes: 'Sortie de l’UE, de l’euro et de l’OTAN par l’article 50, renationalisations, retour à 62 ans.',
-    levers: {
-      fiscalImpulse: { value: 0.5, statement: 'Renationalisations et sortie du cadre budgétaire européen.', topic: 'Sortie de l’UE, de l’euro et de l’OTAN' },
-      retirementAge: { value: -2, statement: 'Retour à 62 ans.' },
-      smicHike: { value: 5, statement: 'Hausse du SMIC.' },
-      taxWealth: { value: 0 },
-      educationInvestment: { value: 0 },
-      healthInvestment: { value: 1, statement: 'Effort sur l’hôpital.' },
-      prisonBuilding: { value: 1, statement: 'Poursuite du plan de places.' },
-    },
-    topics: { europeExit: 'Sortie de l’UE, de l’euro et de l’OTAN' },
-  },
-  'dominique-de-villepin': {
-    notes: 'Gaullisme social et pro-européen : sérieux budgétaire, contribution accrue des plus aisés, priorité à l’école et à la diplomatie.',
-    levers: {
-      fiscalImpulse: { value: -0.3, statement: 'Première mesure annoncée le 20 novembre 2026 : « mettre de l’ordre dans les comptes publics » par une trajectoire pluriannuelle, sans chiffrage publié.', topic: 'Comptes publics et retraites' },
-      retirementAge: { value: 0, statement: 'Pas de nouvelle réforme des retraites imposée par un seul camp.', topic: 'Comptes publics et retraites' },
-      smicHike: { value: 0 },
-      taxWealth: { value: 1, statement: 'Contribution accrue des plus aisés.' },
-      educationInvestment: { value: 1, statement: 'Priorité à l’école.', topic: 'La France humaniste' },
-      healthInvestment: { value: 0 },
-      prisonBuilding: { value: 1, statement: 'Poursuite du plan de places.' },
-    },
-  },
-  // 2026-11-23: candidates whose programme is not yet published. Levers stay neutral unless a sourced
-  // statement exists; quiz levers default to 0 (position not established).
-  'teddy-riner': {
-    notes: 'Programme non publié. Seules indications : réforme des retraites tenant compte de la démographie et de la pénibilité, répartition conservée avec « une part de capitalisation », inquiétude sur la dette. Leviers neutres faute de mesures chiffrées.',
-    levers: {
-      fiscalImpulse: { value: -0.2, statement: 'Insiste sur le poids de la dette dans sa vidéo d’annonce, sans mesure chiffrée.', topic: 'Dette et déclin' },
-      retirementAge: { value: 0, statement: 'Réforme tenant compte de la démographie et de la pénibilité, sans âge cible annoncé.', topic: 'Retraites' },
+      fiscalImpulse: { value: 1.6, statement: 'Aucun chiffrage d’ensemble : estimation de la rédaction, très incertaine.' },
+      retirementAge: { value: -1.25, statement: 'Âge légal de 62 ans et 9 mois dans le projet du parti.', topic: 'Retraites' },
       smicHike: { value: 0 },
       taxWealth: { value: 0 },
       educationInvestment: { value: 0 },
@@ -317,34 +183,63 @@ export const candidatePolicyLeverDetails = {
       prisonBuilding: { value: 0 },
     },
   },
-  'francois-hollande': {
-    notes: 'Non déclaré : leviers tirés de son bilan et de ses prises de position récentes (critique du programme économique de LFI, attachement à la trajectoire européenne). Hypothèse social-démocrate modérée, à réviser s’il se présente.',
+  'florian-philippot': {
+    notes: 'Le projet affiche un équilibre fondé en partie sur 3 % de croissance et sur les droits de douane. Ces recettes ne sont pas reprises ici.',
+    fiscalSigma: 1.8,
     levers: {
-      fiscalImpulse: { value: 0.3, statement: 'Hypothèse : relance modérée compatible avec les règles européennes ; il juge le programme de LFI porteur d’un « incident de crédit ».', topic: 'Programme de Mélenchon' },
-      retirementAge: { value: 0 },
-      smicHike: { value: 0 },
-      taxWealth: { value: 1, statement: 'Hypothèse : contribution accrue des très hauts patrimoines, dans la ligne de la gauche sociale-démocrate.' },
-      educationInvestment: { value: 1, statement: 'Hypothèse fondée sur son bilan (60 000 postes promis dans l’Éducation en 2012).' },
-      healthInvestment: { value: 1 },
-      prisonBuilding: { value: 1 },
-    },
-  },
-  'natacha-polony': {
-    notes: 'Programme non publié : candidature centrée sur la production en France et la souveraineté. Leviers neutres faute de mesures chiffrées.',
-    levers: {
-      fiscalImpulse: { value: 0 },
+      fiscalImpulse: { value: 1.8, statement: 'Aucun chiffrage d’ensemble : estimation de la rédaction, très incertaine.', measure: 'Recettes supplémentaires visées' },
       retirementAge: { value: 0 },
       smicHike: { value: 0 },
       taxWealth: { value: 0 },
       educationInvestment: { value: 0 },
       healthInvestment: { value: 0 },
+      prisonBuilding: { value: 0 },
+    },
+  },
+  'francois-asselineau': {
+    notes: 'Le programme de 2027 n’est pas publié. Les mesures viennent d’un site tiers et peuvent dater de 2022.',
+    fiscalSigma: 1.8,
+    levers: {
+      fiscalImpulse: { value: 1.3, statement: 'Aucun chiffrage d’ensemble : estimation de la rédaction, très incertaine.' },
+      retirementAge: { value: 0 },
+      smicHike: { value: 15, statement: 'Hausse de 24 % du SMIC brut sur le quinquennat, soit environ 15 % après inflation.', measure: 'Hausse du SMIC brut' },
+      taxWealth: { value: 0 },
+      educationInvestment: { value: 0 },
+      healthInvestment: { value: 0 },
+      prisonBuilding: { value: 0 },
+    },
+  },
+  'dominique-de-villepin': {
+    notes: 'Il vise un déficit de 3 % du PIB en fin de quinquennat, sans détailler les économies. L’âge de la retraite serait tranché par référendum en 2028.',
+    fiscalSigma: 1.3,
+    levers: {
+      fiscalImpulse: { value: -0.5, statement: 'Retour à 3 % de déficit annoncé sans mesures détaillées : une petite partie seulement est retenue par la rédaction.', measure: 'Retour du déficit public' },
+      retirementAge: { value: 0, statement: 'Âge renvoyé à un référendum prévu en avril 2028.', measure: 'Référendum sur les retraites' },
+      smicHike: { value: 0 },
+      taxWealth: { value: 0 },
+      educationInvestment: { value: 1, statement: 'Métiers pédagogiques revalorisés d’au moins 10 %.', measure: 'Revalorisation des métiers' },
+      healthInvestment: { value: 0 },
+      prisonBuilding: { value: 0 },
+    },
+  },
+  'natacha-polony': {
+    notes: 'Elle transfère des cotisations vers une CSG élargie, mesure présentée comme neutre. Le chiffrage complet est annoncé pour janvier 2027.',
+    fiscalSigma: 1.3,
+    levers: {
+      fiscalImpulse: { value: 0, statement: 'Transfert de cotisations vers la CSG présenté comme neutre pour les comptes publics ; aucun chiffrage d’ensemble.', measure: 'Transfert de cotisations' },
+      retirementAge: { value: 0 },
+      smicHike: { value: 0 },
+      taxWealth: { value: 0 },
+      educationInvestment: { value: 1.5, statement: 'Écoles normales rétablies et professeurs revalorisés d’au moins 20 %.', measure: 'Retour des écoles normales' },
+      healthInvestment: { value: 1, statement: 'Service territorial de 20 000 médecins et 4 000 places de formation de plus par an.', measure: 'Service territorial des médecins' },
       prisonBuilding: { value: 0 },
     },
   },
   'olivier-becht': {
-    notes: 'Programme non publié : démarche de refondation présentée comme transpartisane. Leviers neutres faute de mesures chiffrées.',
+    notes: 'Mesures lues sur un site tiers, sans chiffrage d’ensemble : le programme est supposé neutre pour les comptes publics.',
+    fiscalSigma: 1.3,
     levers: {
-      fiscalImpulse: { value: 0 },
+      fiscalImpulse: { value: 0, statement: 'Aucun chiffrage d’ensemble publié : effet supposé neutre.' },
       retirementAge: { value: 0 },
       smicHike: { value: 0 },
       taxWealth: { value: 0 },
@@ -354,9 +249,36 @@ export const candidatePolicyLeverDetails = {
     },
   },
   'gilles-platret': {
-    notes: 'Mesures connues : abrogation des 35 heures et rétablissement des frontières nationales. Pas de chiffrage budgétaire publié.',
+    notes: 'Il veut ramener la dette sous 100 % du PIB, sans publier de mesures chiffrées. La fin des 35 heures n’est pas simulée.',
+    fiscalSigma: 1.3,
     levers: {
-      fiscalImpulse: { value: -0.3, statement: 'Ligne de droite libérale (fin des 35 heures), sans chiffrage publié.', topic: 'Travail et frontières' },
+      fiscalImpulse: { value: -0.3, statement: 'Objectif de réduction de la dette sans mesures détaillées : une petite partie seulement est retenue.', measure: 'Réduction de la dette' },
+      retirementAge: { value: 0 },
+      smicHike: { value: 0 },
+      taxWealth: { value: 0 },
+      educationInvestment: { value: 0 },
+      healthInvestment: { value: 0 },
+      prisonBuilding: { value: 0 },
+    },
+  },
+  'francois-hollande': {
+    notes: 'Il n’a pas annoncé sa candidature ni publié de programme : la projection suit donc presque la tendance.',
+    fiscalSigma: 1.2,
+    levers: {
+      fiscalImpulse: { value: 0, statement: 'Aucun programme publié : effet supposé neutre.' },
+      retirementAge: { value: 0 },
+      smicHike: { value: 0 },
+      taxWealth: { value: 0 },
+      educationInvestment: { value: 0 },
+      healthInvestment: { value: 0 },
+      prisonBuilding: { value: 0 },
+    },
+  },
+  'teddy-riner': {
+    notes: 'Programme détaillé non présenté au 22 décembre 2026 : la projection suit presque la tendance.',
+    fiscalSigma: 1.2,
+    levers: {
+      fiscalImpulse: { value: 0, statement: 'Priorités non chiffrées : effet supposé neutre.' },
       retirementAge: { value: 0 },
       smicHike: { value: 0 },
       taxWealth: { value: 0 },
@@ -367,8 +289,19 @@ export const candidatePolicyLeverDetails = {
   },
 }
 
+// Situation without any new measure, in the same simulator.
+export const trajectoiresFranceReference = { debt: 139.8, deficit: 7.6, url: 'https://trajectoiresfrance.com/methodologie/' }
+
 function stance(candidateId, questionId) {
   return candidateStances[candidateId]?.[questionId] ?? 0
+}
+
+export function europeLever(position) {
+  return position <= -2 ? 2 : position === -1 ? 0.5 : 0
+}
+
+export function institutionsLever(proportionnelle, ric) {
+  return Math.max(0, Math.round((proportionnelle + ric) / 2))
 }
 
 export function getCandidatePolicyLevers(candidateId) {
@@ -377,10 +310,6 @@ export function getCandidatePolicyLevers(candidateId) {
     return null
   }
   const editorial = Object.fromEntries(Object.entries(details.levers).map(([lever, entry]) => [lever, entry.value]))
-
-  const proportionnelle = stance(candidateId, 'proportionnelle')
-  const ric = stance(candidateId, 'ric')
-  const europe = stance(candidateId, 'europe')
 
   return {
     values: {
@@ -395,10 +324,12 @@ export function getCandidatePolicyLevers(candidateId) {
       justiceRepressive: stance(candidateId, 'justice'),
       ecologyIntensity: stance(candidateId, 'ecologie'),
       nuclearRelaunch: stance(candidateId, 'nucleaire'),
-      institutionsReform: Math.max(0, Math.round((proportionnelle + ric) / 2)),
-      europeExit: europe <= -2 ? 2 : europe === -1 ? 1 : 0,
+      institutionsReform: institutionsLever(stance(candidateId, 'proportionnelle'), stance(candidateId, 'ric')),
+      europeExit: europeLever(stance(candidateId, 'europe')),
     },
     notes: details.notes,
+    fiscalSigma: details.fiscalSigma,
+    evaluation: details.evaluation ?? null,
   }
 }
 

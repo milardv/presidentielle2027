@@ -1,3 +1,5 @@
+import { lePenCassationArticle } from './lePenCassationArticle.js'
+import { noelCandidaturesArticle } from './noelCandidaturesArticle.js'
 import { budget2027Article } from './budget2027Article.js'
 import { sondagesLisnardDecembreArticle } from './sondagesLisnardDecembreArticle.js'
 import { canonFrancaisVannesArticle } from './canonFrancaisVannesArticle.js'
@@ -11,6 +13,8 @@ import { primaireDroiteCentreDatesArticle } from './primaireDroiteCentreDatesArt
 import { semaineRecompositionArticle } from './semaineRecompositionArticle.js'
 
 export const actuArticles = [
+noelCandidaturesArticle,
+lePenCassationArticle,
 canonFrancaisVannesArticle,
 sondagesLisnardDecembreArticle,
 gaucheWeekendMeetingsArticle,

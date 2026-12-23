@@ -122,10 +122,10 @@ export default function CandidateVideos() {
               <Video className="h-[28px] w-[28px]" />
             </div>
             <h2 className="mt-5 text-2xl font-black tracking-tight text-slate-950 dark:text-white">
-              Aucune vidéo importée pour le moment
+              Aucune vidéo pour le moment
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-              Lance la synchronisation YouTube pour alimenter cette page avec les vidéos récentes du candidat.
+              Aucune vidéo récente vérifiée pour cette candidature. Les autres prises de parole figurent sur la fiche.
             </p>
           </section>
         ) : null}

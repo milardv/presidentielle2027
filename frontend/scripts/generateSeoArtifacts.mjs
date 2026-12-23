@@ -4,8 +4,10 @@ import { accentizeFrenchCopy } from '../src/seo/frenchCopy.js'
 import { SITE_FAVICON_PATH, SITE_URL, seoPages } from '../src/seo/seoPagesData.js'
 import { CANDIDATE_DATA_LAST_UPDATED } from '../src/data/candidates2027.js'
 import { candidateFuturePath, candidateProfilePath } from '../src/seo/candidateSeo.js'
+import { SIDE_EFFECTS_UPDATED_AT } from '../src/data/sideEffects.js'
+import { SPONSORSHIP_UPDATED_AT } from '../src/data/sponsorships.js'
 import { FUTURE_MODEL_UPDATED_AT } from '../src/data/futureIndicators.js'
-import { knowledgeRouteSeo, pollsRouteSeo, presidentRouteSeo, quizRouteSeo, sourcesRouteSeo } from '../src/seo/appRoutesSeo.js'
+import { knowledgeRouteSeo, pollsRouteSeo, presidentRouteSeo, quizRouteSeo, sideEffectsRouteSeo, sourcesRouteSeo, sponsorshipsRouteSeo } from '../src/seo/appRoutesSeo.js'
 import { QUIZ_UPDATED_AT } from '../src/data/quizData.js'
 import { actuArticles } from '../src/data/actuArticles.js'
 import {
@@ -329,6 +331,8 @@ async function generateSitemap() {
     { path: quizRouteSeo.path, changefreq: 'monthly', priority: '0.9', lastmod: QUIZ_UPDATED_AT },
     { path: knowledgeRouteSeo.path, changefreq: 'monthly', priority: '0.8', lastmod: '2026-10-07' },
     { path: presidentRouteSeo.path, changefreq: 'monthly', priority: '0.8', lastmod: '2026-11-29' },
+    { path: sideEffectsRouteSeo.path, changefreq: 'monthly', priority: '0.9', lastmod: SIDE_EFFECTS_UPDATED_AT },
+    { path: sponsorshipsRouteSeo.path, changefreq: 'weekly', priority: '0.9', lastmod: SPONSORSHIP_UPDATED_AT },
     { path: sourcesRouteSeo.path, changefreq: 'monthly', priority: '0.5', lastmod: CANDIDATE_DATA_LAST_UPDATED },
     ...seoPages.map((page) => ({
       path: `/${page.slug}/`,

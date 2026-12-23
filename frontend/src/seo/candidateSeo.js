@@ -32,8 +32,8 @@ export function candidateFuturePath(candidate) {
 
 export function buildCandidateFutureSeo(candidate) {
   return {
-    title: `${candidate.name} : la France dans 5 ans si son programme est appliqué (projection 2032)`,
-    description: `Chômage, dette, pauvreté, émissions, espérance de vie… 16 indicateurs projetés en 2032 si le programme de ${candidate.name} (${candidate.party}) est appliqué à la lettre, avec intervalle de confiance et méthode de calcul détaillée.`,
+    title: `${candidate.name} : la France en 2032 si son programme est appliqué`,
+    description: `Chômage, dette, déficit, pauvreté, émissions : 16 indicateurs simulés année par année jusqu’en 2032 avec le programme de ${candidate.name}, fourchettes, sources et méthode de calcul.`,
     keywords: [
       `${candidate.name} programme`,
       `${candidate.name} bilan 2032`,
