@@ -92,7 +92,7 @@ export function PollAverageSection({ average, qualification, candidatesById }: P
             )
           })}
         </ul>
-        <p className="poll-average-caption">Fréquence de qualification dans {whole.format(POLL_AVERAGE_RULES.draws)} premiers tours simulés. Ce n’est pas une prévision du 18 avril : la campagne peut tout changer.</p>
+        <p className="poll-average-caption">Fréquence de qualification dans {whole.format(POLL_AVERAGE_RULES.draws)} premiers tours simulés. Ce n’est pas une prévision du 11 avril : la campagne peut tout changer.</p>
         <MethodDisclosure title="Comment ces chances sont calculées" formula="score simulé = moyenne + aléa normal, d’écart-type √(erreur d’échantillon² + erreur des sondages²)">
           <p>
             L’erreur d’échantillon vient du nombre d’interviews. L’erreur des sondages (biais commun, électeurs indécis) est une hypothèse de la rédaction : environ 2,5 points pour un candidat à 30 %,

@@ -4,7 +4,7 @@ export const SITE_LOGO_PATH = '/site-logo.svg'
 export const SITE_FAVICON_PATH = '/favicon.svg'
 export const SITE_SOCIAL_IMAGE_PATH = '/site-social-card.svg'
 
-const LAST_EDITORIAL_UPDATE = '2026-12-23'
+const LAST_EDITORIAL_UPDATE = '2026-12-28'
 
 function candidatePage({
   slug,
@@ -46,14 +46,14 @@ export const seoPages = [
     slug: 'presidentielle-2027',
     title: 'Présidentielle 2027 : candidats, sondages, dates et intentions de vote',
     description:
-      'Présidentielle 2027 : dates officielles (18 avril et 2 mai 2027), candidats déclarés, résultats des primaires, sondages et règles utiles pour suivre la campagne.',
+      'Présidentielle 2027 : dates officielles (11 et 25 avril 2027), candidats déclarés, résultats des primaires, sondages et règles utiles pour suivre la campagne.',
     heroEyebrow: 'Guide 2027',
     heroTitle: 'Présidentielle 2027 : ce qu’il faut savoir fin 2026',
     heroIntro:
-      'Les dates sont fixées : premier tour le 18 avril 2027, second tour le 2 mai. Une vingtaine de candidatures sont déjà déclarées, de Marine Le Pen à Jean-Luc Mélenchon en passant par Édouard Philippe, Gabriel Attal et Bruno Retailleau, tandis que la gauche social-démocrate a désigné Raphaël Glucksmann le 11 octobre.',
+      'Les dates sont fixées : premier tour le 11 avril 2027, second tour le 25 avril, une semaine plus tôt que prévu. Une vingtaine de candidatures sont déjà déclarées, de Marine Le Pen à Jean-Luc Mélenchon en passant par Édouard Philippe, Gabriel Attal et Bruno Retailleau, tandis que la gauche social-démocrate a désigné Raphaël Glucksmann le 11 octobre.',
     queries: ['présidentielle 2027', 'élection présidentielle 2027', 'qui sera président en 2027', 'qui sera candidat 2027'],
     summary: [
-      'Le décret du 1er juillet 2026 a fixé le premier tour au 18 avril 2027 et le second au 2 mai 2027.',
+      'L’Élysée a avancé le scrutin d’une semaine le 23 décembre 2026 : premier tour le 11 avril 2027, second tour le 25 avril.',
       'Les candidatures déclarées et les investitures restent distinctes de la liste officielle, qui dépendra notamment des parrainages.',
       'Le mandat d’Emmanuel Macron s’achève le 13 mai 2027 et il ne peut pas se représenter.',
     ],
@@ -62,7 +62,7 @@ export const seoPages = [
       {
         title: 'Ce que l’on sait déjà sur 2027',
         paragraphs: [
-          'Le calendrier est officiel depuis le Conseil des ministres du 1er juillet 2026 : les Français voteront les dimanches 18 avril et 2 mai 2027. Le paysage est exceptionnellement fragmenté, avec une trentaine de prétendants identifiés, bien au-delà des douze candidats de 2022.',
+          'Le calendrier a changé le 23 décembre 2026 : les Français voteront les dimanches 11 et 25 avril 2027, et non les 18 avril et 2 mai annoncés en juillet. Le paysage est exceptionnellement fragmenté, avec une trentaine de prétendants identifiés, bien au-delà des douze candidats de 2022.',
           'Plusieurs blocs sont désormais lisibles. À l’extrême droite, Marine Le Pen, redevenue éligible après l’arrêt d’appel du 7 juillet 2026, forme un ticket avec Jordan Bardella, et Éric Zemmour est candidat. Au centre et à droite, Édouard Philippe, Gabriel Attal, Bruno Retailleau, David Lisnard et Dominique de Villepin se disputent un même espace, et Xavier Bertrand doit s’exprimer en janvier. À gauche, Jean-Luc Mélenchon a reçu le soutien des Écologistes le 13 décembre, Raphaël Glucksmann, vainqueur de la primaire « Choisir 2027 », ceux de Karim Bouamrane et de Bernard Cazeneuve ; Fabien Roussel maintient sa candidature.',
         ],
       },
@@ -77,7 +77,7 @@ export const seoPages = [
         title: 'Les prochaines étapes du calendrier',
         paragraphs: [
           'Octobre 2026 : Raphaël Glucksmann remporte la primaire « Choisir 2027 » du PS, de Place publique et de la GRS. Décembre 2026 : les Écologistes approuvent à 67 % l’accord avec La France insoumise et Marine Tondelier retire sa candidature le 13 décembre. Janvier 2027 : décisions attendues de Xavier Bertrand et de François Hollande.',
-          'Début 2027 : décret de convocation des électeurs, collecte des parrainages, puis publication de la liste officielle des candidats par le Conseil constitutionnel. Avril 2027 : campagne officielle, premier tour le 18 avril, second tour le 2 mai. Le nouveau président entre en fonction au plus tard le 13 mai 2027.',
+          'Fin janvier 2027 : décret de convocation des électeurs. Jusqu’au 5 mars : collecte des parrainages, puis publication de la liste officielle des candidats par le Conseil constitutionnel. Avril 2027 : campagne officielle, premier tour le 11 avril, second tour le 25 avril. Le nouveau président entre en fonction au plus tard le 13 mai 2027.',
         ],
       },
     ],
@@ -85,7 +85,7 @@ export const seoPages = [
       {
         question: 'Quand a lieu la présidentielle 2027 ?',
         answer:
-          'Le premier tour se tient le dimanche 18 avril 2027 et le second tour le dimanche 2 mai 2027, selon le décret adopté en Conseil des ministres le 1er juillet 2026.',
+          'Le premier tour se tient le dimanche 11 avril 2027 et le second tour le dimanche 25 avril 2027. L’Élysée a annoncé ces dates le 23 décembre 2026 ; elles remplacent les 18 avril et 2 mai.',
       },
       {
         question: 'Qui est déjà candidat à la présidentielle 2027 ?',
@@ -206,7 +206,7 @@ export const seoPages = [
     heroEyebrow: 'Candidats',
     heroTitle: 'Candidats présidentielle 2027 : la liste complète et à jour',
     heroIntro:
-      'Plus de vingt personnalités sont officiellement candidates à l’élection des 18 avril et 2 mai 2027, Raphaël Glucksmann a été désigné par la primaire sociale-démocrate « Choisir 2027 », et quelques prétendants cherchent encore leurs parrainages. Le tableau ci-dessous distingue les candidatures déclarées, conditionnelles et abandonnées.',
+      'Plus de vingt personnalités sont officiellement candidates à l’élection des 11 et 25 avril 2027, Raphaël Glucksmann a été désigné par la primaire sociale-démocrate « Choisir 2027 », et quelques prétendants cherchent encore leurs parrainages. Le tableau ci-dessous distingue les candidatures déclarées, conditionnelles et abandonnées.',
     queries: [
       'candidats présidentielle 2027',
       'liste des candidats à la présidentielle 2027',
@@ -248,7 +248,7 @@ export const seoPages = [
       {
         question: 'Combien de candidats à la présidentielle 2027 ?',
         answer:
-          'Au 23 décembre 2026, les candidatures déclarées restent multiples malgré plusieurs retraits à gauche. La liste définitive, fixée par le Conseil constitutionnel courant mars 2027 après vérification des 500 parrainages, sera nettement plus courte : douze candidats en 2022, seize au maximum en 2002.',
+          'Au 28 décembre 2026, les candidatures déclarées restent multiples malgré plusieurs retraits à gauche. La liste définitive, fixée par le Conseil constitutionnel courant mars 2027 après vérification des 500 parrainages, sera nettement plus courte : douze candidats en 2022, seize au maximum en 2002.',
       },
       {
         question: 'Marine Le Pen est-elle candidate en 2027 ?',
@@ -276,37 +276,37 @@ export const seoPages = [
     slug: 'quand-aura-lieu-la-presidentielle-2027',
     title: 'Quand aura lieu la présidentielle 2027 ? Dates officielles des deux tours',
     description:
-      'Présidentielle 2027 : premier tour le dimanche 18 avril 2027, second tour le dimanche 2 mai 2027. Dates fixées par décret le 1er juillet 2026, calendrier des parrainages et fin du mandat Macron.',
+      'Présidentielle 2027 : premier tour le dimanche 11 avril 2027, second tour le dimanche 25 avril 2027. Scrutin avancé d’une semaine le 23 décembre 2026, calendrier des parrainages et fin du mandat Macron.',
     heroEyebrow: 'Calendrier',
     heroTitle: 'Quand aura lieu la présidentielle 2027 ?',
     heroIntro:
-      'La réponse est officielle depuis le 1er juillet 2026 : le premier tour de l’élection présidentielle se tiendra le dimanche 18 avril 2027 et le second tour le dimanche 2 mai 2027. Le mandat d’Emmanuel Macron s’achève le 13 mai 2027 à minuit.',
+      'Le premier tour de l’élection présidentielle se tiendra le dimanche 11 avril 2027 et le second tour le dimanche 25 avril 2027. L’Élysée a avancé le scrutin d’une semaine le 23 décembre 2026. Le mandat d’Emmanuel Macron s’achève le 13 mai 2027 à minuit.',
     queries: ['quand aura lieu la présidentielle 2027', 'date élections présidentielles 2027', 'date présidentielle 2027 premier tour'],
     summary: [
-      'Premier tour : dimanche 18 avril 2027.',
-      'Second tour : dimanche 2 mai 2027, quatorze jours plus tard.',
-      'Dates fixées par décret en Conseil des ministres le 1er juillet 2026 ; fin du mandat le 13 mai 2027.',
+      'Premier tour : dimanche 11 avril 2027.',
+      'Second tour : dimanche 25 avril 2027, quatorze jours plus tard.',
+      'Dates annoncées par l’Élysée le 23 décembre 2026 ; décret de convocation attendu fin janvier.',
     ],
     updatedAt: LAST_EDITORIAL_UPDATE,
     sections: [
       {
         title: 'Les dates officielles',
         paragraphs: [
-          'Le gouvernement a adopté le 1er juillet 2026 le décret fixant les dates de l’élection présidentielle : premier tour le dimanche 18 avril 2027, second tour le dimanche 2 mai 2027. Ce calendrier respecte la Constitution, qui impose que l’élection ait lieu entre vingt et trente-cinq jours avant l’expiration du mandat en cours.',
+          'Les 18 avril et 2 mai avaient été retenus le 1er juillet 2026. Après de nouvelles consultations des partis, l’Élysée a annoncé le 23 décembre un scrutin avancé d’une semaine : premier tour le dimanche 11 avril 2027, second tour le dimanche 25 avril 2027. Le second tour n’aura donc pas lieu au lendemain du 1er-Mai. Ce calendrier respecte la Constitution, qui impose que l’élection ait lieu entre vingt et trente-cinq jours avant l’expiration du mandat en cours.',
           'Emmanuel Macron, élu en mai 2017 et réélu en avril 2022, achève son second mandat le 13 mai 2027 à minuit. Son successeur prendra ses fonctions au plus tard à cette date.',
         ],
       },
       {
         title: 'Le calendrier avant le vote',
         paragraphs: [
-          'Début 2027, le décret de convocation des électeurs ouvrira la période de collecte des 500 parrainages d’élus. Le Conseil constitutionnel publiera ensuite la liste officielle des candidats, attendue vers la mi-mars 2027, puis la campagne officielle s’ouvrira début avril avec l’égalité stricte des temps de parole.',
+          'Le décret de convocation des électeurs, attendu fin janvier et au plus tard le 31, ouvrira la collecte des 500 parrainages d’élus, qui s’achèvera le 5 mars à 18 heures. Le Conseil constitutionnel publiera ensuite la liste officielle des candidats, puis la campagne officielle s’ouvrira fin mars avec l’égalité stricte des temps de parole.',
           'D’ici là, plusieurs échéances structurent la pré-campagne : victoire de Raphaël Glucksmann à « Choisir 2027 » le 11 octobre 2026, accord des Écologistes avec La France insoumise approuvé le 13 décembre 2026, décisions de Xavier Bertrand et de François Hollande attendues en janvier, audience de la Cour de cassation sur le pourvoi de Marine Le Pen le 4 mars 2027.',
         ],
       },
       {
         title: 'Où et comment voter',
         paragraphs: [
-          'Le vote se déroule dans le bureau de vote de la commune d’inscription. Pour voter au premier tour, il faut être inscrit sur les listes électorales ; l’inscription en ligne reste possible jusqu’au sixième mercredi précédant le scrutin. Les Français de l’étranger votent dans les consulats.',
+          'Le vote se déroule dans le bureau de vote de la commune d’inscription. Pour voter au premier tour, il faut être inscrit sur les listes électorales au plus tard le vendredi 5 mars 2027, en ligne comme en mairie. Les Français de l’étranger votent dans les consulats.',
           'Le vote par procuration est ouvert à tout électeur, avec une démarche possible en ligne. Les horaires sont fixés par préfecture, généralement de 8 h à 19 h, jusqu’à 20 h dans les grandes villes.',
         ],
       },
@@ -315,7 +315,7 @@ export const seoPages = [
       {
         question: 'La date du premier tour 2027 est-elle officielle ?',
         answer:
-          'Oui. Le décret adopté en Conseil des ministres le 1er juillet 2026 fixe le premier tour au dimanche 18 avril 2027 et le second tour au dimanche 2 mai 2027.',
+          'Oui. L’Élysée a annoncé le 23 décembre 2026 un premier tour le dimanche 11 avril 2027 et un second tour le dimanche 25 avril 2027. Le décret qui convoque les électeurs doit encore paraître, au plus tard le 31 janvier.',
       },
       {
         question: 'Combien de temps sépare les deux tours ?',
@@ -329,7 +329,7 @@ export const seoPages = [
       {
         question: 'Jusqu’à quand peut-on s’inscrire sur les listes électorales ?',
         answer:
-          'En règle générale jusqu’au sixième vendredi précédant le premier tour, soit début mars 2027 pour une inscription en ligne. Les dates précises seront confirmées par le décret de convocation des électeurs.',
+          'Jusqu’au vendredi 5 mars 2027, sixième vendredi avant le premier tour, en ligne comme en mairie. Quelques situations particulières ouvrent un délai jusqu’au 1er avril.',
       },
     ],
     relatedLinks: [
@@ -412,7 +412,7 @@ export const seoPages = [
     heroEyebrow: 'Constitution',
     heroTitle: 'Macron peut-il se représenter en 2027 ?',
     heroIntro:
-      'La réponse courte est non. En l’état de l’article 6 de la Constitution, Emmanuel Macron, élu en 2017 et réélu en 2022, ne peut pas exercer un troisième mandat consécutif. Son mandat s’achève le 13 mai 2027 et il ne figurera pas sur les bulletins des 18 avril et 2 mai 2027.',
+      'La réponse courte est non. En l’état de l’article 6 de la Constitution, Emmanuel Macron, élu en 2017 et réélu en 2022, ne peut pas exercer un troisième mandat consécutif. Son mandat s’achève le 13 mai 2027 et il ne figurera pas sur les bulletins des 11 et 25 avril 2027.',
     queries: [
       'macron peut-il se représenter en 2027',
       'macron peut-il faire 3 mandats',
@@ -445,7 +445,7 @@ export const seoPages = [
         title: 'Pourquoi la question reste centrale malgré tout',
         paragraphs: [
           'Même sans candidature possible, Emmanuel Macron continue de peser sur 2027 par la question de sa succession. Son ancien Premier ministre Gabriel Attal est candidat depuis le 22 mai 2026, tout comme Édouard Philippe, en rupture avec lui depuis 2024 et rallié par Gérald Darmanin.',
-          'Demander si Macron peut se représenter revient souvent, en réalité, à demander qui héritera du bloc central, qui s’en démarquera et comment cette succession redessinera le premier tour du 18 avril 2027.',
+          'Demander si Macron peut se représenter revient souvent, en réalité, à demander qui héritera du bloc central, qui s’en démarquera et comment cette succession redessinera le premier tour du 11 avril 2027.',
         ],
       },
     ],
@@ -472,7 +472,7 @@ export const seoPages = [
       },
       {
         question: 'Quand se termine le mandat d’Emmanuel Macron ?',
-        answer: 'Le 13 mai 2027 à minuit. L’élection de son successeur a lieu les 18 avril et 2 mai 2027.',
+        answer: 'Le 13 mai 2027 à minuit. L’élection de son successeur a lieu les 11 et 25 avril 2027.',
       },
       {
         question: 'Qui peut occuper cet espace politique en 2027 ?',
@@ -490,11 +490,11 @@ export const seoPages = [
     slug: 'comment-se-deroule-election-presidentielle',
     title: 'Comment se déroule l’élection présidentielle ? Règles, tours et qualification',
     description:
-      'Comment se déroule l’élection présidentielle française ? Deux tours (18 avril et 2 mai 2027), parrainages, qualification, majorité absolue et logique du scrutin expliqués simplement.',
+      'Comment se déroule l’élection présidentielle française ? Deux tours (11 et 25 avril 2027), parrainages, qualification, majorité absolue et logique du scrutin expliqués simplement.',
     heroEyebrow: 'Mode d’emploi',
     heroTitle: 'Comment se déroule l’élection présidentielle ?',
     heroIntro:
-      'L’élection présidentielle française se déroule en deux tours : tous les candidats qualifiés au premier, puis les deux premiers au second si personne n’obtient la majorité absolue dès le départ. En 2027, les Français votent le 18 avril puis le 2 mai.',
+      'L’élection présidentielle française se déroule en deux tours : tous les candidats qualifiés au premier, puis les deux premiers au second si personne n’obtient la majorité absolue dès le départ. En 2027, les Français votent le 11 avril puis le 25 avril.',
     queries: ['comment se déroule l’élection présidentielle', 'règles élection présidentielle france', 'déroulement présidentielle 2027'],
     summary: [
       'Le scrutin se joue en deux tours, à quatorze jours d’intervalle.',
@@ -536,7 +536,7 @@ export const seoPages = [
       },
       {
         question: 'Quelles sont les dates des deux tours en 2027 ?',
-        answer: 'Premier tour le dimanche 18 avril 2027, second tour le dimanche 2 mai 2027.',
+        answer: 'Premier tour le dimanche 11 avril 2027, second tour le dimanche 25 avril 2027.',
       },
       {
         question: 'Pourquoi les reports de voix comptent-ils autant ?',
@@ -567,7 +567,7 @@ export const seoPages = [
     "Faure : 14,46 % ; Royal : 7,62 % ; Maurel : 5,92 % ; Guedj : 5,83 %.",
     "Cette primaire ne désigne pas un candidat commun de toute la gauche."
   ],
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-28",
   "sections": [
     {
       "title": "Le résultat du 11 octobre 2026",
@@ -692,7 +692,7 @@ export const seoPages = [
       'Le 7 juillet 2026, la cour d’appel de Paris a ramené la peine d’inéligibilité de Marine Le Pen à 45 mois dont 30 avec sursis : la partie ferme, exécutée depuis 2025, était déjà purgée. Le soir même, elle s’est déclarée candidate au 20H de TF1, en présentant Jordan Bardella comme futur Premier ministre.',
     queries: ['le pen 2027', 'marine le pen 2027', 'marine le pen candidate 2027', 'marine le pen éligible', 'verdict le pen appel'],
     summary: [
-      'Candidate déclarée depuis le 7 juillet 2026, elle est éligible pour les 18 avril et 2 mai 2027.',
+      'Candidate déclarée depuis le 7 juillet 2026, elle est éligible pour les 11 et 25 avril 2027.',
       'Condamnée en appel à trois ans de prison dont un ferme sous bracelet électronique et 100 000 euros d’amende, elle se pourvoit en cassation.',
       'Le ticket Le Pen-Bardella structure toute la lecture du bloc national.',
     ],
@@ -746,7 +746,7 @@ export const seoPages = [
       'Jordan Bardella devait être le candidat du RN si l’inéligibilité de Marine Le Pen avait été confirmée en appel, avec un passage de relais prévu dès septembre 2026. L’arrêt du 7 juillet 2026 l’ayant rendue éligible, il n’est pas candidat : il incarne le volet Matignon du ticket Le Pen-Bardella.',
     queries: ['bardella 2027', 'jordan bardella 2027', 'bardella candidat 2027', 'bardella premier ministre'],
     summary: [
-      'Il n’est pas candidat à l’élection des 18 avril et 2 mai 2027.',
+      'Il n’est pas candidat à l’élection des 11 et 25 avril 2027.',
       'Marine Le Pen le présente comme futur Premier ministre en cas de victoire.',
       'Ses scores dans les scénarios de sondage restent un indicateur du poids propre du RN.',
     ],

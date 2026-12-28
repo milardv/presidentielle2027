@@ -1,3 +1,5 @@
+import { datesAvanceesArticle } from './datesAvanceesArticle.js'
+import { budgetAdopteArticle } from './budgetAdopteArticle.js'
 import { lePenCassationArticle } from './lePenCassationArticle.js'
 import { noelCandidaturesArticle } from './noelCandidaturesArticle.js'
 import { budget2027Article } from './budget2027Article.js'
@@ -13,6 +15,8 @@ import { primaireDroiteCentreDatesArticle } from './primaireDroiteCentreDatesArt
 import { semaineRecompositionArticle } from './semaineRecompositionArticle.js'
 
 export const actuArticles = [
+datesAvanceesArticle,
+budgetAdopteArticle,
 noelCandidaturesArticle,
 lePenCassationArticle,
 canonFrancaisVannesArticle,

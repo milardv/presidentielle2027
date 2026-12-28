@@ -174,8 +174,7 @@ export default function Sponsorships() {
               <thead>
                 <tr>
                   <th scope="col">Étape</th>
-                  <th scope="col">Calendrier actuel</th>
-                  <th scope="col">Si le vote est avancé</th>
+                  <th scope="col">Date</th>
                 </tr>
               </thead>
               <tbody>
@@ -186,7 +185,6 @@ export default function Sponsorships() {
                       {entry.note ? <small>{entry.note}</small> : null}
                     </th>
                     <td>{formatFrenchDate(entry.date)}</td>
-                    <td>{formatFrenchDate(entry.earlierDate)}</td>
                   </tr>
                 ))}
               </tbody>

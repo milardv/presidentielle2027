@@ -1,4 +1,4 @@
-export const SPONSORSHIP_UPDATED_AT = '2026-12-23'
+export const SPONSORSHIP_UPDATED_AT = '2026-12-28'
 export const SPONSORSHIP_THRESHOLD = 500
 
 // Promises declared by candidates or their teams. None is a validated sponsorship: the official collection has not started.
@@ -215,53 +215,46 @@ export const sponsorshipCalendar = [
   {
     event: 'Envoi électronique des parrainages possible au plus tôt',
     date: '2027-01-01',
-    earlierDate: '2027-01-01',
     note: 'Et pas avant la publication du décret de convocation.',
     source: { label: 'Maire-info, entretien avec François Pillet (Conseil constitutionnel)', url: 'https://www.maire-info.com/imprimer2.php?param=31386' },
   },
   {
     event: 'Décret de convocation des électeurs, au plus tard',
-    date: '2027-02-07',
-    earlierDate: '2027-01-31',
+    date: '2027-01-31',
     note: 'Sa publication ouvre le recueil des parrainages.',
     source: { label: 'Toute l’Europe, calendrier', url: 'https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-calendrier-dates-inscription-candidats-vote/', date: '2026-12-22' },
   },
   {
     event: 'Date limite de réception des parrainages',
-    date: '2027-03-12',
-    earlierDate: '2027-03-05',
-    note: '18 heures ; la date du 12 mars est confirmée par la préfecture d’Ille-et-Vilaine.',
+    date: '2027-03-05',
+    note: '18 heures. Avant le changement de calendrier : 12 mars.',
     source: { label: 'Toute l’Europe, calendrier', url: 'https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-calendrier-dates-inscription-candidats-vote/', date: '2026-12-22' },
   },
   {
     event: 'Publication de la liste des candidats',
-    date: '2027-03-16',
-    earlierDate: '2027-03-09',
+    date: '2027-03-09',
     source: { label: 'Toute l’Europe, calendrier', url: 'https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-calendrier-dates-inscription-candidats-vote/', date: '2026-12-22' },
   },
   {
     event: 'Début de la campagne officielle',
-    date: '2027-04-05',
-    earlierDate: '2027-03-29',
+    date: '2027-03-29',
     source: { label: 'Toute l’Europe, calendrier', url: 'https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-calendrier-dates-inscription-candidats-vote/', date: '2026-12-22' },
   },
   {
     event: 'Premier tour',
-    date: '2027-04-18',
-    earlierDate: '2027-04-11',
+    date: '2027-04-11',
     source: { label: 'Toute l’Europe, calendrier', url: 'https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-calendrier-dates-inscription-candidats-vote/', date: '2026-12-22' },
   },
   {
     event: 'Second tour',
-    date: '2027-05-02',
-    earlierDate: '2027-04-25',
+    date: '2027-04-25',
     source: { label: 'Toute l’Europe, calendrier', url: 'https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-calendrier-dates-inscription-candidats-vote/', date: '2026-12-22' },
   },
 ]
 
 export const sponsorshipElectionDate = {
-  text: 'Dates actuelles : 18 avril et 2 mai 2027. Un passage aux 11 et 25 avril est à l’étude ; aucune décision n’était publiée au 23 décembre 2026.',
-  source: { label: 'franceinfo', url: 'https://www.franceinfo.fr/elections/la-decision-de-changer-les-dates-de-la-presidentielle-sera-prise-dans-les-jours-qui-viennent-selon-laurent-nunez_8337624.html', date: '2026-12-20' },
+  text: 'L’Élysée a avancé le scrutin d’une semaine le 23 décembre 2026 : les deux tours auront lieu les 11 et 25 avril 2027. Les équipes ont donc sept jours de moins pour réunir leurs signatures.',
+  source: { label: 'LCP', url: 'https://lcp.fr/actualites/presidentielle-2027-les-dates-de-l-election-avancees-aux-11-et-25-avril-annonce-l-elysee', date: '2026-12-23' },
 }
 
 // Sponsorships validated by the Conseil constitutionnel.

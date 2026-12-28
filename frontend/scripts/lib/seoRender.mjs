@@ -669,7 +669,7 @@ export function renderSourcesFallback() {
     <section class="panel">
       <h2>Sources institutionnelles de référence</h2>
       <ul>
-        <li><a href="${escapeHtml(electionCalendar.source.url)}" rel="noopener" target="_blank">${escapeHtml(electionCalendar.source.label)}</a> : dates officielles des deux tours (décret du ${escapeHtml(formatFrenchDate(electionCalendar.decree))}).</li>
+        <li><a href="${escapeHtml(electionCalendar.source.url)}" rel="noopener" target="_blank">${escapeHtml(electionCalendar.source.label)}</a> : dates des deux tours, annoncées par l’Élysée le ${escapeHtml(formatFrenchDate(electionCalendar.announced))}.</li>
         <li>Conseil constitutionnel : liste officielle des candidats et contrôle des parrainages.</li>
         <li>Assemblée nationale, Sénat, Parlement européen : mandats et fonctions des candidats.</li>
       </ul>

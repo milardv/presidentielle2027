@@ -308,7 +308,7 @@ export default function PresidentSimulator() {
       <SeoHead title={presidentRouteSeo.title} description={presidentRouteSeo.description} path={presidentRouteSeo.path} keywords={presidentRouteSeo.keywords} />
       <AppSiteHeader />
       <main className="mp-main">
-        <section className="mp-hero">
+        {tab !== 'budget' && <section className="mp-hero">
           <motion.div {...fadeUp} transition={{ duration: 0.6 }}>
             <span className="mp-overline">Simulateur · mandat 2027-2032</span>
             <h1>Moi président<motion.em initial={{ scale: 0 }} animate={{ scale: [0, 1.6, 1] }} transition={{ delay: 0.5, duration: 0.5 }}>.</motion.em></h1>
@@ -319,15 +319,14 @@ export default function PresidentSimulator() {
               <motion.li key={i} {...fadeUp} transition={{ delay: 0.2 + i * 0.12, duration: 0.5 }}><b>{i + 1}</b>{text}</motion.li>
             ))}
           </ol>
-        </section>
+        </section>}
 
         <div className="mp-tabs" role="tablist" aria-label="Vues du simulateur">
-          {([['simulateur', 'Simulateur'], ['programme', 'Mon programme'], ['budget', 'Pilote du budget']] as const).map(([id, label]) => (
+          {([['simulateur', 'Simulateur'], ['programme', 'Mon programme'], ['budget', 'Budget 2027']] as const).map(([id, label]) => (
             <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? 'is-active' : ''} onClick={() => switchTab(id)}>
               {tab === id && <motion.span layoutId="mp-tab-pill" className="mp-tab-pill" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
               <span>{label}</span>
               {id === 'programme' && <small>optimal</small>}
-              {id === 'budget' && <small>2027</small>}
             </button>
           ))}
         </div>
@@ -578,7 +577,7 @@ export default function PresidentSimulator() {
         {tab !== 'budget' && <section className="mp-section mp-method" id="methode">
           <header className="mp-section-head"><h2>Comment fonctionne le simulateur</h2></header>
           <div className="mp-method-grid">
-            <p><b>Point de départ.</b> Les valeurs de mai 2027 reprennent les dernières statistiques publiques connues à l’automne 2026 : Insee (dette, chômage, pauvreté), projet de budget 2027, Dares, Assurance maladie, Fondation pour le logement des défavorisés, Citepa, baromètre EY. La source de chaque indicateur s’affiche sous son graphique.</p>
+            <p><b>Point de départ.</b> Les valeurs de mai 2027 reprennent les dernières statistiques publiques connues à l’automne 2026 : Insee (dette, chômage, pauvreté), budget 2027 adopté, Dares, Assurance maladie, Fondation pour le logement des défavorisés, Citepa, baromètre EY. La source de chaque indicateur s’affiche sous son graphique.</p>
             <p><b>Mécanique.</b> Chaque trimestre, le modèle calcule la croissance, le déficit et la dette ; le taux d’emprunt réagit à la dette, au déficit et à la note ; une agence révise la note deux fois par an. Le chômage suit la croissance (loi d’Okun), la pauvreté suit le chômage et les prix, le sans-abrisme suit la construction et le chômage. Le « sans réforme » applique les mêmes règles sans vos décisions.</p>
             <p><b>Score.</b> 50 correspond au pays sans vos réformes. Le score monte surtout quand la situation des six Français s’améliore, puis avec la dette, la note souveraine et la paix sociale. <b>Limites :</b> ce n’est pas une prévision ; les effets des réformes sont des ordres de grandeur affichés pour chaque mesure.</p>
           </div>

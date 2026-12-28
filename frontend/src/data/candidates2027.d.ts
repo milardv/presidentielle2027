@@ -3,14 +3,14 @@ import type { Candidate, CandidateSource, CandidateStatus } from './candidateTyp
 export const CANDIDATE_DATA_LAST_UPDATED: string
 export const ELECTION_FIRST_ROUND_DATE: string
 export const ELECTION_SECOND_ROUND_DATE: string
-export const ELECTION_DECREE_DATE: string
+export const ELECTION_ANNOUNCEMENT_DATE: string
 
 export const candidates2027: Candidate[]
 
 export const electionCalendar: {
   firstRound: string
   secondRound: string
-  decree: string
+  announced: string
   mandateEnd: string
   source: CandidateSource
 }

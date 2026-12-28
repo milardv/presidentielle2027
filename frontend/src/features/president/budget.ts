@@ -1,455 +1,273 @@
-// Budget pilot: the 2027 finance bill (PLF) and social security financing bill (PLFSS) as filed on
-// 1 October 2026, the funds they feed, the levers Parliament or the government can actually pull,
-// and a deliberately simple model of the public deficit and of the censure vote.
+// Budget game: starts from the 2027 budget adopted on 18 December 2026 and asks a dozen plain
+// questions. Every option has one figure, its effect on the public deficit in billions of euros,
+// so that the total is always the adopted deficit plus the sum of the choices.
 
-export type CaisseId = 'etat' | 'maladie' | 'vieillesse' | 'atmp' | 'autonomie' | 'famille' | 'cnracl' | 'unedic' | 'agirc' | 'cades'
-export type Decider = 'plf' | 'plfss' | 'decret' | 'paritaire' | 'organique'
-export type Cluster = 'lfi' | 'eco' | 'soc' | 'liot' | 'centre' | 'dr' | 'rn'
-export type Role = 'gouvernement' | 'depute'
-export type LeverFamily = 'recettes' | 'depenses' | 'secu' | 'transferts' | 'hors'
+export type Side = 'depenses' | 'recettes'
+export type BlocId = 'lfi' | 'eco' | 'ps' | 'liot' | 'centre' | 'lr' | 'rn'
+export type Reaction = Partial<Record<BlocId, number>>
 
-export const deciderLabel: Record<Decider, string> = {
-  plf: 'Loi de finances',
-  plfss: 'Financement de la Sécu',
-  decret: 'Décret du gouvernement',
-  paritaire: 'Syndicats et patronat',
-  organique: 'Loi organique',
-}
+export const DEFICIT_2027 = 158
+export const GDP_2027 = 3160
+export const SPENDING_2027 = 1782
+export const DEFICIT_PCT_2027 = (DEFICIT_2027 / GDP_2027) * 100
+export const EU_LIMIT_PCT = 3
+export const EU_LIMIT = (EU_LIMIT_PCT / 100) * GDP_2027
+export const CENSURE_THRESHOLD = 288
 
-export interface Caisse {
-  id: CaisseId
-  name: string
-  role: string
-  decider: Decider
-  base: number
-  baseLabel: string
-  previous?: string
-  stock: string
-  stockKind: 'dette' | 'reserves' | 'amortit'
-  scale: number
-  estimate?: boolean
-  sources: number[]
-}
-
-export const caisses: Caisse[] = [
-  { id: 'etat', name: 'Budget de l’État', role: 'Écoles, armées, police, justice, aides au logement, dotations aux collectivités', decider: 'plf', base: -156.4, baseLabel: 'solde 2027 du projet', previous: '−134,6 Md€ voté pour 2026', stock: 'Intérêts de la dette : 72,4 Md€ en 2027, contre 58,6 Md€ en 2026', stockKind: 'dette', scale: 170, sources: [2, 3] },
-  { id: 'maladie', name: 'Assurance maladie', role: 'Soins de ville, hôpital, médicaments, arrêts maladie', decider: 'plfss', base: -7.8, baseLabel: 'solde 2027 du projet', previous: '−12,5 Md€ en 2026', stock: 'Ses déficits 2023-2025 (30,5 Md€) attendent dans la trésorerie de l’Urssaf', stockKind: 'dette', scale: 14, sources: [1, 7] },
-  { id: 'vieillesse', name: 'Retraites de base (Cnav)', role: 'Pensions de base des salariés du privé', decider: 'plfss', base: -4.8, baseLabel: 'solde 2027 du projet', previous: '−8,0 Md€ en 2026', stock: 'Ses déficits 2023-2025 (16,6 Md€) attendent dans la trésorerie de l’Urssaf', stockKind: 'dette', scale: 14, sources: [1, 7] },
-  { id: 'cnracl', name: 'CNRACL', role: 'Retraites des fonctionnaires territoriaux et hospitaliers', decider: 'decret', base: -2.5, baseLabel: 'ordre de grandeur 2027', previous: '12,3 Md€ de déficits cumulés 2020-2025', stock: 'Cotisation employeur portée de 31,65 % (2024) à 43,65 % (2028), par paliers de 3 points', stockKind: 'dette', scale: 14, estimate: true, sources: [7, 8, 9] },
-  { id: 'atmp', name: 'Accidents du travail', role: 'Accidents du travail et maladies professionnelles', decider: 'plfss', base: -1.5, baseLabel: 'solde 2027 du projet', previous: '−1,3 Md€ en 2026', stock: 'Financée par les seules cotisations des employeurs', stockKind: 'dette', scale: 14, sources: [1] },
-  { id: 'autonomie', name: 'Autonomie (CNSA)', role: 'Grand âge, handicap, Ehpad', decider: 'plfss', base: -0.2, baseLabel: 'solde 2027 du projet', previous: '−0,3 Md€ en 2026', stock: 'Le Sénat prévoit un déficit de 1,6 Md€ en 2030', stockKind: 'dette', scale: 14, sources: [1] },
-  { id: 'unedic', name: 'Unédic (assurance chômage)', role: 'Allocations chômage, gérée par les syndicats et le patronat', decider: 'paritaire', base: -0.6, baseLabel: 'solde 2027 après prélèvement', previous: '+1,4 Md€ sans prélèvement de l’État', stock: 'Dette : 61 Md€ fin 2026, dont 18 Md€ de crise Covid ; 12 Md€ prélevés par l’État depuis 2023', stockKind: 'dette', scale: 14, sources: [5] },
-  { id: 'famille', name: 'Famille (Cnaf)', role: 'Allocations familiales, garde d’enfants, allocation de rentrée', decider: 'plfss', base: 1.6, baseLabel: 'solde 2027 du projet', previous: 'Seule branche excédentaire jusqu’en 2030', stock: 'Excédent, mais le projet y prend 1,6 Md€ d’économies', stockKind: 'reserves', scale: 14, sources: [1] },
-  { id: 'agirc', name: 'Agirc-Arrco', role: 'Retraites complémentaires du privé, gérées par les syndicats et le patronat', decider: 'paritaire', base: 1.4, baseLabel: 'résultat 2025', previous: '+4,6 Md€ en 2024', stock: 'Réserves : 91,2 Md€, près de 11 mois de pensions (101 Md€ versés par an), aucune dette', stockKind: 'reserves', scale: 14, sources: [6] },
-  { id: 'cades', name: 'Cades', role: 'Caisse qui rembourse la dette passée de la Sécu avec une part de la CSG et la CRDS', decider: 'organique', base: 16.2, baseLabel: 'dette remboursée en 2025', previous: '274,8 Md€ remboursés depuis 1996', stock: '121,7 Md€ restaient à rembourser fin 2025 ; fin prévue en 2033', stockKind: 'amortit', scale: 18, sources: [7] },
-]
-export const caisseById = new Map(caisses.map((c) => [c.id, c]))
-
-// Trésorerie of the Sécurité sociale: it borrows short term to carry the branches' deficits.
-export const acoss = { debt2026: 82.3, ceiling2027: 85, sources: [7, 1] }
-
-export interface Reaction { lfi?: number; eco?: number; soc?: number; liot?: number; centre?: number; dr?: number; rn?: number }
-type Effects = Partial<Record<CaisseId, number>>
-
-interface LeverBase {
+export interface BudgetOption {
   id: string
-  family: LeverFamily
-  decider: Decider
+  label: string
+  /** Md€ added to the deficit: negative when the option saves money or brings some in. */
+  deficit: number
+  reaction?: Reaction
+}
+export interface BudgetQuestion {
+  id: string
+  side: Side
   title: string
+  short: string
   detail: string
-  nature: 'charge' | 'ressource' | 'transfert'
-  multiplier: number
-  apuShare?: number
   estimate?: boolean
+  /** The first option is the one of the adopted budget. */
+  options: BudgetOption[]
   sources: number[]
 }
-export interface ChoiceOption { id: string; label: string; effects: Effects; reaction: Reaction }
-export interface ChoiceLever extends LeverBase { kind: 'choice'; options: ChoiceOption[]; defaultOption: string }
-export interface SliderLever extends LeverBase { kind: 'slider'; min: number; max: number; step: number; defaultValue: number; unit: 'pct' | 'rate'; base: number; perUnit: Effects; reactionPerUnit: Reaction; format: (v: number) => string }
-export type Lever = ChoiceLever | SliderLever
 
-const signedPct = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)} %`
-const mission = (id: string, title: string, base: number, detail: string, reactionPerUnit: Reaction, multiplier: number): SliderLever => ({
-  id, family: 'depenses', decider: 'plf', kind: 'slider', title, detail, nature: 'charge', multiplier,
-  min: -10, max: 10, step: 1, defaultValue: 0, unit: 'pct', base, perUnit: { etat: -base / 100 }, reactionPerUnit, format: signedPct, sources: [2, 3],
-})
-
-export const levers: Lever[] = [
+export const questions: BudgetQuestion[] = [
   {
-    id: 'surtaxe-is', family: 'recettes', decider: 'plf', kind: 'choice', nature: 'ressource', multiplier: 0.3, sources: [3, 4, 11],
-    title: 'Surtaxe d’impôt sur les sociétés',
-    detail: 'Contribution exceptionnelle des grandes entreprises créée en 2025. Le projet la prolonge à 70 % de son niveau, environ 5 Md€. Les députés avaient supprimé l’article le 27 octobre, par 79 voix contre 77.',
-    defaultOption: 'plf',
+    id: 'pensions', side: 'depenses', title: 'Augmenter les retraites ?', short: 'Pensions de retraite', sources: [1, 2],
+    detail: 'Les pensions de base suivent la hausse des prix au 1er janvier. Le gouvernement voulait d’abord geler celles au-dessus de 1 260 € par mois.',
     options: [
-      { id: 'supprimer', label: 'La supprimer', effects: { etat: -5 }, reaction: { lfi: -6, eco: -5, soc: -8, liot: -2, centre: 4, dr: 6, rn: 1 } },
-      { id: 'plf', label: 'La prolonger à 70 % (projet)', effects: {}, reaction: {} },
-      { id: 'plein', label: 'Taux plein de 2025 (+2 Md€)', effects: { etat: 2 }, reaction: { lfi: 3, eco: 2, soc: 4, centre: -4, dr: -6 } },
+      { id: 'adopte', label: 'Oui, toutes : +1,8 %', deficit: 0 },
+      { id: 'partiel', label: 'Seulement jusqu’à 1 260 €', deficit: -4.3, reaction: { lfi: -4, eco: -4, ps: -8, liot: -6, centre: 3, lr: -5, rn: -12 } },
+      { id: 'gel', label: 'Non, aucune', deficit: -5.7, reaction: { lfi: -10, eco: -9, ps: -20, liot: -14, centre: 4, lr: -13, rn: -26 } },
     ],
   },
   {
-    id: 'patrimoine', family: 'recettes', decider: 'plf', kind: 'choice', nature: 'ressource', multiplier: 0.1, estimate: true, sources: [4, 11],
-    title: 'Très grandes fortunes',
-    detail: 'Le projet prolonge la contribution différentielle sur les très hauts revenus (impôt minimal de 20 %, environ 0,6 Md€). La « taxe Zucman », 2 % par an sur les patrimoines de plus de 100 M€, a été rejetée le 16 octobre. Son rendement est très discuté ; le simulateur retient 5 Md€.',
-    defaultOption: 'plf',
+    id: 'age', side: 'depenses', title: 'Reculer l’âge de la retraite ?', short: 'Âge de la retraite', sources: [3], estimate: true,
+    detail: 'La réforme de 2023 est suspendue jusqu’au 1er janvier 2028 : l’âge légal est bloqué à 62 ans et 9 mois.',
     options: [
-      { id: 'supprimer', label: 'Supprimer l’impôt minimal', effects: { etat: -0.6 }, reaction: { lfi: -4, eco: -3, soc: -4, centre: 1, dr: 3 } },
-      { id: 'plf', label: 'Impôt minimal de 20 % (projet)', effects: {}, reaction: {} },
-      { id: 'zucman', label: 'Taxe Zucman (+5 Md€)', effects: { etat: 5 }, reaction: { lfi: 8, eco: 8, soc: 14, liot: 2, centre: -10, dr: -16, rn: -4 } },
+      { id: 'adopte', label: 'Non, garder la suspension', deficit: 0 },
+      { id: 'reprendre', label: 'Oui, reprendre dès 2027', deficit: -1.8, reaction: { lfi: -8, eco: -8, ps: -16, liot: -6, centre: 4, lr: 4, rn: -10 } },
     ],
   },
   {
-    id: 'bareme', family: 'recettes', decider: 'plf', kind: 'choice', nature: 'ressource', multiplier: 0.5, sources: [11],
-    title: 'Barème de l’impôt sur le revenu',
-    detail: 'Le projet relève les tranches comme l’inflation (+2,1 %). Les geler rapporterait environ 4 Md€ : à revenu égal en euros constants, on paie plus.',
-    defaultOption: 'plf',
+    id: 'sante', side: 'depenses', title: 'Combien pour la santé ?', short: 'Santé', sources: [4, 5], estimate: true,
+    detail: 'Hôpital, médecins, médicaments : 279 Md€ en 2027. Avec le vieillissement, freiner la hausse oblige à faire des économies.',
     options: [
-      { id: 'plf', label: 'Indexé sur l’inflation (projet)', effects: {}, reaction: {} },
-      { id: 'gel', label: 'Gelé (+4 Md€)', effects: { etat: 4 }, reaction: { lfi: -4, eco: -3, soc: -6, liot: -4, centre: -1, dr: -8, rn: -10 } },
+      { id: 'adopte', label: 'Hausse de 2,2 %', deficit: 0 },
+      { id: 'moins', label: 'Freiner à 1,5 %', deficit: -1.9, reaction: { lfi: -3, eco: -2, ps: -4, liot: -2, centre: -1, lr: -1, rn: -3 } },
+      { id: 'plus', label: 'Monter à 3 %', deficit: 2.2, reaction: { lfi: 3, eco: 2, ps: 4, liot: 2, centre: 1, lr: 1, rn: 3 } },
     ],
   },
   {
-    id: 'tva', family: 'recettes', decider: 'plf', kind: 'choice', nature: 'ressource', multiplier: 0.5, estimate: true, sources: [2],
-    title: 'Taux normal de TVA',
-    detail: 'La TVA rapporte 107 Md€ à l’État en 2027. Un point de plus au taux normal rapporterait de l’ordre de 8 Md€. Le projet n’y touche pas.',
-    defaultOption: 'plf',
+    id: 'ecole', side: 'depenses', title: 'Combien pour l’école ?', short: 'École', sources: [6], estimate: true,
+    detail: 'Écoles, collèges et lycées : environ 91 Md€, surtout des salaires d’enseignants. Une variation de 2 % représente 1,8 Md€.',
     options: [
-      { id: 'plf', label: '20 % (projet)', effects: {}, reaction: {} },
-      { id: 'plus1', label: '21 % (+8 Md€)', effects: { etat: 8 }, reaction: { lfi: -10, eco: -6, soc: -10, liot: -6, centre: -3, dr: -6, rn: -14 } },
+      { id: 'adopte', label: 'Comme prévu', deficit: 0 },
+      { id: 'moins', label: '2 % de moins', deficit: -1.8, reaction: { lfi: -2, eco: -2, ps: -3, liot: -1, centre: -1, rn: -1 } },
+      { id: 'plus', label: '2 % de plus', deficit: 1.8, reaction: { lfi: 2, eco: 2, ps: 3, liot: 1, centre: 1, rn: 1 } },
     ],
   },
   {
-    id: 'niches', family: 'recettes', decider: 'plf', kind: 'choice', nature: 'ressource', multiplier: 0.4, estimate: true, sources: [4, 11],
-    title: 'Niches fiscales',
-    detail: 'Le projet en réduit quelques-unes, dont l’abattement de 10 % des retraités, plafonné à 3 000 € au lieu de 4 439 €. Un coup de rabot général de 5 % rapporterait de l’ordre de 4 Md€.',
-    defaultOption: 'plf',
+    id: 'defense', side: 'depenses', title: 'Augmenter le budget des armées ?', short: 'Armées', sources: [6],
+    detail: 'Le projet ajoute 6,7 Md€ en 2027, pour atteindre environ 73 Md€, face à la menace russe.',
     options: [
-      { id: 'plf', label: 'Mesures ciblées (projet)', effects: {}, reaction: {} },
-      { id: 'rabot', label: 'Rabot de 5 % (+4 Md€)', effects: { etat: 4 }, reaction: { lfi: 2, eco: 2, soc: 3, liot: -2, centre: -2, dr: -6, rn: -4 } },
+      { id: 'adopte', label: 'Oui, comme prévu', deficit: 0 },
+      { id: 'moins', label: 'Non, annuler la hausse', deficit: -6.7, reaction: { lfi: 4, eco: 3, ps: -2, liot: -3, centre: -7, lr: -9, rn: -7 } },
+      { id: 'plus', label: '3 Md€ de plus', deficit: 3, reaction: { lfi: -2, eco: -1, ps: 1, liot: 1, centre: 3, lr: 4, rn: 3 } },
     ],
   },
   {
-    id: 'collectivites', family: 'recettes', decider: 'plf', kind: 'choice', nature: 'ressource', multiplier: 1, apuShare: 0.7, sources: [2, 11],
-    title: 'Effort demandé aux collectivités',
-    detail: 'Le projet réduit de 5,6 Md€ ce que l’État verse aux communes, départements et régions (contribution au redressement, FCTVA). Le Sénat, qui les représente, veut le ramener autour de 2,5 Md€. Les collectivités coupent surtout dans l’investissement.',
-    defaultOption: 'plf',
+    id: 'securite', side: 'depenses', title: 'Combien pour la police et la justice ?', short: 'Police et justice', sources: [6], estimate: true,
+    detail: 'Police, gendarmerie, tribunaux et prisons : environ 40 Md€. Une variation de 5 % représente 2 Md€.',
     options: [
-      { id: 'aucun', label: 'Aucun effort', effects: { etat: -5.6 }, reaction: { lfi: 3, eco: 3, soc: 5, liot: 6, centre: -3, dr: 8, rn: 4 } },
-      { id: 'senat', label: 'Version du Sénat (2,5 Md€)', effects: { etat: -3.1 }, reaction: { lfi: 1, eco: 1, soc: 3, liot: 4, centre: -1, dr: 6, rn: 2 } },
-      { id: 'plf', label: '5,6 Md€ (projet)', effects: {}, reaction: {} },
-    ],
-  },
-  mission('m-enseignement', 'Enseignement scolaire', 90.86, 'Professeurs, écoles, collèges et lycées : premier budget de l’État.', { lfi: 1, eco: 1, soc: 1.4, liot: 0.6, centre: 0.5, dr: 0.2, rn: 0.5 }, 0.8),
-  mission('m-defense', 'Défense', 73.15, 'Le projet ajoute 6,7 Md€ pour suivre la loi de programmation militaire et la menace russe.', { lfi: -0.4, eco: -0.3, soc: 0.2, liot: 0.3, centre: 0.8, dr: 1, rn: 0.8 }, 0.6),
-  mission('m-solidarite', 'Solidarité et insertion', 32.19, 'Prime d’activité, allocation aux adultes handicapés, protection de l’enfance.', { lfi: 1.4, eco: 1, soc: 1.4, liot: 0.6, centre: 0.2, dr: -0.4, rn: 0.3 }, 0.9),
-  mission('m-recherche', 'Recherche et universités', 32.05, 'Universités, organismes de recherche, vie étudiante.', { lfi: 0.8, eco: 0.8, soc: 0.8, liot: 0.4, centre: 0.6, dr: 0.2, rn: 0.2 }, 0.7),
-  mission('m-securites', 'Police et gendarmerie', 26.64, 'Mission « Sécurités » : police, gendarmerie, sécurité civile.', { lfi: -0.4, eco: -0.2, soc: 0.3, liot: 0.4, centre: 0.6, dr: 1, rn: 1 }, 0.8),
-  mission('m-ecologie', 'Écologie et transports', 23.41, 'Rénovation énergétique, transports, prévention des risques.', { lfi: 0.8, eco: 1.6, soc: 0.8, liot: 0.3, centre: 0.3, dr: -0.4, rn: -0.5 }, 1),
-  mission('m-logement', 'Logement et territoires', 22.51, 'Mission « Cohésion des territoires » : APL, hébergement d’urgence, politique de la ville.', { lfi: 1, eco: 1, soc: 1, liot: 0.6, centre: 0.3, dr: 0.2, rn: 0.3 }, 0.9),
-  mission('m-travail', 'Travail et emploi', 18.85, 'Apprentissage, France Travail, contrats aidés. Déjà en baisse de 2 Md€ dans le projet.', { lfi: 0.6, eco: 0.4, soc: 0.6, liot: 0.3, centre: 0.3, dr: -0.3 }, 0.8),
-  mission('m-justice', 'Justice', 13.43, 'Tribunaux, prisons, protection judiciaire de la jeunesse.', { lfi: 0.2, eco: 0.2, soc: 0.4, liot: 0.3, centre: 0.5, dr: 0.7, rn: 0.7 }, 0.8),
-  mission('m-apd', 'Aide au développement', 3.17, 'Aide aux pays pauvres, déjà réduite de 0,4 Md€ dans le projet.', { lfi: 0.6, eco: 0.7, soc: 0.6, liot: 0.2, centre: 0.3, dr: -0.3, rn: -1.2 }, 0.2),
-  {
-    id: 'ondam', family: 'secu', decider: 'plfss', kind: 'slider', nature: 'charge', multiplier: 0.8, sources: [1, 11],
-    title: 'Hausse des dépenses d’assurance maladie (Ondam)',
-    detail: 'Le projet limite la hausse à 2,0 %, soit 278,7 Md€, contre 2,8 % en 2026. La commission des affaires sociales du Sénat juge 2,5 % plus réaliste. Chaque point représente environ 2,7 Md€.',
-    min: 1.5, max: 3.5, step: 0.1, defaultValue: 2, unit: 'rate', base: 273.2, perUnit: { maladie: -2.73 },
-    reactionPerUnit: { lfi: 4, eco: 3, soc: 5, liot: 3, centre: 1, dr: 1, rn: 4 },
-    format: (v) => `+${v.toFixed(1).replace('.', ',')} %`,
-  },
-  {
-    id: 'pensions', family: 'secu', decider: 'plfss', kind: 'choice', nature: 'charge', multiplier: 0.7, sources: [1, 11],
-    title: 'Revalorisation des pensions en 2027',
-    detail: 'Le projet revalorise les pensions jusqu’à 1 260 € par mois et gèle celles au-dessus : 4,1 Md€ d’économies, dont 3 Md€ pour la Sécu. Un gel complet rapporterait environ 1,4 Md€ de plus (estimation).',
-    defaultOption: 'plf',
-    options: [
-      { id: 'pleine', label: 'Revaloriser toutes les pensions', effects: { vieillesse: -3, etat: -0.8, cnracl: -0.3 }, reaction: { lfi: 4, eco: 4, soc: 8, liot: 6, centre: -3, dr: 5, rn: 12 } },
-      { id: 'plf', label: 'Gel au-dessus de 1 260 € (projet)', effects: {}, reaction: {} },
-      { id: 'gel', label: 'Gel de toutes les pensions', effects: { vieillesse: 1, etat: 0.3, cnracl: 0.1 }, reaction: { lfi: -6, eco: -5, soc: -12, liot: -8, centre: 1, dr: -8, rn: -14 } },
+      { id: 'adopte', label: 'Comme prévu', deficit: 0 },
+      { id: 'moins', label: '5 % de moins', deficit: -2, reaction: { lfi: 1, eco: 1, ps: -2, liot: -2, centre: -3, lr: -5, rn: -5 } },
+      { id: 'plus', label: '5 % de plus', deficit: 2, reaction: { lfi: -1, eco: -1, ps: 2, liot: 2, centre: 3, lr: 5, rn: 5 } },
     ],
   },
   {
-    id: 'age', family: 'secu', decider: 'plfss', kind: 'choice', nature: 'charge', multiplier: 0.3, estimate: true, sources: [12],
-    title: 'Suspension de la réforme des retraites',
-    detail: 'Votée fin 2025 à la demande des socialistes, elle gèle l’âge légal à 62 ans et 9 mois jusqu’au 1er janvier 2028. Le gouvernement chiffrait son coût à 1,8 Md€ en 2027 ; d’autres estimations vont jusqu’à 3 Md€ toutes caisses confondues.',
-    defaultOption: 'plf',
+    id: 'ecologie', side: 'depenses', title: 'Combien pour l’écologie et les transports ?', short: 'Écologie et transports', sources: [6], estimate: true,
+    detail: 'Rénovation des logements, trains, prévention des risques : environ 23 Md€. Une variation de 10 % représente 2,3 Md€.',
     options: [
-      { id: 'plf', label: 'Maintenir la suspension (projet)', effects: {}, reaction: {} },
-      { id: 'reprendre', label: 'Reprendre le recul de l’âge (+1,8 Md€)', effects: { vieillesse: 1.4, cnracl: 0.2, etat: 0.2 }, reaction: { lfi: -8, eco: -8, soc: -16, liot: -6, centre: 4, dr: 4, rn: -10 } },
+      { id: 'adopte', label: 'Comme prévu', deficit: 0 },
+      { id: 'moins', label: '10 % de moins', deficit: -2.3, reaction: { lfi: -8, eco: -16, ps: -8, liot: -3, centre: -3, lr: 4, rn: 5 } },
+      { id: 'plus', label: '10 % de plus', deficit: 2.3, reaction: { lfi: 8, eco: 16, ps: 8, liot: 3, centre: 3, lr: -4, rn: -5 } },
     ],
   },
   {
-    id: 'allegements', family: 'secu', decider: 'plfss', kind: 'choice', nature: 'ressource', multiplier: 0.5, sources: [1],
-    title: 'Allègements de cotisations patronales',
-    detail: 'Les employeurs paient moins de cotisations sur les bas salaires. Le projet élargit l’assiette de ces allègements et récupère ainsi 3,7 Md€ ; l’été 2026, un décret avait déjà gelé le Smic de référence (4,2 Md€).',
-    defaultOption: 'plf',
+    id: 'revenu', side: 'recettes', title: 'Augmenter l’impôt sur le revenu ?', short: 'Impôt sur le revenu', sources: [7, 8], estimate: true,
+    detail: 'Chaque année, les tranches montent avec les prix. Si on les bloque, un salaire qui suit l’inflation paie plus d’impôt.',
     options: [
-      { id: 'aucun', label: 'Ne rien changer', effects: { maladie: -1.85, vieillesse: -1.1, famille: -0.75 }, reaction: { lfi: -3, eco: -2, soc: -3, centre: 3, dr: 5, rn: 3 } },
-      { id: 'plf', label: 'Assiette élargie (projet)', effects: {}, reaction: {} },
-      { id: 'plus', label: '5 Md€ d’allègements en moins', effects: { maladie: 2.5, vieillesse: 1.5, famille: 1 }, reaction: { lfi: 4, eco: 3, soc: 5, liot: -1, centre: -6, dr: -10, rn: -5 } },
+      { id: 'adopte', label: 'Non, relever les tranches de 2,2 %', deficit: 0 },
+      { id: 'gel', label: 'Oui, bloquer les tranches', deficit: -4, reaction: { lfi: -4, eco: -3, ps: -6, liot: -4, centre: -1, lr: -8, rn: -10 } },
     ],
   },
   {
-    id: 'complementaires', family: 'secu', decider: 'plfss', kind: 'choice', nature: 'ressource', multiplier: 0.4, sources: [1],
-    title: 'Taxe sur les complémentaires santé',
-    detail: 'Le projet reconduit une contribution exceptionnelle des mutuelles et assureurs santé (1,1 Md€). La commission du Sénat veut la supprimer : elle finit souvent dans les cotisations des assurés.',
-    defaultOption: 'plf',
+    id: 'retraites-impot', side: 'recettes', title: 'Réduire l’avantage fiscal des retraités ?', short: 'Avantage fiscal des retraités', sources: [1, 7],
+    detail: 'Les retraités déduisent 10 % de leurs pensions avant impôt. Le budget adopté limite cette déduction à 1 000 € par foyer.',
     options: [
-      { id: 'plf', label: 'La reconduire (projet)', effects: {}, reaction: {} },
-      { id: 'supprimer', label: 'La supprimer', effects: { maladie: -1.1 }, reaction: { soc: 1, centre: 1, dr: 3, rn: 2 } },
+      { id: 'adopte', label: 'Oui, plafond de 1 000 €', deficit: 0 },
+      { id: 'projet', label: 'Moins fort : plafond de 3 000 €', deficit: 4, reaction: { lfi: 3, eco: 3, ps: 4, liot: 4, centre: 2, lr: 6, rn: 6 } },
     ],
   },
   {
-    id: 'famille', family: 'secu', decider: 'plfss', kind: 'choice', nature: 'charge', multiplier: 0.9, sources: [1],
-    title: 'Prestations familiales',
-    detail: 'Le projet ne revalorise pas les prestations, réduit l’allocation de rentrée scolaire et freine l’action sociale des CAF : 1,6 Md€ pris sur la seule branche excédentaire.',
-    defaultOption: 'plf',
+    id: 'tva', side: 'recettes', title: 'Changer la TVA ?', short: 'TVA', sources: [6], estimate: true,
+    detail: 'Elle est payée par tout le monde, à chaque achat. Un point de taux normal représente environ 8 Md€.',
     options: [
-      { id: 'plf', label: 'Gel et allocation de rentrée réduite (projet)', effects: {}, reaction: {} },
-      { id: 'revaloriser', label: 'Revaloriser normalement', effects: { famille: -1.6 }, reaction: { lfi: 4, eco: 3, soc: 6, liot: 4, centre: -1, dr: 5, rn: 6 } },
+      { id: 'adopte', label: 'Non, rester à 20 %', deficit: 0 },
+      { id: 'plus', label: 'Monter à 21 %', deficit: -8, reaction: { lfi: -10, eco: -6, ps: -10, liot: -6, centre: -3, lr: -6, rn: -14 } },
+      { id: 'moins', label: 'Baisser à 19 %', deficit: 8, reaction: { lfi: 8, eco: 4, ps: 6, liot: 4, centre: -4, lr: 2, rn: 10 } },
     ],
   },
   {
-    id: 'unedic', family: 'transferts', decider: 'plf', kind: 'choice', nature: 'ressource', multiplier: 0, sources: [5],
-    title: 'Prélèvement sur l’Unédic',
-    detail: 'L’État prend l’excédent de l’assurance chômage pour financer France Travail : 4,1 Md€ en 2026, 2 Md€ prévus en 2027. Sans lui, l’Unédic serait excédentaire de 1,4 Md€ et réduirait sa dette.',
-    defaultOption: 'plf',
+    id: 'entreprises', side: 'recettes', title: 'Taxer plus les très grandes entreprises ?', short: 'Surtaxe des grandes entreprises', sources: [9],
+    detail: 'Au-dessus de 1,5 Md€ de chiffre d’affaires, elles paient une surtaxe sur leurs bénéfices. Elle doit rapporter 5,7 Md€ en 2027.',
     options: [
-      { id: 'non', label: 'Ne rien prélever', effects: { unedic: 2, etat: -2 }, reaction: { lfi: 2, eco: 1, soc: 3, liot: 2, centre: -2, rn: 2 } },
-      { id: 'plf', label: 'Prélever 2 Md€ (projet)', effects: {}, reaction: {} },
-      { id: 'plus', label: 'Prélever 4 Md€, comme en 2026', effects: { unedic: -2, etat: 2 }, reaction: { lfi: -3, eco: -2, soc: -3, liot: -2, centre: 1, rn: -2 } },
+      { id: 'adopte', label: 'Garder la surtaxe', deficit: 0 },
+      { id: 'supprimer', label: 'La supprimer', deficit: 5.7, reaction: { lfi: -6, eco: -5, ps: -8, liot: -2, centre: 4, lr: 6, rn: 1 } },
+      { id: 'plein', label: 'Revenir aux taux de 2026', deficit: -0.9, reaction: { lfi: 2, eco: 1, ps: 2, centre: -2, lr: -3 } },
     ],
   },
   {
-    id: 'famille-transfert', family: 'transferts', decider: 'plfss', kind: 'choice', nature: 'transfert', multiplier: 0, sources: [1],
-    title: 'Excédent de la branche famille',
-    detail: 'La loi de financement répartit la CSG et les impôts affectés entre les branches. On peut faire passer une part de l’excédent de la famille vers les retraites, comme on l’a déjà fait vers la maladie.',
-    defaultOption: 'non',
+    id: 'fortunes', side: 'recettes', title: 'Taxer plus les très grandes fortunes ?', short: 'Taxe sur les grandes fortunes', sources: [8, 10], estimate: true,
+    detail: 'La « taxe Zucman » prendrait 2 % par an aux patrimoines de plus de 100 M€. Ce qu’elle rapporterait est très discuté : nous retenons 5 Md€.',
     options: [
-      { id: 'non', label: 'Le laisser à la famille (projet)', effects: {}, reaction: {} },
-      { id: 'oui', label: 'Transférer 1,5 Md€ aux retraites', effects: { famille: -1.5, vieillesse: 1.5 }, reaction: { lfi: -2, eco: -2, soc: -3, liot: -1, centre: 1, dr: -3, rn: -3 } },
-    ],
-  },
-  {
-    id: 'cnracl', family: 'transferts', decider: 'decret', kind: 'choice', nature: 'transfert', multiplier: 0, apuShare: 0, sources: [8, 9],
-    title: 'Cotisation des employeurs publics à la CNRACL',
-    detail: 'Un décret de 2025 relève de 3 points par an ce que paient communes et hôpitaux pour la retraite de leurs agents. Un report en 2027 soulagerait les employeurs de 1,8 Md€ mais creuserait d’autant la caisse.',
-    defaultOption: 'plf',
-    options: [
-      { id: 'plf', label: '+3 points en 2027 (décret)', effects: {}, reaction: {} },
-      { id: 'blanche', label: 'Année blanche pour les employeurs', effects: { cnracl: -1.8 }, reaction: { lfi: 2, eco: 2, soc: 3, liot: 5, centre: -2, dr: 6, rn: 3 } },
-    ],
-  },
-  {
-    id: 'cades', family: 'hors', decider: 'organique', kind: 'choice', nature: 'transfert', multiplier: 0, sources: [7],
-    title: 'Ralentir le remboursement de la Cades',
-    detail: 'Rendre aux retraites une part de la CSG qui rembourse la dette sociale. Cela repousse sa fin au-delà de 2033, ce qu’interdit la loi organique de 2020 : il faudrait d’abord la modifier.',
-    defaultOption: 'non',
-    options: [
-      { id: 'non', label: 'Fin de la dette sociale en 2033', effects: {}, reaction: {} },
-      { id: 'oui', label: 'Réaffecter 3 Md€ aux retraites', effects: { cades: -3, vieillesse: 3 }, reaction: { lfi: 1, soc: 1, centre: -2, dr: -2 } },
-    ],
-  },
-  {
-    id: 'agirc', family: 'hors', decider: 'paritaire', kind: 'choice', nature: 'transfert', multiplier: 0, sources: [6],
-    title: 'Mettre l’Agirc-Arrco à contribution',
-    detail: 'Faire payer par le régime complémentaire une partie des petites pensions. Le régime appartient aux syndicats et au patronat, qui ont refusé en 2023 : la loi de finances ne peut pas l’imposer simplement.',
-    defaultOption: 'non',
-    options: [
-      { id: 'non', label: 'Ne pas y toucher', effects: {}, reaction: {} },
-      { id: 'oui', label: 'Lui faire financer 1 Md€', effects: { agirc: -1, vieillesse: 1 }, reaction: { lfi: -3, eco: -1, soc: -2, centre: 1, rn: -2 } },
+      { id: 'adopte', label: 'Non', deficit: 0 },
+      { id: 'zucman', label: 'Oui, 2 % par an', deficit: -5, reaction: { lfi: 8, eco: 8, ps: 14, liot: 2, centre: -10, lr: -16, rn: -4 } },
     ],
   },
 ]
-export const leverById = new Map(levers.map((l) => [l.id, l]))
 
-export const familyLabel: Record<LeverFamily, { label: string; hint: string }> = {
-  recettes: { label: 'Impôts', hint: 'Loi de finances : recettes de l’État' },
-  depenses: { label: 'Dépenses', hint: 'Loi de finances : crédits des missions' },
-  secu: { label: 'Sécu', hint: 'Loi de financement de la Sécurité sociale' },
-  transferts: { label: 'Transferts', hint: 'Déplacer de l’argent d’une caisse à l’autre' },
-  hors: { label: 'Hors budget', hint: 'Ce qu’aucune loi de finances ne peut décider seule' },
-}
-
-// Lines of the budget nobody can vote down.
-export const lockedLines = [
-  { label: 'Intérêts de la dette de l’État', value: '72,4 Md€', why: 'Crédits « évaluatifs » : on paie ce que l’on doit, quel que soit le montant voté.' },
-  { label: 'Contribution à l’Union européenne', value: '30,9 Md€', why: 'Fixée par les traités et le budget pluriannuel européen.' },
-  { label: 'Remboursements et dégrèvements d’impôts', value: '144,5 Md€', why: 'Trop-perçus et crédits d’impôt dus aux contribuables.' },
-  { label: 'Agirc-Arrco et Unédic', value: '≈ 150 Md€ de dépenses', why: 'Gérés par les syndicats et le patronat ; l’État ne peut que prélever ou négocier.' },
+export const sides: { id: Side; title: string; lede: string }[] = [
+  { id: 'depenses', title: 'Ce que l’on dépense', lede: 'Dépenser moins réduit le trou. Dépenser plus le creuse.' },
+  { id: 'recettes', title: 'Ce que l’on prélève', lede: 'Plus d’impôts réduisent le trou. Moins d’impôts le creusent.' },
 ]
 
-export interface Group { id: string; name: string; short: string; seats: number; cluster: Cluster | 'ni'; base: number; color: string }
-export const groups: Group[] = [
-  { id: 'gdr', name: 'Gauche démocrate et républicaine', short: 'GDR', seats: 17, cluster: 'lfi', base: -60, color: '#8f1022' },
-  { id: 'lfi', name: 'La France insoumise', short: 'LFI', seats: 70, cluster: 'lfi', base: -80, color: '#cc2443' },
-  { id: 'ecos', name: 'Écologiste et social', short: 'Écolos', seats: 39, cluster: 'eco', base: -40, color: '#3d9a4a' },
-  { id: 'soc', name: 'Socialistes', short: 'PS', seats: 67, cluster: 'soc', base: 6, color: '#e2659a' },
-  { id: 'liot', name: 'Libertés, indépendants, outre-mer et territoires', short: 'LIOT', seats: 24, cluster: 'liot', base: 8, color: '#b39b2d' },
-  { id: 'epr', name: 'Ensemble pour la République', short: 'EPR', seats: 90, cluster: 'centre', base: 60, color: '#f2b705' },
-  { id: 'dem', name: 'Les Démocrates', short: 'MoDem', seats: 37, cluster: 'centre', base: 55, color: '#f07f1d' },
-  { id: 'hor', name: 'Horizons et indépendants', short: 'Horizons', seats: 35, cluster: 'centre', base: 45, color: '#4ba3d6' },
-  { id: 'dr', name: 'Droite républicaine', short: 'LR', seats: 46, cluster: 'dr', base: 25, color: '#2457b8' },
-  { id: 'udr', name: 'Union des droites pour la République', short: 'UDR', seats: 17, cluster: 'rn', base: -25, color: '#3c2f7a' },
-  { id: 'rn', name: 'Rassemblement national', short: 'RN', seats: 121, cluster: 'rn', base: -20, color: '#0f1d4a' },
-  { id: 'ni', name: 'Non-inscrits', short: 'NI', seats: 11, cluster: 'ni', base: 0, color: '#8f98a3' },
+export interface Bloc {
+  id: BlocId
+  name: string
+  seats: number
+  /** Opinion of the adopted budget: below zero, the group votes to bring the government down. */
+  base: number
+  /** Votes cast when the group splits, and how close to zero it has to be. */
+  split?: { votes: number; within: number }
+  color: string
+}
+export const blocs: Bloc[] = [
+  { id: 'lfi', name: 'LFI et communistes', seats: 87, base: -70, color: '#cc2443' },
+  { id: 'eco', name: 'Écologistes', seats: 39, base: -30, color: '#3d9a4a' },
+  { id: 'ps', name: 'Socialistes', seats: 67, base: 0, split: { votes: 35, within: 6 }, color: '#e2659a' },
+  { id: 'liot', name: 'LIOT', seats: 24, base: 8, color: '#b39b2d' },
+  { id: 'centre', name: 'Centre (Renaissance, MoDem, Horizons)', seats: 162, base: 50, color: '#e8a800' },
+  { id: 'lr', name: 'Les Républicains', seats: 46, base: 20, color: '#2457b8' },
+  { id: 'rn', name: 'RN et alliés', seats: 137, base: 8, color: '#0f1d4a' },
 ]
-export const VACANT = 3
-export const SEATS = 577
-// Absolute majority of the members actually seated (574): a motion de censure needs 288 votes.
-export const CENSURE_THRESHOLD = Math.floor((SEATS - VACANT) / 2) + 1
-const NI_CENSURE = 5
 
-export const GDP_2027 = 3130
-export const DEFICIT_2027 = 5.0
-export const DEBT_2027 = 121.7
-export const SEMI_ELASTICITY = 0.5
+export type Choices = Record<string, string>
+export const adoptedChoices = (): Choices => Object.fromEntries(questions.map((q) => [q.id, q.options[0].id]))
 
-export type Choices = Record<string, string | number>
-export const defaultChoices = (): Choices => Object.fromEntries(levers.map((l) => [l.id, l.kind === 'choice' ? l.defaultOption : l.defaultValue]))
-
-export interface Settings { role: Role; outside: boolean }
-
-export function leverAllowed(lever: Lever, settings: Settings): { ok: boolean; why?: string } {
-  if (lever.family === 'hors' && !settings.outside) return { ok: false, why: 'Hors du périmètre des lois budgétaires' }
-  if (settings.role === 'depute' && lever.decider === 'decret') return { ok: false, why: 'Relève d’un décret du gouvernement' }
-  if (settings.role === 'depute' && lever.decider === 'paritaire') return { ok: false, why: 'Relève des syndicats et du patronat' }
-  return { ok: true }
+export function readChoices(value: unknown): Choices {
+  const stored = value && typeof value === 'object' ? value as Record<string, unknown> : {}
+  return Object.fromEntries(questions.map((q) => [q.id, (q.options.find((o) => o.id === stored[q.id]) ?? q.options[0]).id]))
 }
 
-const sumEffects = (effects: Effects) => Object.values(effects).reduce((a, b) => a + (b ?? 0), 0)
-
-// Options a deputy may table under article 40 of the Constitution.
-export function optionAllowed(lever: ChoiceLever, option: ChoiceOption, settings: Settings): { ok: boolean; gage?: number; why?: string } {
-  const allowed = leverAllowed(lever, settings)
-  if (!allowed.ok) return option.id === lever.defaultOption ? { ok: true } : { ok: false, why: allowed.why }
-  if (settings.role !== 'depute') return { ok: true }
-  const net = sumEffects(option.effects)
-  if (lever.nature === 'charge' && net < -1e-9) return { ok: false, why: 'Article 40 : un député ne peut pas créer ou aggraver une charge publique' }
-  if (lever.nature === 'ressource' && net < -1e-9) return { ok: true, gage: -net }
-  return { ok: true }
-}
-
-export function sliderBounds(lever: SliderLever, settings: Settings): { min: number; max: number } {
-  if (settings.role === 'depute') return { min: lever.min, max: lever.defaultValue }
-  return { min: lever.min, max: lever.max }
-}
-
-export interface LeverOutcome { id: string; effects: Effects; reaction: Reaction; impulse: number; multiplier: number; gage: number; changed: boolean }
-
-export function outcomeOf(lever: Lever, value: string | number, settings: Settings): LeverOutcome {
-  const empty = { id: lever.id, effects: {}, reaction: {}, impulse: 0, multiplier: lever.multiplier, gage: 0, changed: false }
-  if (!leverAllowed(lever, settings).ok) return empty
-  if (lever.kind === 'choice') {
-    const option = lever.options.find((o) => o.id === value) ?? lever.options.find((o) => o.id === lever.defaultOption)
-    if (!option || option.id === lever.defaultOption) return empty
-    const check = optionAllowed(lever, option, settings)
-    if (!check.ok) return empty
-    const gage = check.gage ?? 0
-    const effects: Effects = { ...option.effects }
-    if (gage) effects.etat = (effects.etat ?? 0) + gage
-    return { id: lever.id, effects, reaction: option.reaction, impulse: sumEffects(effects) * (lever.apuShare ?? 1), multiplier: lever.multiplier, gage, changed: true }
-  }
-  const bounds = sliderBounds(lever, settings)
-  const v = Math.min(bounds.max, Math.max(bounds.min, Number(value)))
-  const delta = v - lever.defaultValue
-  if (Math.abs(delta) < 1e-9) return empty
-  const effects: Effects = {}
-  for (const [k, per] of Object.entries(lever.perUnit)) effects[k as CaisseId] = (per ?? 0) * delta
-  const reaction: Reaction = {}
-  for (const [k, per] of Object.entries(lever.reactionPerUnit)) reaction[k as Cluster] = (per ?? 0) * delta
-  return { id: lever.id, effects, reaction, impulse: sumEffects(effects) * (lever.apuShare ?? 1), multiplier: lever.multiplier, gage: 0, changed: true }
-}
-
-export interface GroupVote extends Group { score: number; censure: number }
+export interface Change { question: BudgetQuestion; option: BudgetOption }
+export type Stance = 'censure' | 'partage' | 'non'
+export interface BlocVote extends Bloc { stance: Stance; votes: number; because?: string }
 export interface BudgetResult {
-  soldes: Record<CaisseId, number>
-  delta: Record<CaisseId, number>
-  direct: number
-  feedback: number
-  gdpEffect: number
-  deficitMd: number
+  changes: Change[]
+  deficit: number
   deficitPct: number
-  debtPct: number
-  secuBalance: number
-  acossNeed: number
-  gage: number
-  changed: number
-  votes: GroupVote[]
+  /** Euros borrowed for every 100 € of public spending. */
+  borrowedPer100: number
+  votes: BlocVote[]
   censureVotes: number
   censured: boolean
 }
 
-export function computeBudget(choices: Choices, settings: Settings): BudgetResult {
-  const delta = Object.fromEntries(caisses.map((c) => [c.id, 0])) as Record<CaisseId, number>
-  const clusterScore: Record<Cluster, number> = { lfi: 0, eco: 0, soc: 0, liot: 0, centre: 0, dr: 0, rn: 0 }
-  let direct = 0
-  let gdpEffect = 0
-  let gage = 0
-  let changed = 0
-  for (const lever of levers) {
-    const out = outcomeOf(lever, choices[lever.id] ?? (lever.kind === 'choice' ? lever.defaultOption : lever.defaultValue), settings)
-    if (!out.changed) continue
-    changed += 1
-    gage += out.gage
-    for (const [k, v] of Object.entries(out.effects)) delta[k as CaisseId] += v ?? 0
-    for (const [k, v] of Object.entries(out.reaction)) clusterScore[k as Cluster] += v ?? 0
-    direct += out.impulse
-    gdpEffect -= out.multiplier * out.impulse
-  }
-  const feedback = SEMI_ELASTICITY * gdpEffect
-  const balance = -DEFICIT_2027 / 100 * GDP_2027 + direct + feedback
-  const gdp = GDP_2027 + gdpEffect
-  const debt = (DEBT_2027 / 100) * GDP_2027 - (balance + (DEFICIT_2027 / 100) * GDP_2027)
-  const soldes = Object.fromEntries(caisses.map((c) => [c.id, c.base + delta[c.id]])) as Record<CaisseId, number>
-  const secuBalance = soldes.maladie + soldes.vieillesse + soldes.atmp + soldes.autonomie + soldes.famille
-  const acossNeed = Math.max(0, -(secuBalance + soldes.cnracl))
-  const votes: GroupVote[] = groups.map((g) => {
-    if (g.cluster === 'ni') return { ...g, score: 0, censure: NI_CENSURE }
-    const score = g.base + clusterScore[g.cluster]
-    return { ...g, score, censure: score < 0 ? g.seats : 0 }
+function voteOf(bloc: Bloc, changes: Change[]): BlocVote {
+  const reactions = changes.map((c) => ({ label: c.question.short, value: c.option.reaction?.[bloc.id] ?? 0 }))
+  const score = bloc.base + reactions.reduce((sum, r) => sum + r.value, 0)
+  const stance: Stance = bloc.split && Math.abs(score) <= bloc.split.within ? 'partage' : score < 0 ? 'censure' : 'non'
+  const votes = stance === 'censure' ? bloc.seats : stance === 'partage' ? bloc.split!.votes : 0
+  const before: Stance = bloc.split ? 'partage' : bloc.base < 0 ? 'censure' : 'non'
+  const worsened = stance === 'censure' && before !== 'censure'
+  const improved = stance === 'non' && before !== 'non'
+  const decisive = worsened || improved
+    ? [...reactions].sort((a, b) => (worsened ? a.value - b.value : b.value - a.value))[0]
+    : undefined
+  return { ...bloc, stance, votes, because: decisive?.label }
+}
+
+export function computeBudget(choices: Choices): BudgetResult {
+  const changes = questions.flatMap((question) => {
+    const option = question.options.find((o) => o.id === choices[question.id])
+    return option && option !== question.options[0] ? [{ question, option }] : []
   })
-  const censureVotes = votes.reduce((s, g) => s + g.censure, 0)
+  const deficit = DEFICIT_2027 + changes.reduce((sum, c) => sum + c.option.deficit, 0)
+  const spending = SPENDING_2027 + changes.filter((c) => c.question.side === 'depenses').reduce((sum, c) => sum + c.option.deficit, 0)
+  const votes = blocs.map((bloc) => voteOf(bloc, changes))
+  const censureVotes = votes.reduce((sum, v) => sum + v.votes, 0)
   return {
-    soldes, delta, direct, feedback, gdpEffect, gage, changed, votes, censureVotes,
-    deficitMd: -balance,
-    deficitPct: (-balance / gdp) * 100,
-    debtPct: (debt / gdp) * 100,
-    secuBalance, acossNeed,
+    changes, deficit, votes, censureVotes,
+    deficitPct: (deficit / GDP_2027) * 100,
+    borrowedPer100: (deficit / spending) * 100,
     censured: censureVotes >= CENSURE_THRESHOLD,
   }
 }
 
-export type CaisseStatus = 'sec' | 'tendu' | 'equilibre' | 'excedent' | 'reserves'
-export function statusOf(caisse: Caisse, solde: number): CaisseStatus {
-  if (caisse.stockKind === 'reserves' && caisse.id === 'agirc') return solde >= 0 ? 'reserves' : 'tendu'
-  if (caisse.stockKind === 'amortit') return solde > 0 ? 'excedent' : 'tendu'
-  if (solde <= -1) return 'sec'
-  if (solde < -0.05) return 'tendu'
-  if (solde <= 0.3) return 'equilibre'
-  return 'excedent'
-}
-export const statusLabel: Record<CaisseStatus, string> = { sec: 'À sec', tendu: 'Sous tension', equilibre: 'À l’équilibre', excedent: 'Excédent', reserves: 'Grosses réserves' }
+/** Lowest deficit reachable by ticking every saving and every tax increase. */
+export const lowestDeficit = DEFICIT_2027 + questions.reduce((sum, q) => sum + Math.min(...q.options.map((o) => o.deficit)), 0)
 
-export const budgetSources = [
-  { id: 1, label: 'Rapport sur le projet de loi de financement de la Sécurité sociale pour 2027, exposé général', publisher: 'Sénat, commission des affaires sociales, 4 novembre 2026', url: 'https://www.senat.fr/rap/l26-144-1/l26-144-1_mono.html' },
-  { id: 2, label: 'Budget de l’État 2027 : dépenses par ministère, déficit, vote au Parlement', publisher: 'DépensesPubliques.fr, 19 novembre 2026', url: 'https://depensespubliques.fr/budget-etat' },
-  { id: 3, label: 'Le projet de budget 2027 : missions, recettes, déficit et avis du Haut Conseil', publisher: 'Chiffres publics', url: 'https://chiffrespublics.fr/budget-2027/' },
-  { id: 4, label: 'Budget 2027 : PLF en examen, déficit, dette, mesures et calendrier', publisher: 'FranceBudget', url: 'https://francebudget.fr/budget-2027' },
-  { id: 5, label: 'Un prélèvement de 2 Md€ maintiendrait l’Assurance chômage dans le rouge en 2027', publisher: 'Unédic, 21 octobre 2026', url: 'https://www.unedic.org/actualites/previsions-financieres-de-lassurance-chomage-lunedic-confirme-quun-prelevement-de-2-mdeur-maintiendrait-lassurance-chomage-dans-le-rouge-en-2027' },
-  { id: 6, label: 'Le régime Agirc-Arrco à l’équilibre (résultats 2025)', publisher: 'Agirc-Arrco, 31 mars 2026', url: 'https://www.agirc-arrco.fr/storage/20260331_CP_Resultats-Agirc-Arrco-2025.pdf' },
-  { id: 7, label: 'Une augmentation inquiétante de la dette sociale (Acoss, Cades)', publisher: 'Sénat, commission des finances, avis n° 747, juin 2026', url: 'https://www.senat.fr/rap/a25-747/a25-7471.html' },
-  { id: 8, label: 'CNRACL : le régime dans une impasse financière selon un rapport', publisher: 'Maire-info, 13 mai 2026', url: 'https://www.maire-info.com/fonction-publique-territoriale/cnracl-le-regime-dans-une-impasse-financiere-selon-un-rapport-article-30786' },
-  { id: 9, label: 'Amendement sur le calendrier des cotisations CNRACL', publisher: 'Assemblée nationale', url: 'https://www.assemblee-nationale.fr/dyn/17/amendements/1907/AN/1133.pdf' },
-  { id: 10, label: 'XVIIe législature : composition des groupes et motions de censure', publisher: 'Wikipédia', url: 'https://fr.wikipedia.org/wiki/XVIIe_l%C3%A9gislature_de_la_Cinqui%C3%A8me_R%C3%A9publique_fran%C3%A7aise' },
-  { id: 11, label: 'PLF et PLFSS 2027 : que vaut la proposition du gouvernement Lecornu ?', publisher: 'Le Cahier d’un unique, 4 octobre 2026', url: 'https://lecahierdauniquien.substack.com/p/plf-et-plfss-2027-que-vaut-la-proposition' },
-  { id: 12, label: 'Suspension de la réforme des retraites de 2023', publisher: 'La Finance pour tous', url: 'https://www.lafinancepourtous.com/2025/10/16/retraites-suspension-de-la-reforme-des-retraites-de-2023/' },
+export interface Share { label: string; detail: string; value: number; color: string }
+
+// Public spending by function, all administrations, % of GDP (Eurostat, 2023, latest breakdown).
+export const spendingShares: Share[] = [
+  { label: 'Retraites', value: 14.5, color: '#2a78d6', detail: 'pensions du privé et du public' },
+  { label: 'Santé', value: 11.7, color: '#eb6834', detail: 'hôpital, médecins, médicaments' },
+  { label: 'Économie et transports', value: 6.3, color: '#1baf7a', detail: 'routes, trains, énergie, aides aux entreprises' },
+  { label: 'Familles, chômage, logement', value: 6.1, color: '#eda100', detail: 'allocations, RSA, APL' },
+  { label: 'École et recherche', value: 5.7, color: '#e87ba4', detail: 'de la maternelle à l’université' },
+  { label: 'Administrations', value: 3.7, color: '#008300', detail: 'mairies, préfectures, impôts, diplomatie' },
+  { label: 'Défense, police, justice', value: 3.5, color: '#6250d6', detail: 'armées, police, tribunaux, prisons' },
+  { label: 'Intérêts de la dette', value: 1.8, color: '#e34948', detail: 'environ 5 € en 2027, avec la hausse des taux' },
+  { label: 'Culture, environnement, équipements', value: 3.8, color: '#8d97a3', detail: 'sport, eau, déchets, logement social' },
 ]
 
-export const calendar = [
-  { date: '1er oct.', text: 'Le gouvernement dépose le projet de loi de finances et celui de la Sécurité sociale.', done: true },
-  { date: '23 oct.', text: 'L’Assemblée rejette le budget de la Sécu en première lecture.', done: true },
-  { date: '4 nov.', text: 'L’Assemblée rejette la partie recettes du budget de l’État : les dépenses ne sont même pas examinées et le texte du gouvernement part au Sénat.', done: true },
-  { date: '20 nov. – 9 déc.', text: 'Examen au Sénat (calendrier prévu).', done: false },
-  { date: 'Décembre', text: 'Commission mixte paritaire, puis dernier mot à l’Assemblée, avec un 49.3 possible et donc une motion de censure.', done: false },
-  { date: 'À défaut', text: 'Loi spéciale pour continuer à lever l’impôt, comme en décembre 2024 et en décembre 2025.', done: false },
+// Compulsory levies, all administrations, % of the total (2025).
+export const revenueShares: Share[] = [
+  { label: 'Cotisations sociales', value: 34.2, color: '#2a78d6', detail: 'prélevées sur les salaires' },
+  { label: 'Impôt sur le revenu et CSG', value: 22.5, color: '#eb6834', detail: 'salaires, pensions, épargne' },
+  { label: 'TVA', value: 16.0, color: '#1baf7a', detail: 'à chaque achat' },
+  { label: 'Impôts sur la production', value: 10.2, color: '#eda100', detail: 'taxes foncières, taxe sur les salaires' },
+  { label: 'Énergie, tabac, alcool', value: 9.8, color: '#e87ba4', detail: 'carburants, électricité, cigarettes' },
+  { label: 'Impôt sur les sociétés', value: 5.1, color: '#008300', detail: 'sur les bénéfices des entreprises' },
+  { label: 'Successions et patrimoine', value: 2.2, color: '#6250d6', detail: 'héritages, fortune immobilière' },
+]
+
+/** Whole euros out of 100, by largest remainder, so that the list always adds up to 100. */
+export function outOf100(shares: Share[]): (Share & { euros: number })[] {
+  const total = shares.reduce((sum, s) => sum + s.value, 0)
+  const rows = shares.map((s) => ({ ...s, exact: (s.value / total) * 100 }))
+  const missing = 100 - rows.reduce((sum, r) => sum + Math.floor(r.exact), 0)
+  const rounded = new Set([...rows].sort((a, b) => (b.exact % 1) - (a.exact % 1)).slice(0, missing))
+  return rows.map((row) => ({ label: row.label, detail: row.detail, value: row.value, color: row.color, euros: Math.floor(row.exact) + (rounded.has(row) ? 1 : 0) }))
+}
+
+export const budgetSources = [
+  { id: 1, label: 'Avis du Haut Conseil des finances publiques sur le texte final : déficit, retraites, impôts nouveaux', publisher: 'LégiFiscal, décembre 2026', url: 'https://www.legifiscal.fr/actualites-fiscales/4797-budget-2027-hcfp-valide-cible-deficit-portee-27-md-hausses-prelevements.html' },
+  { id: 2, label: 'Rapport sur le projet de loi de financement de la Sécurité sociale pour 2027', publisher: 'Sénat, 4 novembre 2026', url: 'https://www.senat.fr/rap/l26-144-1/l26-144-1_mono.html' },
+  { id: 3, label: 'Suspension de la réforme des retraites de 2023', publisher: 'La Finance pour tous', url: 'https://www.lafinancepourtous.com/2025/10/16/retraites-suspension-de-la-reforme-des-retraites-de-2023/' },
+  { id: 4, label: 'Le PLFSS 2027 définitivement adopté : dépenses de santé', publisher: 'Weka, 21 décembre 2026', url: 'https://www.weka.fr/actualite/sanitaire-et-social/article/le-plfss-2027-definitivement-adopte-232344/' },
+  { id: 5, label: 'Les budgets de l’État et de la Sécurité sociale définitivement adoptés', publisher: 'Échos Plus, 19 décembre 2026', url: 'https://echosplus.com/2026/12/19/budget-2027-les-budgets-de-letat-et-de-la-securite-sociale-definitivement-adoptes/' },
+  { id: 6, label: 'Le projet de budget 2027, mission par mission', publisher: 'Chiffres publics', url: 'https://chiffrespublics.fr/budget-2027/' },
+  { id: 7, label: 'Impôts, retraites, santé : ce qui va changer pour vous', publisher: 'LCP, 17 décembre 2026', url: 'https://lcp.fr/actualites/budget-2027-impots-retraites-sante-ce-qui-va-changer-pour-vous-l-annee-prochaine-446923' },
+  { id: 8, label: 'PLF et PLFSS 2027 : que vaut la proposition du gouvernement ?', publisher: 'Le Cahier d’un unique, 4 octobre 2026', url: 'https://lecahierdauniquien.substack.com/p/plf-et-plfss-2027-que-vaut-la-proposition' },
+  { id: 9, label: 'Budget 2027 adopté : ce qui change pour les entreprises', publisher: 'Max Compta, 19 décembre 2026', url: 'https://www.maxcompta.com/blogs/actualites/budget-2027-adopte-mesures-entreprises-independants' },
+  { id: 10, label: 'Budget 2027 : mesures et calendrier', publisher: 'FranceBudget', url: 'https://francebudget.fr/budget-2027' },
+  { id: 11, label: 'Votes des motions de censure du 18 décembre et sièges des groupes', publisher: 'NosParlementaires, 19 décembre 2026', url: 'https://nosparlementaires.fr/actualites/budget-2027-calendrier-assemblee-cinq-semaines' },
+  { id: 12, label: 'Dépenses publiques : niveau et répartition', publisher: 'Fipeco, mai 2026 (Insee, Eurostat)', url: 'https://www.fipeco.fr/fiche/La-d%C3%A9finition,-le-niveau-et-la-r%C3%A9partition-des-d%C3%A9penses-publiques' },
+  { id: 13, label: 'Prélèvements obligatoires : niveau et répartition', publisher: 'Fipeco, octobre 2026 (Insee)', url: 'https://www.fipeco.fr/fiche/La-d%C3%A9finition,-le-niveau-et-la-r%C3%A9partition-des-pr%C3%A9l%C3%A8vements-obligatoires' },
 ]

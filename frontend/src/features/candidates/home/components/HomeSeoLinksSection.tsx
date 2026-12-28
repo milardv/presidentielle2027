@@ -7,7 +7,7 @@ const faqLinks = [
   {
     slug: 'quand-aura-lieu-la-presidentielle-2027',
     question: 'Quand aura lieu la présidentielle 2027 ?',
-    summary: 'Dates officielles fixées par décret : premier tour le 18 avril 2027, second tour le 2 mai 2027, et les jalons à connaître.',
+    summary: 'Scrutin avancé d’une semaine : premier tour le 11 avril 2027, second tour le 25 avril 2027, et les jalons à connaître.',
   },
   {
     slug: 'qui-peut-se-presenter-en-2027',

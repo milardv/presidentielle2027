@@ -167,3 +167,6 @@
 .actu-table tbody th { font-weight: 600; }
 .actu-table td { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .actu-table tbody tr:first-child { background: #eee8dc; }
+
+.actu-date-notice { max-width: 760px; margin: 0 auto 24px; padding: 12px 16px; border: 1px solid var(--edition-rule); background: #fffefa; font-size: 15px; line-height: 1.5; }
+.actu-date-notice a { font-weight: 700; }

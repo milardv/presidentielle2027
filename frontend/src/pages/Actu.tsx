@@ -12,6 +12,9 @@ import '../actu.css'
 
 type Article = (typeof actuArticles)[number]
 
+// Articles published earlier may still quote the former dates, 18 April and 2 May.
+const CALENDAR_CHANGE_DATE = '2026-12-24'
+
 const scenarios = [
   { label: 'Dossier A', total: 500, territories: 30, maximum: 50 },
   { label: 'Dossier B', total: 500, territories: 29, maximum: 45 },
@@ -144,6 +147,7 @@ export function ActuArticle() {
         <div className="actu-reading-toolbar"><Link to="/actu/"><ArrowLeft size={16} aria-hidden="true" /> Actu</Link><span>Lecture · {article.readingMinutes} min</span><div><button type="button" aria-label={largeText ? 'Réduire la taille du texte' : 'Agrandir la taille du texte'} aria-pressed={largeText} onClick={() => setLargeText((value) => !value)}>Aa</button><button type="button" aria-label="Partager cet article" onClick={share}>{copied ? <Copy size={17} /> : <Share2 size={17} />}<span>{copied ? 'Lien copié' : 'Partager'}</span></button></div></div>
         <article>
           <header className="actu-article-header"><p className="actu-mini-label">{article.eyebrow} <span>·</span> {article.category}</p><h1>{article.title}</h1><p className="actu-standfirst">{article.standfirst}</p><div className="actu-byline"><span>La rédaction</span><time dateTime={article.publishedAt}>{formatArticleDate(article.publishedAt)}</time><span>{article.readingMinutes} min de lecture</span><span>Accès libre</span></div></header>
+          {article.publishedAt < CALENDAR_CHANGE_DATE && JSON.stringify(article.sections).includes('18 avril') ? <p className="actu-date-notice">Depuis la parution de cet article, la présidentielle a été avancée aux 11 et 25 avril 2027. <Link to="/actu/presidentielle-2027-dates-avancees-11-et-25-avril/">Voir le nouveau calendrier</Link></p> : null}
           <ArticleCover article={article} eager />
           <div className="actu-article-layout">
             <aside className="actu-article-aside" aria-label="Dans cet article"><span className="actu-mini-label">Dans cet article</span>{article.sections.map((section) => <a key={section.id} href={`#${section.id}`}>{section.title}</a>)}<a href="#sources">Sources & méthode</a></aside>

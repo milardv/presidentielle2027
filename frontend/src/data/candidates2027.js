@@ -4,10 +4,10 @@ import { recentCandidates20261109 } from './recentCandidates20261109.js'
 import { applyCandidateUpdates20261210 } from './candidateUpdates20261210.js'
 import { applyCandidateUpdates20261223 } from './candidateUpdates20261223.js'
 
-export const CANDIDATE_DATA_LAST_UPDATED = '2026-12-23'
-export const ELECTION_FIRST_ROUND_DATE = '2027-04-18'
-export const ELECTION_SECOND_ROUND_DATE = '2027-05-02'
-export const ELECTION_DECREE_DATE = '2026-07-01'
+export const CANDIDATE_DATA_LAST_UPDATED = '2026-12-28'
+export const ELECTION_FIRST_ROUND_DATE = '2027-04-11'
+export const ELECTION_SECOND_ROUND_DATE = '2027-04-25'
+export const ELECTION_ANNOUNCEMENT_DATE = '2026-12-23'
 
 const ACCESS_DATE = '2026-10-21'
 
@@ -429,7 +429,7 @@ export const candidates2027 = [
       {
         topic: 'Éligibilité',
         summary:
-          'La partie ferme de l’inéligibilité, exécutée depuis le jugement de 2025, a expiré le 30 juin 2026 : elle peut se présenter aux 18 avril et 2 mai 2027.',
+          'La partie ferme de l’inéligibilité, exécutée depuis le jugement de 2025, a expiré le 30 juin 2026 : elle peut se présenter aux 11 et 25 avril 2027.',
         source: lePenSources.touteleurope,
       },
     ],
@@ -1956,7 +1956,7 @@ export const candidates2027 = [
 export const electionCalendar = {
   firstRound: ELECTION_FIRST_ROUND_DATE,
   secondRound: ELECTION_SECOND_ROUND_DATE,
-  decree: ELECTION_DECREE_DATE,
+  announced: ELECTION_ANNOUNCEMENT_DATE,
   mandateEnd: '2027-05-13',
   source: shared.datesInfoGouv,
 }

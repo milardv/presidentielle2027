@@ -1,0 +1,81 @@
+export const datesAvanceesArticle = {
+  slug: 'presidentielle-2027-dates-avancees-11-et-25-avril',
+  path: '/actu/presidentielle-2027-dates-avancees-11-et-25-avril/',
+  category: 'Actualité',
+  eyebrow: 'Le nouveau calendrier',
+  title: 'Présidentielle 2027 avancée aux 11 et 25 avril : ce qui change pour voter et pour se présenter',
+  description: 'L’Élysée avance la présidentielle 2027 d’une semaine : premier tour le 11 avril, second tour le 25 avril. Inscription, procurations, parrainages, vacances scolaires : les nouvelles dates à retenir.',
+  standfirst: 'Le premier tour aura lieu le 11 avril 2027 et le second le 25 avril, une semaine plus tôt que prévu. L’Élysée l’a annoncé le 23 décembre. Pour les électeurs comme pour les candidats, la date à retenir devient le 5 mars.',
+  publishedAt: '2026-12-28',
+  readingMinutes: 4,
+  image: '/actu/urne-tourcoing-presidentielle-2022.webp',
+  imagePosition: '50% 45%',
+  imageAlt: 'Urne transparente dans un bureau de vote de Tourcoing pendant l’élection présidentielle de 2022',
+  imageCredit: 'Jamain · Wikimedia Commons · CC BY 4.0',
+  imageCreditUrl: 'https://commons.wikimedia.org/wiki/File:Urne_%C3%A9lectorale_J3.jpg',
+  imageLicenseUrl: 'https://creativecommons.org/licenses/by/4.0/deed.fr',
+  imageCaption: 'Une urne dans un bureau de vote de Tourcoing, lors de la présidentielle de 2022. Photo redimensionnée et compressée pour le web.',
+  keywords: ['date présidentielle 2027', '11 avril 2027', '25 avril 2027', 'présidentielle avancée', 'inscription listes électorales 2027', 'parrainages 5 mars 2027', 'procuration présidentielle 2027'],
+  opening: 'Les dates des 18 avril et 2 mai, retenues en juillet, plaçaient le second tour au lendemain des défilés du 1er-Mai. Après de nouvelles consultations des partis, l’exécutif a choisi la seule autre possibilité que lui laissait la Constitution. Toutes les échéances qui se comptent à partir du premier tour avancent donc d’une semaine.',
+  keyPoints: [
+    { value: '11 avril', label: 'premier tour ; second tour le 25 avril 2027' },
+    { value: '5 mars', label: 'dernier jour pour s’inscrire et pour déposer les parrainages' },
+    { value: '31 janvier', label: 'au plus tard, publication du décret qui convoque les électeurs' },
+  ],
+  method: 'Article arrêté au 28 décembre 2026. Les dates du scrutin viennent du communiqué de l’Élysée, cité par LCP et Reuters. Le décret de convocation n’est pas encore paru. Les dates limites sont calculées à partir des règles en vigueur (sixième vendredi avant le premier tour) et concordent entre les sources citées.',
+  sources: [
+    { id: 1, label: 'Les dates de l’élection avancées aux 11 et 25 avril, annonce l’Élysée', publisher: 'LCP, 23 décembre 2026', url: 'https://lcp.fr/actualites/presidentielle-2027-les-dates-de-l-election-avancees-aux-11-et-25-avril-annonce-l-elysee' },
+    { id: 2, label: 'Les dates de la présidentielle avancées aux 11 et 25 avril 2027', publisher: 'Reuters via Boursorama, 23 décembre 2026', url: 'https://www.boursorama.com/actualite-economique/actualites/les-dates-de-la-presidentielle-avancees-aux-11-et-25-avril-2027-27ff4a8f2e39ac32f68acf465253453b' },
+    { id: 3, label: 'L’élection avancée d’une semaine, le récap hebdo', publisher: 'France 24, 25 décembre 2026', url: 'https://www.france24.com/fr/france/20261225-pr%C3%A9sidentielle-2027-l-%C3%A9lection-avanc%C3%A9e-d-une-semaine-projet-d-attentat-contre-lfi-le-r%C3%A9cap-hebdo' },
+    { id: 4, label: 'Le scrutin avancé d’une semaine, le calendrier des parrainages aussi', publisher: 'Politique Matin, décembre 2026', url: 'https://www.politiquematin.fr/presidentielle-2027-dates-11-25-avril-decret-parrainages' },
+    { id: 5, label: 'Parrainages 2027 : la chasse aux 500 signatures sera bientôt ouverte', publisher: 'Landot & associés, avocats, 23 décembre 2026', url: 'https://blog.landot-avocats.net/2026/12/23/parrainages-2027-la-chasse-aux-500-signatures-sera-bientot-ouverte-avec-un-nouveau-mode-demploi-mise-a-jour-des-nouvelles-dates-de-la-presidentielle/' },
+    { id: 6, label: 'L’inscription ferme désormais le 5 mars', publisher: 'Stéphane Larue, 23 décembre 2026', url: 'https://stephanelarue.com/presidentielle-2027-avancee-au-11-avril-linscription-ferme-desormais-le-5-mars/' },
+    { id: 7, label: 'La Cour de cassation se penchera sur le sort judiciaire de Marine Le Pen avant l’élection', publisher: 'LCP, 16 décembre 2026', url: 'https://lcp.fr/actualites/presidentielle-2027-la-cour-de-cassation-se-penchera-finalement-bien-sur-le-sort' },
+  ],
+  sections: [
+    {
+      id: 'pourquoi', number: '01', title: 'Pourquoi une semaine plus tôt',
+      paragraphs: [
+        { text: 'Des responsables politiques et syndicaux craignaient des troubles à l’ordre public avec un second tour le 2 mai, au lendemain des manifestations du 1er-Mai. Emmanuel Macron avait donc demandé au ministre de l’Intérieur de consulter à nouveau les partis.', sources: [2] },
+        { text: 'Il n’y avait que deux calendriers possibles. L’article 7 de la Constitution impose de voter entre 20 et 35 jours avant la fin du mandat en cours, qui s’achève le 13 mai 2027. Le second tour a toujours lieu quatorze jours après le premier.', sources: [1] },
+      ],
+    },
+    {
+      id: 'electeurs', number: '02', title: 'Électeurs : les dates à noter',
+      paragraphs: [
+        { text: 'L’inscription sur les listes électorales ferme le vendredi 5 mars, au lieu du 12. Par courrier, le dossier doit être reçu par la mairie à cette date, pas seulement posté. Certaines situations, comme un déménagement professionnel après la clôture, ouvrent un délai jusqu’au 1er avril.', sources: [6] },
+        { text: 'Les vacances de printemps vont du 3 avril au 2 mai selon les zones. La zone A est en congés pour les deux tours, la zone B pour le second, la zone C pour le premier. La procuration peut être demandée jusqu’au vendredi minuit avant chaque tour, mais la mairie doit l’avoir reçue pour que le mandataire puisse voter.', sources: [1, 6] },
+        { text: 'En Guadeloupe, en Martinique, en Guyane, à Saint-Pierre-et-Miquelon, à Saint-Barthélemy, à Saint-Martin et en Polynésie française, on votera la veille, les samedis 10 et 24 avril.', sources: [2, 5] },
+      ],
+      table: {
+        caption: 'Le nouveau calendrier',
+        headers: ['Étape', 'Avant', 'Maintenant'],
+        rows: [
+          ['Décret de convocation, au plus tard', '7 février', '31 janvier'],
+          ['Fin des inscriptions', '12 mars', '5 mars'],
+          ['Fin des parrainages (18 h)', '12 mars', '5 mars'],
+          ['Procuration, premier tour', '16 avril', '9 avril'],
+          ['Premier tour', '18 avril', '11 avril'],
+          ['Procuration, second tour', '30 avril', '23 avril'],
+          ['Second tour', '2 mai', '25 avril'],
+        ],
+        sources: [1, 4, 5, 6],
+      },
+    },
+    {
+      id: 'candidats', number: '03', title: 'Candidats : sept jours de moins pour 500 signatures',
+      paragraphs: [
+        { text: 'Le recueil des parrainages s’ouvrira le lendemain de la publication du décret, attendue fin janvier. Les 500 présentations devront être arrivées au Conseil constitutionnel le vendredi 5 mars à 18 heures. Il restera donc environ cinq semaines pour transformer des promesses en signatures.', sources: [2, 5] },
+        { text: 'La nouvelle date limite tombe au lendemain de l’audience de la Cour de cassation sur le pourvoi de Marine Le Pen, prévue le 4 mars. Jean-Luc Mélenchon s’en est inquiété sur X : si la candidate était « empêchée », l’élection serait-elle reportée ?', sources: [2, 7] },
+      ],
+    },
+    {
+      id: 'reactions', number: '04', title: 'Une décision demandée, une méthode critiquée',
+      paragraphs: [
+        { text: 'Presque tous les candidats, de Raphaël Glucksmann à Marine Le Pen, réclamaient ce changement, selon France 24. Jean-Luc Mélenchon et Fabien Roussel font exception. « Mieux vaut tard que jamais », a réagi Bruno Retailleau.', sources: [3, 2] },
+        { text: 'Jean-Luc Mélenchon dénonce une situation « insupportable ». Le Parti socialiste, dont le candidat approuve pourtant la nouvelle date, reproche au gouvernement un « défaut d’anticipation chronique ».', sources: [2] },
+        { text: 'Notre lecture : ce changement pèse surtout sur les candidats qui n’ont pas encore leurs signatures et sur les électeurs à inscrire. La prochaine étape à surveiller est le décret, seul texte qui convoque officiellement les électeurs.', sources: [4] },
+      ],
+    },
+  ],
+}

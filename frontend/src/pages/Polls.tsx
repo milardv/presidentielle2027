@@ -1501,7 +1501,7 @@ export default function Polls() {
                   <h2 className="mt-2 text-3xl font-black tracking-tight text-slate-950">Ce que mesure la page</h2>
                 </div>
                 <p className="max-w-2xl text-sm leading-relaxed text-slate-500">
-                  Les scores ci-dessus décrivent des tests publiés à un instant donné. Ils ne constituent pas une projection de résultat final, ni pour le premier tour du 18 avril 2027 ni pour le second tour du 2 mai.
+                  Les scores ci-dessus décrivent des tests publiés à un instant donné. Ils ne constituent pas une projection de résultat final, ni pour le premier tour du 11 avril 2027 ni pour le second tour du 25 avril.
                 </p>
               </div>
 

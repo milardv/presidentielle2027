@@ -23,7 +23,7 @@ export const sponsorshipPromises: SponsorshipPromise[]
 export const sponsorshipUnknown: string[]
 export const sponsorshipOtherCandidates: Array<{ name: string; party: string; source: Source }>
 export const sponsorshipRules: Array<{ label: string; value: string; source: Source }>
-export const sponsorshipCalendar: Array<{ event: string; date: string; earlierDate: string; note?: string; source: Source }>
+export const sponsorshipCalendar: Array<{ event: string; date: string; note?: string; source: Source }>
 export const sponsorshipElectionDate: { text: string; source: Source }
 export const sponsorshipHistory: Array<{ year: number; name: string; validated: number }>
 export const sponsorshipHistorySources: Record<number, string>

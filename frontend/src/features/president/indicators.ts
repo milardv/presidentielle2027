@@ -41,7 +41,7 @@ export const indicators: Record<IndicatorKey, IndicatorDef> = {
   energy: def('energy', 'Taux d’indépendance énergétique', 'Indépendance énergétique', 1, 0, ' %', ' pt', 'SDES, bilan énergétique : environ 56 %'),
   industry: def('industry', 'Part de l’industrie manufacturière dans le PIB', 'Industrie', 1, 1, ' %', ' pt', 'Insee, comptes nationaux : environ 10 %'),
   defense: def('defense', 'Dépenses de défense', 'Défense', 0, 1, ' % PIB', ' pt', 'Loi de programmation militaire, critères OTAN : 2,2 %'),
-  deficit: def('deficit', 'Déficit public', 'Déficit', -1, 1, ' % PIB', ' pt', 'Insee, projet de budget 2027 : environ 5 %'),
+  deficit: def('deficit', 'Déficit public', 'Déficit', -1, 1, ' % PIB', ' pt', 'Budget 2027 adopté : 5 %'),
   debtRatio: def('debtRatio', 'Dette publique', 'Dette', -1, 1, ' % PIB', ' pt', 'Insee : 119 % du PIB fin juin 2026'),
   interest: def('interest', 'Charge d’intérêts de la dette', 'Intérêts', -1, 0, ' Md€', ' Md€', 'Projet de budget 2027 : 91 Md€ toutes administrations'),
   oat: def('oat', 'Taux d’emprunt de l’État à 10 ans', 'Taux à 10 ans', -1, 2, ' %', ' pt', 'Agence France Trésor, Banque de France : environ 3,5 %'),
